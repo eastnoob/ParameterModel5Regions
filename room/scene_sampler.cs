@@ -55,6 +55,8 @@ public class Script_Instance : GH_ScriptInstance
         string model_folder,
         string state_csv_path,
         List<GeometryBase> external_context,
+        object collision_enabled,
+        object collision_mode,
         bool randomize_each_run,
         bool use_recorded_state,
         string recorded_scene_state_json,
@@ -105,6 +107,8 @@ public class Script_Instance : GH_ScriptInstance
             bool blockPreviewEnabled = ToBool(block_preview_enabled);
             bool clearBlockPreview = ToBool(clear_block_preview);
             bool previewGeometryEnabled = ToBool(preview_geometry_enabled);
+            bool collisionEnabled = ToBoolDefault(collision_enabled, true);
+            string resolvedCollisionMode = NormalizeCollisionMode(ToText(collision_mode));
             string resolvedBlockPreviewLayer = ResolvePathOrDefault(ToText(block_preview_layer_name), DefaultBlockPreviewLayerName);
             double[] resolvedAngles = new double[]
             {
@@ -157,6 +161,8 @@ public class Script_Instance : GH_ScriptInstance
                     statesByFile,
                     models,
                     context,
+                    collisionEnabled,
+                    resolvedCollisionMode,
                     effectiveSeed,
                     maxModelAttempts,
                     maxSceneAttempts,
@@ -199,6 +205,8 @@ public class Script_Instance : GH_ScriptInstance
                 attemptsTotal,
                 ok,
                 resolveNotes,
+                collisionEnabled,
+                resolvedCollisionMode,
                 resolvedAngles,
                 context.Count > 0);
 
@@ -308,6 +316,38 @@ public class Script_Instance : GH_ScriptInstance
             return intValue != 0;
 
         return false;
+    }
+
+    private bool ToBoolDefault(object value, bool fallback)
+    {
+        if (value == null)
+            return fallback;
+
+        string text = value.ToString();
+        if (string.IsNullOrWhiteSpace(text))
+            return fallback;
+        if (value is bool)
+            return (bool)value;
+
+        bool parsed;
+        if (bool.TryParse(text, out parsed))
+            return parsed;
+
+        int intValue;
+        if (int.TryParse(text, NumberStyles.Integer, CultureInfo.InvariantCulture, out intValue))
+            return intValue != 0;
+
+        return fallback;
+    }
+
+    private string NormalizeCollisionMode(string value)
+    {
+        string mode = string.IsNullOrWhiteSpace(value) ? "bbox_fast" : value.Trim().ToLowerInvariant();
+        if (mode == "bbox" || mode == "fast")
+            return "bbox_fast";
+        if (mode == "exact")
+            return "exact";
+        return "bbox_fast";
     }
 
     private double ToDouble(object value)
@@ -799,11 +839,78 @@ public class Script_Instance : GH_ScriptInstance
         return id;
     }
 
+    private string PreviewObjectName(PlacementResult result, string kind)
+    {
+        return BlockPrefix + "::PREVIEW::S" +
+               result.Placement.Slot.ToString("00", CultureInfo.InvariantCulture) +
+               "::" + result.Placement.ModelId + "::" + kind;
+    }
+
+    private InstanceObject FindPreviewInstance(RhinoDoc doc, string layerName, string objectName)
+    {
+        foreach (RhinoObject obj in doc.Objects)
+        {
+            if (obj == null || obj.Attributes == null)
+                continue;
+            if (obj.ObjectType != ObjectType.InstanceReference)
+                continue;
+            if (!string.Equals(obj.Attributes.Name, objectName, StringComparison.Ordinal))
+                continue;
+
+            int layerIndex = obj.Attributes.LayerIndex;
+            if (layerIndex < 0 || layerIndex >= doc.Layers.Count)
+                continue;
+            if (!string.Equals(doc.Layers[layerIndex].FullPath, layerName, StringComparison.Ordinal))
+                continue;
+
+            return obj as InstanceObject;
+        }
+        return null;
+    }
+
+    private Transform InverseOrIdentity(Transform transform)
+    {
+        Transform inverse;
+        if (transform.TryGetInverse(out inverse))
+            return inverse;
+        return Transform.Identity;
+    }
+
+    private bool UpsertPreviewInstance(RhinoDoc doc, int layerIndex, string objectName, int definitionIndex, Transform transform, HashSet<Guid> keepIds)
+    {
+        string layerName = doc.Layers[layerIndex].FullPath;
+        InstanceObject existing = FindPreviewInstance(doc, layerName, objectName);
+        if (existing != null && existing.InstanceDefinition != null && existing.InstanceDefinition.Index == definitionIndex)
+        {
+            Transform delta = transform * InverseOrIdentity(existing.InstanceXform);
+            doc.Objects.Transform(existing.Id, delta, true);
+            keepIds.Add(existing.Id);
+            return false;
+        }
+
+        if (existing != null)
+            doc.Objects.Delete(existing.Id, true);
+
+        ObjectAttributes attributes = new ObjectAttributes();
+        attributes.LayerIndex = layerIndex;
+        attributes.Name = objectName;
+        attributes.MaterialSource = ObjectMaterialSource.MaterialFromParent;
+
+        Guid id = doc.Objects.AddInstanceObject(definitionIndex, transform, attributes);
+        if (id == Guid.Empty)
+            throw new InvalidOperationException("Failed to add preview block instance: " + objectName);
+
+        keepIds.Add(id);
+        return true;
+    }
+
     private int RebuildBlockPreview(RhinoDoc doc, List<PlacementResult> results, Dictionary<string, ModelGeometry> models, string layerName, List<string> logs)
     {
         int layerIndex = EnsureLayer(doc, layerName);
-        int cleared = ClearObjectsOnLayer(doc, layerName);
+        int updated = 0;
         int inserted = 0;
+        int deleted = 0;
+        HashSet<Guid> keepIds = new HashSet<Guid>();
 
         foreach (PlacementResult result in results)
         {
@@ -815,6 +922,12 @@ public class Script_Instance : GH_ScriptInstance
             });
             string groupBlockName = baseName + GroupBlockSuffix;
             string variableBlockName = baseName + VariableBlockSuffix;
+            int groupDefinitionIndex = FindInstanceDefinition(doc, groupBlockName);
+            if (groupDefinitionIndex < 0)
+                throw new InvalidOperationException("Block definition not found: " + groupBlockName);
+            int variableDefinitionIndex = FindInstanceDefinition(doc, variableBlockName);
+            if (variableDefinitionIndex < 0)
+                throw new InvalidOperationException("Block definition not found: " + variableBlockName);
 
             Transform placementTransform = BuildPlacementTransform(result.Placement.Point, result.Placement.AngleDeg);
             ModelGeometry model;
@@ -824,16 +937,42 @@ public class Script_Instance : GH_ScriptInstance
             Transform internalTransform = BuildInternalVariableTransform(model, result.State);
             Transform variableTransform = placementTransform * internalTransform;
 
-            AddBlockInstance(doc, groupBlockName, placementTransform, layerIndex, result.Placement.ModelId + "::GROUP");
-            inserted++;
-            AddBlockInstance(doc, variableBlockName, variableTransform, layerIndex, result.Placement.ModelId + "::VARIABLE");
-            inserted++;
+            string groupName = PreviewObjectName(result, "GROUP");
+            if (UpsertPreviewInstance(doc, layerIndex, groupName, groupDefinitionIndex, placementTransform, keepIds))
+                inserted++;
+            else
+                updated++;
+
+            string variableName = PreviewObjectName(result, "VARIABLE");
+            if (UpsertPreviewInstance(doc, layerIndex, variableName, variableDefinitionIndex, variableTransform, keepIds))
+                inserted++;
+            else
+                updated++;
+        }
+
+        foreach (RhinoObject obj in doc.Objects.ToList())
+        {
+            if (obj == null || obj.Attributes == null)
+                continue;
+            int objLayer = obj.Attributes.LayerIndex;
+            if (objLayer < 0 || objLayer >= doc.Layers.Count)
+                continue;
+            if (!string.Equals(doc.Layers[objLayer].FullPath, layerName, StringComparison.Ordinal))
+                continue;
+            if (obj.ObjectType != ObjectType.InstanceReference)
+                continue;
+            if (keepIds.Contains(obj.Id))
+                continue;
+
+            if (doc.Objects.Delete(obj.Id, true))
+                deleted++;
         }
 
         doc.Views.Redraw();
         logs.Add("block preview layer=" + layerName +
-                 " cleared=" + cleared.ToString(CultureInfo.InvariantCulture) +
-                 " inserted=" + inserted.ToString(CultureInfo.InvariantCulture));
+                 " updated=" + updated.ToString(CultureInfo.InvariantCulture) +
+                 " inserted=" + inserted.ToString(CultureInfo.InvariantCulture) +
+                 " deleted=" + deleted.ToString(CultureInfo.InvariantCulture));
         return inserted;
     }
 
@@ -928,6 +1067,8 @@ public class Script_Instance : GH_ScriptInstance
         Dictionary<string, List<InternalState>> statesByFile,
         Dictionary<string, ModelGeometry> models,
         List<GeometryBase> externalContext,
+        bool collisionEnabled,
+        string collisionMode,
         int seed,
         int maxAttemptsPerModel,
         int maxAttemptsPerScene,
@@ -935,6 +1076,17 @@ public class Script_Instance : GH_ScriptInstance
         out string notes)
     {
         attemptsTotal = results.Sum(r => r.Attempts);
+        if (!collisionEnabled)
+        {
+            foreach (PlacementResult result in results)
+            {
+                result.Passed = true;
+                result.Notes = "";
+            }
+            notes = "collision disabled; attempts_total=" + attemptsTotal.ToString(CultureInfo.InvariantCulture);
+            return true;
+        }
+
         int sceneAttempts = 0;
         double tolerance = RhinoDoc.ActiveDoc != null ? RhinoDoc.ActiveDoc.ModelAbsoluteTolerance : DefaultTolerance;
 
@@ -946,7 +1098,7 @@ public class Script_Instance : GH_ScriptInstance
             for (int i = 0; i < results.Count; i++)
             {
                 string collisionNote;
-                if (SceneHasCollisionForModel(results[i], results, externalContext, tolerance, out collisionNote))
+                if (SceneHasCollisionForModel(results[i], results, externalContext, tolerance, collisionMode, out collisionNote))
                 {
                     PlacementResult current = results[i];
                     if (current.Attempts >= maxAttemptsPerModel)
@@ -973,7 +1125,7 @@ public class Script_Instance : GH_ScriptInstance
             if (!changed)
             {
                 attemptsTotal = results.Sum(r => r.Attempts);
-                notes = "passed; attempts_total=" + attemptsTotal.ToString(CultureInfo.InvariantCulture);
+                notes = "passed; collision_mode=" + collisionMode + "; attempts_total=" + attemptsTotal.ToString(CultureInfo.InvariantCulture);
                 return true;
             }
         }
@@ -983,7 +1135,7 @@ public class Script_Instance : GH_ScriptInstance
         return false;
     }
 
-    private bool SceneHasCollisionForModel(PlacementResult target, List<PlacementResult> allResults, List<GeometryBase> externalContext, double tolerance, out string collisionNote)
+    private bool SceneHasCollisionForModel(PlacementResult target, List<PlacementResult> allResults, List<GeometryBase> externalContext, double tolerance, string collisionMode, out string collisionNote)
     {
         collisionNote = "";
         List<Tuple<GeometryBase, string>> others = new List<Tuple<GeometryBase, string>>();
@@ -1017,6 +1169,12 @@ public class Script_Instance : GH_ScriptInstance
                     continue;
                 if (!BBoxIntersects(variableBox, other.Item1.GetBoundingBox(true), tolerance))
                     continue;
+
+                if (collisionMode == "bbox_fast")
+                {
+                    collisionNote = target.Placement.ModelId + " VARIABLE bbox overlap with " + other.Item2;
+                    return true;
+                }
 
                 string method;
                 if (GeometryCollides(variable, other.Item1, tolerance, out method))
@@ -1196,6 +1354,8 @@ public class Script_Instance : GH_ScriptInstance
         int attemptsTotal,
         bool ok,
         string note,
+        bool collisionEnabled,
+        string collisionMode,
         double[] anglesDeg,
         bool externalContextIncluded)
     {
@@ -1256,8 +1416,8 @@ public class Script_Instance : GH_ScriptInstance
         sb.Append("],");
 
         sb.Append("\"collision\":{");
-        AppendProp(sb, "checked", true); sb.Append(",");
-        AppendProp(sb, "mode", "variable_vs_all_other"); sb.Append(",");
+        AppendProp(sb, "checked", collisionEnabled); sb.Append(",");
+        AppendProp(sb, "mode", collisionMode); sb.Append(",");
         AppendProp(sb, "external_context_included", externalContextIncluded); sb.Append(",");
         sb.Append("\"notes\":[");
         AppendString(sb, note ?? "");

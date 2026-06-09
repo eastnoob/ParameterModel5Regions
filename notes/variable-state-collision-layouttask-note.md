@@ -213,6 +213,17 @@ the resolved four values as `angles_deg` and each placement's `angle_deg`.
 `preview_geometry_enabled=false` skips the heavy Grasshopper geometry/color/id trees.
 The material-preserving Rhino block instance preview and `scene_state_json` still update.
 
+### Performance Controls
+
+- `collision_enabled=false`: fastest live preview; skips scene-level collision retries.
+- `collision_enabled=true`, `collision_mode=bbox_fast`: live collision guard using bounding boxes only.
+- `collision_enabled=true`, `collision_mode=exact`: slower final validation using Brep/Mesh/Curve checks.
+- Block preview reuses existing Rhino instance objects when possible, updating transforms instead of deleting and reinserting every solve.
+
+Recommended default while dragging sliders is `collision_enabled=false`. Turn collision
+back on for pre-generation validation, because `bbox_fast` can be intentionally
+conservative and may reject some usable arrangements due to bounding-box overlap.
+
 ### Runtime Logic
 
 - Use GH sliders to control the external scene combination.
@@ -327,3 +338,36 @@ scene_id,scene_index,seed,empty_point,missing_model,passed,attempts_total,scene_
 - What exact external context/obstacle input type should the GH component accept?
 - What max attempt values should be exposed as sliders or inputs?
 - Should failed scenes be omitted entirely, or written to a separate failure CSV for debugging?
+
+## 2026-06-13 Incremental Progress
+
+Current GH/block sampler version is usable and no longer feels slow in live mode.
+
+Important runtime issue found: if a new Rhino document is opened, the GH sampler may show no furniture models even though the component is running. The root cause is that the Rhino document has no `SceneSampler::...` block definitions loaded. In that state GH reports an error like:
+
+```text
+Block definition not found: SceneSampler::M05::sofaAndTeatable::GROUP
+```
+
+Fix: run the block preparation script once in the active Rhino document before using block preview:
+
+```text
+scripts\prepare_model_blocks.py
+```
+
+After running it through MCP, the document contained 10 block definitions and the GH sampler inserted 8 preview block instances on:
+
+```text
+__SCENE_SAMPLER_BLOCK_PREVIEW__
+```
+
+Verified live settings:
+
+```text
+preview_geometry_enabled = false
+block_preview_enabled = true
+collision_enabled = false
+collision_mode = bbox_fast
+```
+
+This mode keeps interaction fast. `collision_enabled` is the main speed switch; exact collision should only be used for final validation, not while dragging sliders.
