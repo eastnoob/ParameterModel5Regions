@@ -13,6 +13,8 @@
 - Confirm after placement that the component type is `RhinoCodePluginGH.Components.CSharpComponent`; avoid the old component type `ScriptComponents.Component_CSNET_Script` / components marked `OLD`.
 - When component search returns multiple same-name candidates, prefer the later non-legacy Rhino 8 candidate, then verify by reading the placed component's actual type and parameters.
 - The normal Transform > Euclidean > Move component can be placed with GUID `e9eb1dcf-92f6-4d4d-84ae-96222d60f56b`; verify it has inputs `Geometry (G)` and `Motion (T)`.
-- For Rhino 8 C# Script components, write the full `Script_Instance : GH_ScriptInstance` source through the `RhinoCodePlatform.GH.IScriptComponent.Text` property, then call `SetParametersFromScript()` to rebuild inputs/outputs from the `RunScript(...)` signature.
-- Do not use the `SetSource(string)` body-only path for full GH scripts; it is useful for tiny probes but not for production `Script_Instance` scripts.
+- For Rhino 8 C# Script components under MCP, use reflection and call the public `SetSource(string)` method with the full `Script_Instance : GH_ScriptInstance` source, then call `SetParametersFromScript()` and `VariableParameterMaintenance()`.
+- `RhinoCodePlatform.GH.IScriptComponent.Text` is implemented explicitly in the current MCP C# context and does not appear as a public `Text` property; avoid compile-time references to `RhinoCodePlatform.GH` in temporary MCP scripts.
+- If new GH8 C# script inputs/outputs do not appear after `SetParametersFromScript()`, create a `ScriptVariableParam` with `CreateParameter(...)` and register it with `comp.Params.RegisterInputParam(...)` or `RegisterOutputParam(...)`; merely calling `CreateParameter(...)` is not enough.
+- For tree outputs such as `preview_geometry`, `preview_color`, and `model_ids`, ensure the `ScriptVariableParam.Access` property is set to `GH_ParamAccess.tree` after parameter rebuild.
 - GH preview geometry is not baked Rhino document geometry. Rhino viewport/document-object tools may report an empty document even when the GH C# component has valid `preview_geometry` output.

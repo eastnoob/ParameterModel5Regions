@@ -4,11 +4,13 @@
 using System;
 using System.Collections.Generic;
 using System.Globalization;
+using System.Drawing;
 using System.IO;
 using System.Linq;
 using System.Text;
 
 using Rhino;
+using Rhino.DocObjects;
 using Rhino.FileIO;
 using Rhino.Geometry;
 using Rhino.Geometry.Intersect;
@@ -28,6 +30,12 @@ public class Script_Instance : GH_ScriptInstance
     private const double RotationStepDegrees = 45.0;
     private const double DefaultTolerance = 0.01;
 
+    private string _cachedModelFolder = "";
+    private string _cachedStateCsvPath = "";
+    private Dictionary<string, List<InternalState>> _cachedStatesByFile = null;
+    private List<ModelSpec> _cachedSpecs = null;
+    private Dictionary<string, ModelGeometry> _cachedModels = null;
+
     private void RunScript(
         List<Point3d> points,
         int empty_point_slider,
@@ -46,18 +54,22 @@ public class Script_Instance : GH_ScriptInstance
         bool randomize_each_run,
         bool use_recorded_state,
         string recorded_scene_state_json,
+        object refresh_cache,
         bool run,
         ref object preview_geometry,
+        ref object preview_color,
         ref object model_ids,
         ref object passed,
         ref object notes,
         ref object scene_state_json)
     {
         DataTree<GeometryBase> geometryTree = new DataTree<GeometryBase>();
+        DataTree<Color> colorTree = new DataTree<Color>();
         DataTree<string> idTree = new DataTree<string>();
         List<string> logs = new List<string>();
 
         preview_geometry = geometryTree;
+        preview_color = colorTree;
         model_ids = idTree;
         passed = false;
         notes = "";
@@ -81,10 +93,19 @@ public class Script_Instance : GH_ScriptInstance
             int maxSceneAttempts = max_attempts_per_scene > 0 ? max_attempts_per_scene : 100;
             string resolvedModelFolder = ResolvePathOrDefault(model_folder, DefaultModelFolder);
             string resolvedStateCsvPath = ResolvePathOrDefault(state_csv_path, DefaultStateCsvPath);
+            bool refreshCache = ToBool(refresh_cache);
             List<GeometryBase> context = external_context ?? new List<GeometryBase>();
-            Dictionary<string, List<InternalState>> statesByFile = LoadPassedStatesByFile(resolvedStateCsvPath);
-            List<ModelSpec> specs = BuildModelSpecs(resolvedModelFolder, statesByFile, logs);
-            Dictionary<string, ModelGeometry> models = LoadModels(specs, logs);
+            Dictionary<string, List<InternalState>> statesByFile;
+            List<ModelSpec> specs;
+            Dictionary<string, ModelGeometry> models;
+            GetSceneSourceData(
+                resolvedModelFolder,
+                resolvedStateCsvPath,
+                refreshCache,
+                logs,
+                out statesByFile,
+                out specs,
+                out models);
 
             DecodedScene scene;
             List<PlacementResult> results;
@@ -126,7 +147,7 @@ public class Script_Instance : GH_ScriptInstance
 
             if (results != null)
             {
-                FillPreviewTrees(results, geometryTree, idTree);
+                FillPreviewTrees(results, geometryTree, colorTree, idTree);
             }
 
             string stateJson = BuildSceneStateJson(
@@ -198,6 +219,8 @@ public class Script_Instance : GH_ScriptInstance
         public GeometryBase Geometry;
         public string SourceLayer;
         public bool IsVariable;
+        public Color PreviewColor;
+        public string VisualSource;
     }
 
     private class ModelGeometry
@@ -215,7 +238,9 @@ public class Script_Instance : GH_ScriptInstance
         public bool Passed;
         public string Notes;
         public List<GeometryBase> FinalGroup = new List<GeometryBase>();
+        public List<Color> FinalGroupColors = new List<Color>();
         public List<GeometryBase> FinalVariable = new List<GeometryBase>();
+        public List<Color> FinalVariableColors = new List<Color>();
     }
 
     private string ResolvePathOrDefault(string value, string fallback)
@@ -223,16 +248,73 @@ public class Script_Instance : GH_ScriptInstance
         return string.IsNullOrWhiteSpace(value) ? fallback : value.Trim();
     }
 
+    private bool ToBool(object value)
+    {
+        if (value == null)
+            return false;
+        if (value is bool)
+            return (bool)value;
+
+        bool parsed;
+        if (bool.TryParse(value.ToString(), out parsed))
+            return parsed;
+
+        int intValue;
+        if (int.TryParse(value.ToString(), NumberStyles.Integer, CultureInfo.InvariantCulture, out intValue))
+            return intValue != 0;
+
+        return false;
+    }
+
     private int CreateRunSeed(int baseSeed)
     {
         unchecked
         {
             int seed = baseSeed;
-            seed = seed * 397 ^ Environment.TickCount;
+            seed = seed * 397 ^ System.Environment.TickCount;
             seed = seed * 397 ^ DateTime.UtcNow.Ticks.GetHashCode();
             seed = seed * 397 ^ Guid.NewGuid().GetHashCode();
             return seed;
         }
+    }
+
+    private bool CacheIsValid(string modelFolder, string stateCsvPath)
+    {
+        return _cachedStatesByFile != null &&
+               _cachedSpecs != null &&
+               _cachedModels != null &&
+               string.Equals(_cachedModelFolder, modelFolder, StringComparison.OrdinalIgnoreCase) &&
+               string.Equals(_cachedStateCsvPath, stateCsvPath, StringComparison.OrdinalIgnoreCase);
+    }
+
+    private void GetSceneSourceData(
+        string modelFolder,
+        string stateCsvPath,
+        bool refreshCache,
+        List<string> logs,
+        out Dictionary<string, List<InternalState>> statesByFile,
+        out List<ModelSpec> specs,
+        out Dictionary<string, ModelGeometry> models)
+    {
+        if (!refreshCache && CacheIsValid(modelFolder, stateCsvPath))
+        {
+            statesByFile = _cachedStatesByFile;
+            specs = _cachedSpecs;
+            models = _cachedModels;
+            logs.Add("cache=reused");
+            return;
+        }
+
+        statesByFile = LoadPassedStatesByFile(stateCsvPath);
+        specs = BuildModelSpecs(modelFolder, statesByFile, logs);
+        models = LoadModels(specs, logs);
+
+        _cachedModelFolder = modelFolder;
+        _cachedStateCsvPath = stateCsvPath;
+        _cachedStatesByFile = statesByFile;
+        _cachedSpecs = specs;
+        _cachedModels = models;
+        logs.Add("cache=refreshed");
     }
 
     private List<ModelSpec> BuildModelSpecs(string modelFolder, Dictionary<string, List<InternalState>> statesByFile, List<string> logs)
@@ -478,9 +560,11 @@ public class Script_Instance : GH_ScriptInstance
 
             int variableLayerIndex = -1;
             Dictionary<int, string> layerNames = new Dictionary<int, string>();
+            Dictionary<int, Layer> layersByIndex = new Dictionary<int, Layer>();
             foreach (var layer in file.AllLayers)
             {
                 layerNames[layer.Index] = layer.FullPath;
+                layersByIndex[layer.Index] = layer;
                 if (layer.Name.Equals(VariableLayerName, StringComparison.OrdinalIgnoreCase))
                     variableLayerIndex = layer.Index;
             }
@@ -500,11 +584,15 @@ public class Script_Instance : GH_ScriptInstance
 
                 bool isVariable = obj.Attributes.LayerIndex == variableLayerIndex;
                 string sourceLayer = layerNames.ContainsKey(obj.Attributes.LayerIndex) ? layerNames[obj.Attributes.LayerIndex] : "";
+                string visualSource;
+                Color previewColor = ResolvePreviewColor(file, obj, layersByIndex, out visualSource);
                 SourceGeometry source = new SourceGeometry
                 {
                     Geometry = duplicate,
                     SourceLayer = sourceLayer,
-                    IsVariable = isVariable
+                    IsVariable = isVariable,
+                    PreviewColor = previewColor,
+                    VisualSource = visualSource
                 };
 
                 if (isVariable)
@@ -518,6 +606,54 @@ public class Script_Instance : GH_ScriptInstance
         }
 
         return models;
+    }
+
+    private Color ResolvePreviewColor(File3dm file, File3dmObject obj, Dictionary<int, Layer> layersByIndex, out string visualSource)
+    {
+        visualSource = "default";
+        Color fallback = Color.LightGray;
+
+        if (obj == null || obj.Attributes == null)
+            return fallback;
+
+        if (obj.Attributes.ColorSource == ObjectColorSource.ColorFromObject)
+        {
+            visualSource = "object_color";
+            return obj.Attributes.ObjectColor;
+        }
+
+        if (obj.Attributes.MaterialSource == ObjectMaterialSource.MaterialFromObject)
+        {
+            int materialIndex = obj.Attributes.MaterialIndex;
+            if (materialIndex >= 0)
+            {
+                Material material = FindMaterialByIndex(file, materialIndex);
+                if (material != null)
+                {
+                    visualSource = "object_material";
+                    return material.DiffuseColor;
+                }
+            }
+        }
+
+        Layer layer;
+        if (layersByIndex.TryGetValue(obj.Attributes.LayerIndex, out layer) && layer != null)
+        {
+            visualSource = "layer_color";
+            return layer.Color;
+        }
+
+        return fallback;
+    }
+
+    private Material FindMaterialByIndex(File3dm file, int materialIndex)
+    {
+        foreach (Material material in file.AllMaterials)
+        {
+            if (material != null && material.Index == materialIndex)
+                return material;
+        }
+        return null;
     }
 
     private Point3d GetVariableGroupCenter(ModelGeometry model)
@@ -611,14 +747,20 @@ public class Script_Instance : GH_ScriptInstance
         {
             GeometryBase final = DuplicateTransformed(source.Geometry, placementTransform);
             if (final != null)
+            {
                 result.FinalGroup.Add(final);
+                result.FinalGroupColors.Add(source.PreviewColor);
+            }
         }
 
         foreach (SourceGeometry source in model.Variable)
         {
             GeometryBase final = DuplicateTransformed(source.Geometry, variableTransform);
             if (final != null)
+            {
                 result.FinalVariable.Add(final);
+                result.FinalVariableColors.Add(source.PreviewColor);
+            }
         }
 
         return result;
@@ -865,22 +1007,24 @@ public class Script_Instance : GH_ScriptInstance
         return true;
     }
 
-    private void FillPreviewTrees(List<PlacementResult> results, DataTree<GeometryBase> geometryTree, DataTree<string> idTree)
+    private void FillPreviewTrees(List<PlacementResult> results, DataTree<GeometryBase> geometryTree, DataTree<Color> colorTree, DataTree<string> idTree)
     {
         foreach (PlacementResult result in results)
         {
             GH_Path groupPath = new GH_Path(result.Placement.Slot, 0);
             GH_Path variablePath = new GH_Path(result.Placement.Slot, 1);
 
-            foreach (GeometryBase g in result.FinalGroup)
+            for (int i = 0; i < result.FinalGroup.Count; i++)
             {
-                geometryTree.Add(g, groupPath);
+                geometryTree.Add(result.FinalGroup[i], groupPath);
+                colorTree.Add(i < result.FinalGroupColors.Count ? result.FinalGroupColors[i] : Color.LightGray, groupPath);
                 idTree.Add(result.Placement.ModelId + ":GROUP", groupPath);
             }
 
-            foreach (GeometryBase g in result.FinalVariable)
+            for (int i = 0; i < result.FinalVariable.Count; i++)
             {
-                geometryTree.Add(g, variablePath);
+                geometryTree.Add(result.FinalVariable[i], variablePath);
+                colorTree.Add(i < result.FinalVariableColors.Count ? result.FinalVariableColors[i] : Color.LightGray, variablePath);
                 idTree.Add(result.Placement.ModelId + ":VARIABLE", variablePath);
             }
         }
