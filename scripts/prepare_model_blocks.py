@@ -1,0 +1,200 @@
+import csv
+import os
+import re
+
+import Rhino
+from Rhino import FileIO
+from Rhino.DocObjects import ObjectMaterialSource
+from Rhino.Geometry import Point3d
+
+
+MODEL_FOLDER = r"D:\PROJECTS\RhinoGH\ParameterModel5Regions\fufurniture_group"
+STATE_CSV_PATH = r"D:\PROJECTS\RhinoGH\ParameterModel5Regions\fufurniture_group\variable_state_collision_layouttask_style.csv"
+VARIABLE_LAYER_NAME = "VARIABLE"
+BLOCK_PREFIX = "SceneSampler"
+GROUP_SUFFIX = "::GROUP"
+VARIABLE_SUFFIX = "::VARIABLE"
+
+
+def safe_name(value):
+    value = (value or "unnamed").strip()
+    value = re.sub(r'[<>:"/\\|?*\x00-\x1f]', "_", value)
+    return value
+
+
+def read_passed_file_names(csv_path):
+    names = set()
+    with open(csv_path, "r", encoding="utf-8-sig", newline="") as f:
+        for row in csv.DictReader(f):
+            if row.get("passed", "").lower() == "true":
+                names.add(row.get("file_name", ""))
+    return names
+
+
+def build_model_specs():
+    if not os.path.isdir(MODEL_FOLDER):
+        raise RuntimeError("Model folder not found: {}".format(MODEL_FOLDER))
+    if not os.path.isfile(STATE_CSV_PATH):
+        raise RuntimeError("State CSV not found: {}".format(STATE_CSV_PATH))
+
+    passed = read_passed_file_names(STATE_CSV_PATH)
+    existing = {
+        os.path.basename(path).lower(): path
+        for path in os.listdir(MODEL_FOLDER)
+        if path.lower().endswith(".3dm")
+        for path in [os.path.join(MODEL_FOLDER, path)]
+    }
+    matched_names = sorted(
+        [name for name in passed if name.lower() in existing],
+        key=lambda s: s.lower(),
+    )
+    if len(matched_names) != 5:
+        raise RuntimeError(
+            "Expected exactly 5 matched models, found {}: {}".format(
+                len(matched_names), ", ".join(matched_names)
+            )
+        )
+
+    specs = []
+    for i, file_name in enumerate(matched_names):
+        specs.append(
+            {
+                "model_id": "M{:02d}".format(i + 1),
+                "file_name": file_name,
+                "file_path": existing[file_name.lower()],
+            }
+        )
+    return specs
+
+
+def block_base_name(spec):
+    return "{}::{}::{}".format(
+        BLOCK_PREFIX,
+        spec["model_id"],
+        safe_name(os.path.splitext(spec["file_name"])[0]),
+    )
+
+
+def unique_material_name(doc, base_name):
+    base_name = safe_name(base_name or "SceneSampler_Material")
+    candidate = base_name
+    suffix = 1
+    while doc.Materials.Find(candidate, True) >= 0:
+        suffix += 1
+        candidate = "{}_{}".format(base_name, suffix)
+    return candidate
+
+
+def import_materials(doc, file3dm):
+    material_map = {}
+    for source in file3dm.AllMaterials:
+        if source is None:
+            continue
+        target = Rhino.DocObjects.Material(source)
+        target.Name = unique_material_name(doc, "SceneSampler_" + safe_name(source.Name))
+        target_index = doc.Materials.Add(target)
+        if target_index >= 0:
+            material_map[source.Index] = target_index
+    return material_map
+
+
+def remap_material(attributes, material_map):
+    old_index = attributes.MaterialIndex
+    if old_index >= 0 and old_index in material_map:
+        attributes.MaterialIndex = material_map[old_index]
+        attributes.MaterialSource = ObjectMaterialSource.MaterialFromObject
+
+
+def ensure_block_definition(doc, name, source_objects, logs):
+    existing = doc.InstanceDefinitions.Find(name, True)
+    if existing is not None:
+        logs.append("block exists: {} index={}".format(name, existing.Index))
+        return existing.Index
+
+    if not source_objects:
+        raise RuntimeError("Cannot create empty block definition: {}".format(name))
+
+    geometries = [item[0] for item in source_objects]
+    attributes = [item[1] for item in source_objects]
+    index = doc.InstanceDefinitions.Add(
+        name,
+        "Scene sampler block definition generated from source .3dm",
+        Point3d.Origin,
+        geometries,
+        attributes,
+    )
+    if index < 0:
+        raise RuntimeError("Failed to add block definition: {}".format(name))
+
+    logs.append("block created: {} index={} objects={}".format(name, index, len(source_objects)))
+    return index
+
+
+def build_model_blocks(doc, spec, logs):
+    base = block_base_name(spec)
+    group_name = base + GROUP_SUFFIX
+    variable_name = base + VARIABLE_SUFFIX
+    existing_group = doc.InstanceDefinitions.Find(group_name, True)
+    existing_variable = doc.InstanceDefinitions.Find(variable_name, True)
+    if existing_group is not None and existing_variable is not None:
+        logs.append(
+            "{} blocks already exist: group={} variable={}".format(
+                spec["model_id"], existing_group.Index, existing_variable.Index
+            )
+        )
+        return
+
+    file3dm = FileIO.File3dm.Read(spec["file_path"])
+    if file3dm is None:
+        raise RuntimeError("Failed to read 3dm: {}".format(spec["file_path"]))
+
+    variable_layer_index = -1
+    for layer in file3dm.AllLayers:
+        if layer.Name.lower() == VARIABLE_LAYER_NAME.lower():
+            variable_layer_index = layer.Index
+            break
+    if variable_layer_index < 0:
+        raise RuntimeError("VARIABLE layer not found in {}".format(spec["file_name"]))
+
+    material_map = import_materials(doc, file3dm)
+    group_objects = []
+    variable_objects = []
+
+    for obj in file3dm.Objects:
+        if obj is None or obj.Geometry is None or obj.Attributes is None:
+            continue
+        geometry = obj.Geometry.Duplicate()
+        if geometry is None:
+            continue
+        attributes = obj.Attributes.Duplicate()
+        remap_material(attributes, material_map)
+        attributes.LayerIndex = -1
+        if obj.Attributes.LayerIndex == variable_layer_index:
+            variable_objects.append((geometry, attributes))
+        else:
+            group_objects.append((geometry, attributes))
+
+    group_index = ensure_block_definition(doc, group_name, group_objects, logs)
+    variable_index = ensure_block_definition(doc, variable_name, variable_objects, logs)
+    logs.append(
+        "{} blocks ready: group={} variable={} groupObjects={} variableObjects={}".format(
+            spec["model_id"], group_index, variable_index, len(group_objects), len(variable_objects)
+        )
+    )
+
+
+def main():
+    doc = __rhino_doc__
+    logs = []
+    specs = build_model_specs()
+    logs.append(
+        "matched models: "
+        + ", ".join("{}={}".format(s["model_id"], s["file_name"]) for s in specs)
+    )
+    for spec in specs:
+        build_model_blocks(doc, spec, logs)
+    doc.Views.Redraw()
+    print("\n".join(logs))
+
+
+main()

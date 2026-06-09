@@ -29,6 +29,10 @@ public class Script_Instance : GH_ScriptInstance
     private const double MoveUnit = 500.0;
     private const double RotationStepDegrees = 45.0;
     private const double DefaultTolerance = 0.01;
+    private const string DefaultBlockPreviewLayerName = "__SCENE_SAMPLER_BLOCK_PREVIEW__";
+    private const string BlockPrefix = "SceneSampler";
+    private const string GroupBlockSuffix = "::GROUP";
+    private const string VariableBlockSuffix = "::VARIABLE";
 
     private string _cachedModelFolder = "";
     private string _cachedStateCsvPath = "";
@@ -41,10 +45,10 @@ public class Script_Instance : GH_ScriptInstance
         int empty_point_slider,
         int missing_model_slider,
         int permutation_slider,
-        int angle_1_slider,
-        int angle_2_slider,
-        int angle_3_slider,
-        int angle_4_slider,
+        object angle_1_deg,
+        object angle_2_deg,
+        object angle_3_deg,
+        object angle_4_deg,
         int random_seed_slider,
         int max_attempts_per_model,
         int max_attempts_per_scene,
@@ -55,6 +59,10 @@ public class Script_Instance : GH_ScriptInstance
         bool use_recorded_state,
         string recorded_scene_state_json,
         object refresh_cache,
+        object block_preview_enabled,
+        object clear_block_preview,
+        object block_preview_layer_name,
+        object preview_geometry_enabled,
         bool run,
         ref object preview_geometry,
         ref object preview_color,
@@ -94,6 +102,17 @@ public class Script_Instance : GH_ScriptInstance
             string resolvedModelFolder = ResolvePathOrDefault(model_folder, DefaultModelFolder);
             string resolvedStateCsvPath = ResolvePathOrDefault(state_csv_path, DefaultStateCsvPath);
             bool refreshCache = ToBool(refresh_cache);
+            bool blockPreviewEnabled = ToBool(block_preview_enabled);
+            bool clearBlockPreview = ToBool(clear_block_preview);
+            bool previewGeometryEnabled = ToBool(preview_geometry_enabled);
+            string resolvedBlockPreviewLayer = ResolvePathOrDefault(ToText(block_preview_layer_name), DefaultBlockPreviewLayerName);
+            double[] resolvedAngles = new double[]
+            {
+                ToDouble(angle_1_deg),
+                ToDouble(angle_2_deg),
+                ToDouble(angle_3_deg),
+                ToDouble(angle_4_deg)
+            };
             List<GeometryBase> context = external_context ?? new List<GeometryBase>();
             Dictionary<string, List<InternalState>> statesByFile;
             List<ModelSpec> specs;
@@ -130,7 +149,7 @@ public class Script_Instance : GH_ScriptInstance
                     empty_point_slider,
                     missing_model_slider,
                     permutation_slider,
-                    new int[] { angle_1_slider, angle_2_slider, angle_3_slider, angle_4_slider });
+                    resolvedAngles);
 
                 results = BuildInitialResults(scene, statesByFile, models, effectiveSeed);
                 ok = ResolveSceneByResampling(
@@ -147,7 +166,28 @@ public class Script_Instance : GH_ScriptInstance
 
             if (results != null)
             {
-                FillPreviewTrees(results, geometryTree, colorTree, idTree);
+                if (previewGeometryEnabled)
+                    FillPreviewTrees(results, geometryTree, colorTree, idTree);
+                else
+                    logs.Add("GH geometry preview disabled; using block preview / JSON outputs.");
+            }
+
+            if (clearBlockPreview && RhinoDocument != null)
+            {
+                int cleared = ClearObjectsOnLayer(RhinoDocument, resolvedBlockPreviewLayer);
+                logs.Add("block preview manually cleared: " + cleared.ToString(CultureInfo.InvariantCulture));
+            }
+
+            if (blockPreviewEnabled)
+            {
+                if (RhinoDocument == null)
+                {
+                    logs.Add("block preview skipped: RhinoDocument is null.");
+                }
+                else if (results != null)
+                {
+                    RebuildBlockPreview(RhinoDocument, results, models, resolvedBlockPreviewLayer, logs);
+                }
             }
 
             string stateJson = BuildSceneStateJson(
@@ -159,7 +199,7 @@ public class Script_Instance : GH_ScriptInstance
                 attemptsTotal,
                 ok,
                 resolveNotes,
-                new int[] { angle_1_slider, angle_2_slider, angle_3_slider, angle_4_slider },
+                resolvedAngles,
                 context.Count > 0);
 
             passed = ok;
@@ -189,7 +229,6 @@ public class Script_Instance : GH_ScriptInstance
         public Point3d Point;
         public string ModelId;
         public string FileName;
-        public int AngleSlider;
         public double AngleDeg;
     }
 
@@ -248,6 +287,11 @@ public class Script_Instance : GH_ScriptInstance
         return string.IsNullOrWhiteSpace(value) ? fallback : value.Trim();
     }
 
+    private string ToText(object value)
+    {
+        return value == null ? "" : value.ToString();
+    }
+
     private bool ToBool(object value)
     {
         if (value == null)
@@ -264,6 +308,26 @@ public class Script_Instance : GH_ScriptInstance
             return intValue != 0;
 
         return false;
+    }
+
+    private double ToDouble(object value)
+    {
+        if (value == null)
+            return 0.0;
+        if (value is double)
+            return (double)value;
+        if (value is float)
+            return (float)value;
+        if (value is int)
+            return (int)value;
+        if (value is long)
+            return (long)value;
+
+        double parsed;
+        if (double.TryParse(value.ToString(), NumberStyles.Float, CultureInfo.InvariantCulture, out parsed))
+            return parsed;
+
+        return 0.0;
     }
 
     private int CreateRunSeed(int baseSeed)
@@ -371,12 +435,6 @@ public class Script_Instance : GH_ScriptInstance
         return Math.Min(max, Math.Max(min, value));
     }
 
-    private double AngleFromSlider(int value)
-    {
-        int clamped = ClampIndexSlider(value, 1, 12);
-        return (clamped - 1) * 30.0;
-    }
-
     private List<int[]> BuildPermutations4()
     {
         List<int[]> result = new List<int[]>();
@@ -405,7 +463,7 @@ public class Script_Instance : GH_ScriptInstance
         }
     }
 
-    private DecodedScene DecodeScene(List<Point3d> points, List<ModelSpec> specs, int emptySlider, int missingSlider, int permutationSlider, int[] angleSliders)
+    private DecodedScene DecodeScene(List<Point3d> points, List<ModelSpec> specs, int emptySlider, int missingSlider, int permutationSlider, double[] anglesDeg)
     {
         int emptyIndex = ClampIndexSlider(emptySlider, 1, 5) - 1;
         int missingIndex = ClampIndexSlider(missingSlider, 1, 5) - 1;
@@ -429,7 +487,6 @@ public class Script_Instance : GH_ScriptInstance
         {
             ModelSpec model = selectedModels[permutation[slot]];
             int pointIndex = pointIndices[slot];
-            int angleSlider = ClampIndexSlider(angleSliders[slot], 1, 12);
             scene.Placements.Add(new PlacementSpec
             {
                 Slot = slot + 1,
@@ -438,8 +495,7 @@ public class Script_Instance : GH_ScriptInstance
                 Point = points[pointIndex],
                 ModelId = model.ModelId,
                 FileName = model.FileName,
-                AngleSlider = angleSlider,
-                AngleDeg = AngleFromSlider(angleSlider)
+                AngleDeg = slot < anglesDeg.Length ? anglesDeg[slot] : 0.0
             });
         }
 
@@ -678,6 +734,107 @@ public class Script_Instance : GH_ScriptInstance
         Transform rotation = Transform.Rotation(RhinoMath.ToRadians(rhinoRotationSteps * RotationStepDegrees), Vector3d.ZAxis, center);
         Transform translation = Transform.Translation(state.XSteps * MoveUnit, state.YSteps * MoveUnit, 0.0);
         return translation * rotation;
+    }
+
+    private int EnsureLayer(RhinoDoc doc, string layerName)
+    {
+        int index = doc.Layers.FindByFullPath(layerName, -1);
+        if (index >= 0)
+            return index;
+
+        Layer layer = new Layer();
+        layer.Name = layerName;
+        index = doc.Layers.Add(layer);
+        if (index < 0)
+            throw new InvalidOperationException("Failed to create preview layer: " + layerName);
+
+        return index;
+    }
+
+    private int ClearObjectsOnLayer(RhinoDoc doc, string layerName)
+    {
+        RhinoObject[] existing = doc.Objects.FindByLayer(layerName);
+        if (existing == null || existing.Length == 0)
+            return 0;
+
+        int deleted = 0;
+        foreach (RhinoObject obj in existing)
+        {
+            if (obj != null && doc.Objects.Delete(obj.Id, true))
+                deleted++;
+        }
+        return deleted;
+    }
+
+    private string BlockBaseName(ModelSpec spec)
+    {
+        string name = Path.GetFileNameWithoutExtension(spec.FileName);
+        foreach (char c in Path.GetInvalidFileNameChars())
+            name = name.Replace(c, '_');
+        name = name.Replace(':', '_');
+        return BlockPrefix + "::" + spec.ModelId + "::" + name;
+    }
+
+    private int FindInstanceDefinition(RhinoDoc doc, string name)
+    {
+        InstanceDefinition definition = doc.InstanceDefinitions.Find(name, true);
+        return definition == null ? -1 : definition.Index;
+    }
+
+    private Guid AddBlockInstance(RhinoDoc doc, string blockName, Transform transform, int layerIndex, string objectName)
+    {
+        int definitionIndex = FindInstanceDefinition(doc, blockName);
+        if (definitionIndex < 0)
+            throw new InvalidOperationException("Block definition not found: " + blockName);
+
+        ObjectAttributes attributes = new ObjectAttributes();
+        attributes.LayerIndex = layerIndex;
+        attributes.Name = objectName;
+        attributes.MaterialSource = ObjectMaterialSource.MaterialFromParent;
+
+        Guid id = doc.Objects.AddInstanceObject(definitionIndex, transform, attributes);
+        if (id == Guid.Empty)
+            throw new InvalidOperationException("Failed to add block instance: " + blockName);
+
+        return id;
+    }
+
+    private int RebuildBlockPreview(RhinoDoc doc, List<PlacementResult> results, Dictionary<string, ModelGeometry> models, string layerName, List<string> logs)
+    {
+        int layerIndex = EnsureLayer(doc, layerName);
+        int cleared = ClearObjectsOnLayer(doc, layerName);
+        int inserted = 0;
+
+        foreach (PlacementResult result in results)
+        {
+            string baseName = BlockBaseName(new ModelSpec
+            {
+                ModelId = result.Placement.ModelId,
+                FileName = result.Placement.FileName,
+                FilePath = ""
+            });
+            string groupBlockName = baseName + GroupBlockSuffix;
+            string variableBlockName = baseName + VariableBlockSuffix;
+
+            Transform placementTransform = BuildPlacementTransform(result.Placement.Point, result.Placement.AngleDeg);
+            ModelGeometry model;
+            if (!models.TryGetValue(result.Placement.ModelId, out model))
+                throw new InvalidOperationException("Model geometry not found for block preview: " + result.Placement.ModelId);
+
+            Transform internalTransform = BuildInternalVariableTransform(model, result.State);
+            Transform variableTransform = placementTransform * internalTransform;
+
+            AddBlockInstance(doc, groupBlockName, placementTransform, layerIndex, result.Placement.ModelId + "::GROUP");
+            inserted++;
+            AddBlockInstance(doc, variableBlockName, variableTransform, layerIndex, result.Placement.ModelId + "::VARIABLE");
+            inserted++;
+        }
+
+        doc.Views.Redraw();
+        logs.Add("block preview layer=" + layerName +
+                 " cleared=" + cleared.ToString(CultureInfo.InvariantCulture) +
+                 " inserted=" + inserted.ToString(CultureInfo.InvariantCulture));
+        return inserted;
     }
 
     private GeometryBase DuplicateTransformed(GeometryBase geometry, Transform transform)
@@ -1039,7 +1196,7 @@ public class Script_Instance : GH_ScriptInstance
         int attemptsTotal,
         bool ok,
         string note,
-        int[] angleSliders,
+        double[] anglesDeg,
         bool externalContextIncluded)
     {
         StringBuilder sb = new StringBuilder();
@@ -1059,11 +1216,11 @@ public class Script_Instance : GH_ScriptInstance
         AppendProp(sb, "empty_point_slider", scene == null ? 0 : scene.EmptyPointSlider); sb.Append(",");
         AppendProp(sb, "missing_model_slider", scene == null ? 0 : scene.MissingModelSlider); sb.Append(",");
         AppendProp(sb, "permutation_slider", scene == null ? 0 : scene.PermutationSlider); sb.Append(",");
-        sb.Append("\"angle_sliders\":[");
-        for (int i = 0; i < angleSliders.Length; i++)
+        sb.Append("\"angles_deg\":[");
+        for (int i = 0; i < anglesDeg.Length; i++)
         {
             if (i > 0) sb.Append(",");
-            sb.Append(angleSliders[i].ToString(CultureInfo.InvariantCulture));
+            sb.Append(anglesDeg[i].ToString(CultureInfo.InvariantCulture));
         }
         sb.Append("],");
         AppendProp(sb, "random_seed_slider", randomSeed); sb.Append(",");
@@ -1081,7 +1238,6 @@ public class Script_Instance : GH_ScriptInstance
             AppendProp(sb, "file_name", result.Placement.FileName); sb.Append(",");
             AppendProp(sb, "point_id", result.Placement.PointId); sb.Append(",");
             AppendProp(sb, "point_index", result.Placement.PointIndex); sb.Append(",");
-            AppendProp(sb, "angle_slider", result.Placement.AngleSlider); sb.Append(",");
             AppendProp(sb, "angle_deg", result.Placement.AngleDeg); sb.Append(",");
             AppendProp(sb, "variable_state_label", result.State == null ? "" : result.State.StateLabel); sb.Append(",");
             sb.Append("\"variable_state\":{");
@@ -1194,6 +1350,8 @@ public class Script_Instance : GH_ScriptInstance
                 int slot = ExtractInt(placementJson, "slot");
                 int angleSlider = ExtractInt(placementJson, "angle_slider");
                 double angleDeg = ExtractDouble(placementJson, "angle_deg");
+                if (Math.Abs(angleDeg) < 1e-9 && angleSlider > 0)
+                    angleDeg = (ClampIndexSlider(angleSlider, 1, 12) - 1) * 30.0;
                 string stateLabel = ExtractString(placementJson, "variable_state_label");
                 int dx = ExtractInt(placementJson, "dx_steps");
                 int dy = ExtractInt(placementJson, "dy_steps");
@@ -1208,7 +1366,6 @@ public class Script_Instance : GH_ScriptInstance
                     PointIndex = pointIndex,
                     PointId = PointId(pointIndex - 1),
                     Point = points[pointIndex - 1],
-                    AngleSlider = angleSlider,
                     AngleDeg = angleDeg
                 };
 

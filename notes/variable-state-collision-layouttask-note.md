@@ -190,20 +190,28 @@ Recommended first-version sliders:
 empty_point_slider: 1-5
 missing_model_slider: 1-5
 permutation_slider: 1-24
-angle_1_slider: 1-12
-angle_2_slider: 1-12
-angle_3_slider: 1-12
-angle_4_slider: 1-12
+angle_1_deg: degree value for occupied slot 1
+angle_2_deg: degree value for occupied slot 2
+angle_3_deg: degree value for occupied slot 3
+angle_4_deg: degree value for occupied slot 4
 random_seed_slider: integer
+preview_geometry_enabled: false by default when block preview is used
 ```
 
-Angle mapping:
+Angle calculation belongs outside the sampler:
 
 ```text
-angle_deg = (angle_slider - 1) * 30
+360 constant + external GH slider/division logic -> angle_N_deg
 ```
 
-So slider `1` means `0°`, and slider `12` means `330°`.
+The sampler does not read slider ranges and does not calculate angle steps. It receives
+the final degree value directly. This keeps four one-to-one controls while allowing the
+GH canvas outside the C# component to decide whether the angle comes from `360 / 12`,
+`360 / 8`, a single shared angle, or any other construction. `scene_state_json` records
+the resolved four values as `angles_deg` and each placement's `angle_deg`.
+
+`preview_geometry_enabled=false` skips the heavy Grasshopper geometry/color/id trees.
+The material-preserving Rhino block instance preview and `scene_state_json` still update.
 
 ### Runtime Logic
 
@@ -227,7 +235,24 @@ M02:VARIABLE
 
 This prevents different models' `VARIABLE` layers from mixing.
 
-First version should prefer GH data tree / in-memory geometry management for live preview. If material quality in screenshots is not good enough, upgrade to a Rhino block / temporary bake approach.
+First version used GH data tree / in-memory geometry management for live preview. Material quality was not good enough because GH `Custom Preview` color output cannot preserve bitmap textures, so the active material-preserving path now uses Rhino block instances instead of exploded baked geometry.
+
+### Two-Stage Block Preview
+
+Run `scripts/prepare_model_blocks.py` in Rhino before using block preview mode. It reads the five matched `.3dm` files, splits each model into two sibling block definitions, and preserves the original WorldXY coordinate frame:
+
+```text
+SceneSampler::M01::<model-name>::GROUP
+SceneSampler::M01::<model-name>::VARIABLE
+```
+
+The GH sampler then inserts temporary `InstanceObject`s on:
+
+```text
+__SCENE_SAMPLER_BLOCK_PREVIEW__
+```
+
+The preview layer is cleared and rebuilt on each enabled solve. GROUP instances use the overall placement transform. VARIABLE instances use the same placement transform plus the sampled internal action transform. This keeps the source `.3dm` GROUP/VARIABLE relative position while allowing VARIABLE to move independently.
 
 ### Transform Order
 
