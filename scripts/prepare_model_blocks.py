@@ -10,16 +10,28 @@ from Rhino.Geometry import Point3d
 
 MODEL_FOLDER = r"D:\PROJECTS\RhinoGH\ParameterModel5Regions\fufurniture_group"
 STATE_CSV_PATH = r"D:\PROJECTS\RhinoGH\ParameterModel5Regions\fufurniture_group\variable_state_collision_layouttask_style.csv"
+GROUP_LAYER_NAME = "GROUP"
 VARIABLE_LAYER_NAME = "VARIABLE"
 BLOCK_PREFIX = "SceneSampler"
 GROUP_SUFFIX = "::GROUP"
 VARIABLE_SUFFIX = "::VARIABLE"
+PREVIEW_LAYER_NAME = "__SCENE_SAMPLER_BLOCK_PREVIEW__"
+REBUILD_EXISTING_BLOCKS = True
 
 
 def safe_name(value):
     value = (value or "unnamed").strip()
     value = re.sub(r'[<>:"/\\|?*\x00-\x1f]', "_", value)
     return value
+
+
+def classify_block_layer(layer_name):
+    name = (layer_name or "").strip().lower()
+    if name == GROUP_LAYER_NAME.lower():
+        return "group"
+    if name == VARIABLE_LAYER_NAME.lower():
+        return "variable"
+    return None
 
 
 def read_passed_file_names(csv_path):
@@ -130,13 +142,41 @@ def ensure_block_definition(doc, name, source_objects, logs):
     return index
 
 
+def delete_existing_block_definition(doc, name, logs):
+    existing = doc.InstanceDefinitions.Find(name, True)
+    if existing is None:
+        return
+
+    # These are generated SceneSampler definitions. Delete references first so
+    # rerunning this preprocessing script reflects source layer filtering.
+    try:
+        deleted = doc.InstanceDefinitions.Delete(existing.Index, True, True)
+    except TypeError:
+        deleted = doc.InstanceDefinitions.Delete(existing.Index, True)
+
+    logs.append("block deleted for rebuild: {} deleted={}".format(name, deleted))
+
+
+def clear_preview_layer_instances(doc, logs):
+    layer = doc.Layers.FindName(PREVIEW_LAYER_NAME)
+    if layer is None:
+        return
+
+    deleted = 0
+    for rhino_object in list(doc.Objects.FindByLayer(layer)):
+        if doc.Objects.Delete(rhino_object.Id, True):
+            deleted += 1
+    if deleted:
+        logs.append("preview instances deleted: layer={} count={}".format(PREVIEW_LAYER_NAME, deleted))
+
+
 def build_model_blocks(doc, spec, logs):
     base = block_base_name(spec)
     group_name = base + GROUP_SUFFIX
     variable_name = base + VARIABLE_SUFFIX
     existing_group = doc.InstanceDefinitions.Find(group_name, True)
     existing_variable = doc.InstanceDefinitions.Find(variable_name, True)
-    if existing_group is not None and existing_variable is not None:
+    if not REBUILD_EXISTING_BLOCKS and existing_group is not None and existing_variable is not None:
         logs.append(
             "{} blocks already exist: group={} variable={}".format(
                 spec["model_id"], existing_group.Index, existing_variable.Index
@@ -148,37 +188,58 @@ def build_model_blocks(doc, spec, logs):
     if file3dm is None:
         raise RuntimeError("Failed to read 3dm: {}".format(spec["file_path"]))
 
-    variable_layer_index = -1
+    layer_indices = {}
     for layer in file3dm.AllLayers:
-        if layer.Name.lower() == VARIABLE_LAYER_NAME.lower():
-            variable_layer_index = layer.Index
-            break
-    if variable_layer_index < 0:
+        role = classify_block_layer(layer.Name)
+        if role is not None:
+            layer_indices[role] = layer.Index
+    if "group" not in layer_indices:
+        raise RuntimeError("GROUP layer not found in {}".format(spec["file_name"]))
+    if "variable" not in layer_indices:
         raise RuntimeError("VARIABLE layer not found in {}".format(spec["file_name"]))
 
     material_map = import_materials(doc, file3dm)
     group_objects = []
     variable_objects = []
+    skipped_objects = 0
 
     for obj in file3dm.Objects:
         if obj is None or obj.Geometry is None or obj.Attributes is None:
             continue
+        layer_role = None
+        if obj.Attributes.LayerIndex == layer_indices["group"]:
+            layer_role = "group"
+        elif obj.Attributes.LayerIndex == layer_indices["variable"]:
+            layer_role = "variable"
+        else:
+            skipped_objects += 1
+            continue
+
         geometry = obj.Geometry.Duplicate()
         if geometry is None:
             continue
         attributes = obj.Attributes.Duplicate()
         remap_material(attributes, material_map)
         attributes.LayerIndex = -1
-        if obj.Attributes.LayerIndex == variable_layer_index:
-            variable_objects.append((geometry, attributes))
-        else:
+        if layer_role == "group":
             group_objects.append((geometry, attributes))
+        elif layer_role == "variable":
+            variable_objects.append((geometry, attributes))
+
+    if not group_objects:
+        raise RuntimeError("GROUP layer has no importable objects in {}".format(spec["file_name"]))
+    if not variable_objects:
+        raise RuntimeError("VARIABLE layer has no importable objects in {}".format(spec["file_name"]))
+
+    if REBUILD_EXISTING_BLOCKS:
+        delete_existing_block_definition(doc, group_name, logs)
+        delete_existing_block_definition(doc, variable_name, logs)
 
     group_index = ensure_block_definition(doc, group_name, group_objects, logs)
     variable_index = ensure_block_definition(doc, variable_name, variable_objects, logs)
     logs.append(
-        "{} blocks ready: group={} variable={} groupObjects={} variableObjects={}".format(
-            spec["model_id"], group_index, variable_index, len(group_objects), len(variable_objects)
+        "{} blocks ready: group={} variable={} groupObjects={} variableObjects={} skippedOtherLayerObjects={}".format(
+            spec["model_id"], group_index, variable_index, len(group_objects), len(variable_objects), skipped_objects
         )
     )
 
@@ -191,6 +252,8 @@ def main():
         "matched models: "
         + ", ".join("{}={}".format(s["model_id"], s["file_name"]) for s in specs)
     )
+    if REBUILD_EXISTING_BLOCKS:
+        clear_preview_layer_instances(doc, logs)
     for spec in specs:
         build_model_blocks(doc, spec, logs)
     doc.Views.Redraw()

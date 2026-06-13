@@ -45,10 +45,11 @@ public class Script_Instance : GH_ScriptInstance
         int empty_point_slider,
         int missing_model_slider,
         int permutation_slider,
-        object angle_1_deg,
-        object angle_2_deg,
-        object angle_3_deg,
-        object angle_4_deg,
+        object p01_angle_deg,
+        object p02_angle_deg,
+        object p03_angle_deg,
+        object p04_angle_deg,
+        object p05_angle_deg,
         int random_seed_slider,
         int max_attempts_per_model,
         int max_attempts_per_scene,
@@ -112,10 +113,11 @@ public class Script_Instance : GH_ScriptInstance
             string resolvedBlockPreviewLayer = ResolvePathOrDefault(ToText(block_preview_layer_name), DefaultBlockPreviewLayerName);
             double[] resolvedAngles = new double[]
             {
-                ToDouble(angle_1_deg),
-                ToDouble(angle_2_deg),
-                ToDouble(angle_3_deg),
-                ToDouble(angle_4_deg)
+                ToDouble(p01_angle_deg),
+                ToDouble(p02_angle_deg),
+                ToDouble(p03_angle_deg),
+                ToDouble(p04_angle_deg),
+                ToDouble(p05_angle_deg)
             };
             List<GeometryBase> context = external_context ?? new List<GeometryBase>();
             Dictionary<string, List<InternalState>> statesByFile;
@@ -535,7 +537,7 @@ public class Script_Instance : GH_ScriptInstance
                 Point = points[pointIndex],
                 ModelId = model.ModelId,
                 FileName = model.FileName,
-                AngleDeg = slot < anglesDeg.Length ? anglesDeg[slot] : 0.0
+                AngleDeg = pointIndex < anglesDeg.Length ? anglesDeg[pointIndex] : 0.0
             });
         }
 

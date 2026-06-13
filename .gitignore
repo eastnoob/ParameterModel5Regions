@@ -1,3 +1,12 @@
 fufurniture_group/*.3dm
 fufurniture_group/*.3dmbak
 fufurniture_group/original/
+room/*.3dm
+room/*.3dmbak
+# pixi environments
+.pixi/*
+!.pixi/config.toml
+
+# Python cache
+__pycache__/
+*.pyc
