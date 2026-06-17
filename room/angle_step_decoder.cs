@@ -22,7 +22,7 @@ public class Script_Instance : GH_ScriptInstance
         用 slider 控制“角度档位”，但下游 SceneSampler 仍然只接收角度值。
 
       输入：
-        pNN_angle_index_slider   P01-P05 各自的角度索引，0..6
+        pNN_angle_index_slider   P01-P05 各自的角度索引，0..4
 
       输出：
         pNN_angle_deg            传给 SceneSampler 的最终角度值
@@ -43,15 +43,15 @@ public class Script_Instance : GH_ScriptInstance
         ref object p05_angle_deg,
         ref object angle_decoder_notes)
     {
-        double unit = 30.0;
-        int maxIndex = 6;
+        double unit = 45.0;
+        int maxIndex = 4;
 
         p01_angle_deg = Decode(p01_angle_index_slider, maxIndex, unit);
         p02_angle_deg = Decode(p02_angle_index_slider, maxIndex, unit);
         p03_angle_deg = Decode(p03_angle_index_slider, maxIndex, unit);
         p04_angle_deg = Decode(p04_angle_index_slider, maxIndex, unit);
         p05_angle_deg = Decode(p05_angle_index_slider, maxIndex, unit);
-        angle_decoder_notes = "angle_index=0..6, unit_deg=30, max_deg=180";
+        angle_decoder_notes = "angle_index=0..4, unit_deg=45, max_deg=180";
     }
 
     private double Decode(int rawIndex, int maxIndex, double unit)

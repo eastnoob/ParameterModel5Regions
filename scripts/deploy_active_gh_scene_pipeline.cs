@@ -52,9 +52,6 @@ var sampler = EnsureScriptComponent(
     new[]
     {
         ParamSpec.Input("points", "Five placement points P01-P05", typeof(Point3d), GH_ParamAccess.list),
-        ParamSpec.Input("empty_point_slider", "1-based empty point index", typeof(int)),
-        ParamSpec.Input("missing_model_slider", "1-based missing model index", typeof(int)),
-        ParamSpec.Input("permutation_slider", "Permutation index", typeof(int)),
         ParamSpec.Input("p01_angle_deg", "Angle for point P01", typeof(double)),
         ParamSpec.Input("p02_angle_deg", "Angle for point P02", typeof(double)),
         ParamSpec.Input("p03_angle_deg", "Angle for point P03", typeof(double)),
@@ -195,7 +192,10 @@ var trial = EnsureScriptComponent(
 RemoveObjectsByNick(
     gh,
     "sampler_empty_point_slider",
+    "sampler_empty_point_position_slider",
     "sampler_permutation_slider",
+    "sampler_model_to_point_permutation_slider",
+    "sampler_missing_model_slider",
     "sampler_angle_1_deg",
     "sampler_angle_2_deg",
     "sampler_angle_3_deg",
@@ -205,30 +205,27 @@ RemoveObjectsByNick(
     "sampler_angle_2_index_slider",
     "sampler_angle_3_index_slider",
     "sampler_angle_4_index_slider");
-var emptyPoint = EnsureSlider(gh, "sampler_empty_point_position_slider", 1, 2, 5, baseX - 260, topY + 100);
-var missingModel = EnsureSlider(gh, "sampler_missing_model_slider", 1, 1, 5, baseX - 260, topY + 130);
-var permutation = EnsureSlider(gh, "sampler_model_to_point_permutation_slider", 1, 23, 24, baseX - 260, topY + 160);
-var p01AngleIndex = EnsureSlider(gh, "sampler_p01_angle_index_slider", 0, 0, 6, baseX - 260, topY + 205);
-var p02AngleIndex = EnsureSlider(gh, "sampler_p02_angle_index_slider", 0, 0, 6, baseX - 260, topY + 240);
-var p03AngleIndex = EnsureSlider(gh, "sampler_p03_angle_index_slider", 0, 0, 6, baseX - 260, topY + 275);
-var p04AngleIndex = EnsureSlider(gh, "sampler_p04_angle_index_slider", 0, 0, 6, baseX - 260, topY + 310);
-var p05AngleIndex = EnsureSlider(gh, "sampler_p05_angle_index_slider", 0, 0, 6, baseX - 260, topY + 345);
-var seed = EnsureSlider(gh, "sampler_random_seed_slider", 0, 314, 999999, baseX - 260, topY + 390);
-var maxModelAttempts = EnsureSlider(gh, "sampler_max_attempts_per_model", 1, 20, 100, baseX - 260, topY + 425);
-var maxSceneAttempts = EnsureSlider(gh, "sampler_max_attempts_per_scene", 1, 40, 200, baseX - 260, topY + 460);
-var modelFolder = EnsurePanel(gh, "sampler_model_folder", Path.Combine(projectRoot, "fufurniture_group"), baseX - 260, topY + 505);
-var stateCsv = EnsurePanel(gh, "sampler_state_csv_path", Path.Combine(projectRoot, @"fufurniture_group\variable_state_collision_layouttask_style.csv"), baseX - 260, topY + 535);
-var collisionEnabled = EnsurePanel(gh, "sampler_collision_enabled", "False", baseX - 260, topY + 565);
-var collisionMode = EnsurePanel(gh, "sampler_collision_mode", "bbox_fast", baseX - 260, topY + 595);
-var randomEachRun = EnsurePanel(gh, "sampler_randomize_each_run", "True", baseX - 260, topY + 625);
-var useRecorded = EnsurePanel(gh, "sampler_use_recorded_state", "False", baseX - 260, topY + 655);
-var recordedState = EnsurePanel(gh, "sampler_recorded_scene_state_json", "", baseX - 260, topY + 685);
-var refreshCache = EnsurePanel(gh, "sampler_refresh_cache", "False", baseX - 260, topY + 715);
-var blockPreview = EnsurePanel(gh, "sampler_block_preview_enabled", "True", baseX - 260, topY + 745);
-var clearPreview = EnsurePanel(gh, "sampler_clear_block_preview", "False", baseX - 260, topY + 775);
-var blockLayer = EnsurePanel(gh, "sampler_block_preview_layer_name", "__SCENE_SAMPLER_BLOCK_PREVIEW__", baseX - 260, topY + 805);
-var ghPreview = EnsurePanel(gh, "sampler_preview_geometry_enabled", "False", baseX - 260, topY + 835);
-var run = EnsurePanel(gh, "sampler_run", "True", baseX - 260, topY + 865);
+var p01AngleIndex = EnsureSlider(gh, "sampler_p01_angle_index_slider", 0, 0, 4, baseX - 260, topY + 100);
+var p02AngleIndex = EnsureSlider(gh, "sampler_p02_angle_index_slider", 0, 0, 4, baseX - 260, topY + 135);
+var p03AngleIndex = EnsureSlider(gh, "sampler_p03_angle_index_slider", 0, 0, 4, baseX - 260, topY + 170);
+var p04AngleIndex = EnsureSlider(gh, "sampler_p04_angle_index_slider", 0, 0, 4, baseX - 260, topY + 205);
+var p05AngleIndex = EnsureSlider(gh, "sampler_p05_angle_index_slider", 0, 0, 4, baseX - 260, topY + 240);
+var seed = EnsureSlider(gh, "sampler_random_seed_slider", 0, 314, 999999, baseX - 260, topY + 285);
+var maxModelAttempts = EnsureSlider(gh, "sampler_max_attempts_per_model", 1, 20, 100, baseX - 260, topY + 320);
+var maxSceneAttempts = EnsureSlider(gh, "sampler_max_attempts_per_scene", 1, 40, 200, baseX - 260, topY + 355);
+var modelFolder = EnsurePanel(gh, "sampler_model_folder", Path.Combine(projectRoot, "fufurniture_group"), baseX - 260, topY + 400);
+var stateCsv = EnsurePanel(gh, "sampler_state_csv_path", Path.Combine(projectRoot, @"fufurniture_group\variable_state_collision_layouttask_style.csv"), baseX - 260, topY + 430);
+var collisionEnabled = EnsurePanel(gh, "sampler_collision_enabled", "False", baseX - 260, topY + 460);
+var collisionMode = EnsurePanel(gh, "sampler_collision_mode", "bbox_fast", baseX - 260, topY + 490);
+var randomEachRun = EnsurePanel(gh, "sampler_randomize_each_run", "True", baseX - 260, topY + 520);
+var useRecorded = EnsurePanel(gh, "sampler_use_recorded_state", "False", baseX - 260, topY + 550);
+var recordedState = EnsurePanel(gh, "sampler_recorded_scene_state_json", "", baseX - 260, topY + 580);
+var refreshCache = EnsurePanel(gh, "sampler_refresh_cache", "False", baseX - 260, topY + 610);
+var blockPreview = EnsurePanel(gh, "sampler_block_preview_enabled", "True", baseX - 260, topY + 640);
+var clearPreview = EnsurePanel(gh, "sampler_clear_block_preview", "False", baseX - 260, topY + 670);
+var blockLayer = EnsurePanel(gh, "sampler_block_preview_layer_name", "__SCENE_SAMPLER_BLOCK_PREVIEW__", baseX - 260, topY + 700);
+var ghPreview = EnsurePanel(gh, "sampler_preview_geometry_enabled", "False", baseX - 260, topY + 730);
+var run = EnsurePanel(gh, "sampler_run", "True", baseX - 260, topY + 760);
 
 var roomId = EnsurePanel(gh, "protocol_room_id", "room_001", baseX + 180, topY + 280);
 var bgKey = EnsurePanel(gh, "protocol_background_asset_key", "room_scene_0001_bg", baseX + 180, topY + 310);
@@ -248,9 +245,6 @@ var displayImage = EnsurePanel(gh, "protocol_display_image_src", "", baseX + 620
 // ===== 5. 接线 =====
 WireManyToList(new[] { p01, p02, p03, p04, p05 }, sampler, "points");
 SetInputMapping(sampler, "points", GH_DataMapping.Flatten);
-Wire(emptyPoint, "", sampler, "empty_point_slider");
-Wire(missingModel, "", sampler, "missing_model_slider");
-Wire(permutation, "", sampler, "permutation_slider");
 Wire(p01AngleIndex, "", angleDecoder, "p01_angle_index_slider");
 Wire(p02AngleIndex, "", angleDecoder, "p02_angle_index_slider");
 Wire(p03AngleIndex, "", angleDecoder, "p03_angle_index_slider");

@@ -42,9 +42,6 @@ public class Script_Instance : GH_ScriptInstance
 
     private void RunScript(
         List<Point3d> points,
-        int empty_point_slider,
-        int missing_model_slider,
-        int permutation_slider,
         object p01_angle_deg,
         object p02_angle_deg,
         object p03_angle_deg,
@@ -152,9 +149,6 @@ public class Script_Instance : GH_ScriptInstance
                 scene = DecodeScene(
                     points,
                     specs,
-                    empty_point_slider,
-                    missing_model_slider,
-                    permutation_slider,
                     resolvedAngles);
 
                 results = BuildInitialResults(scene, statesByFile, models, effectiveSeed);
@@ -505,39 +499,31 @@ public class Script_Instance : GH_ScriptInstance
         }
     }
 
-    private DecodedScene DecodeScene(List<Point3d> points, List<ModelSpec> specs, int emptySlider, int missingSlider, int permutationSlider, double[] anglesDeg)
+    private DecodedScene DecodeScene(List<Point3d> points, List<ModelSpec> specs, double[] anglesDeg)
     {
-        int emptyIndex = ClampIndexSlider(emptySlider, 1, 5) - 1;
-        int missingIndex = ClampIndexSlider(missingSlider, 1, 5) - 1;
-        List<int> pointIndices = Enumerable.Range(0, 5).Where(i => i != emptyIndex).ToList();
-        List<ModelSpec> selectedModels = specs.Where((m, i) => i != missingIndex).ToList();
-        List<int[]> permutations = BuildPermutations4();
-        int permutationIndex = ClampIndexSlider(permutationSlider, 1, permutations.Count) - 1;
-        int[] permutation = permutations[permutationIndex];
-
         DecodedScene scene = new DecodedScene
         {
-            EmptyPointId = PointId(emptyIndex),
-            EmptyPointIndex = emptyIndex + 1,
-            MissingModelId = specs[missingIndex].ModelId,
-            EmptyPointSlider = emptyIndex + 1,
-            MissingModelSlider = missingIndex + 1,
-            PermutationSlider = permutationIndex + 1
+            EmptyPointId = "",
+            EmptyPointIndex = 0,
+            MissingModelId = "",
+            EmptyPointSlider = 0,
+            MissingModelSlider = 0,
+            PermutationSlider = 0
         };
 
-        for (int slot = 0; slot < 4; slot++)
+        int count = Math.Min(5, Math.Min(points.Count, specs.Count));
+        for (int index = 0; index < count; index++)
         {
-            ModelSpec model = selectedModels[permutation[slot]];
-            int pointIndex = pointIndices[slot];
+            ModelSpec model = specs[index];
             scene.Placements.Add(new PlacementSpec
             {
-                Slot = slot + 1,
-                PointId = PointId(pointIndex),
-                PointIndex = pointIndex + 1,
-                Point = points[pointIndex],
+                Slot = index + 1,
+                PointId = PointId(index),
+                PointIndex = index + 1,
+                Point = points[index],
                 ModelId = model.ModelId,
                 FileName = model.FileName,
-                AngleDeg = pointIndex < anglesDeg.Length ? anglesDeg[pointIndex] : 0.0
+                AngleDeg = index < anglesDeg.Length ? anglesDeg[index] : 0.0
             });
         }
 
