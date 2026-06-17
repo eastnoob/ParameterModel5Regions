@@ -21,7 +21,7 @@ public class Script_Instance : GH_ScriptInstance
       输入建议：
         scene_state_json            room/scene_sampler.cs 输出的 parameter_model_scene.v1
         points                      与 scene_sampler.cs 相同的五个摆放点
-        asset_config_json           模型到 LayoutTask asset key/src/尺寸的映射
+        asset_config_json           模型到 LayoutTask asset key/src/anchor 的映射
         variable_behavior_template  VARIABLE 对象使用的行为模板名
         move_step                   状态一步移动距离；默认 500
         rotation_step               状态一步旋转角度；默认 45
@@ -35,8 +35,6 @@ public class Script_Instance : GH_ScriptInstance
               "variable_asset": "m01_variable",
               "group_src": "assets/objects/m01_group.svg",
               "variable_src": "assets/objects/m01_variable.svg",
-              "default_width": 1200,
-              "default_height": 800,
               "anchor": "center"
             }
           }
@@ -109,16 +107,12 @@ public class Script_Instance : GH_ScriptInstance
                 string modelId = SafeId(pair.Key, "model");
                 string groupAsset = GetString(model, "group_asset", modelId + "_group");
                 string variableAsset = GetString(model, "variable_asset", modelId + "_variable");
-                double defaultWidth = GetDouble(model, "default_width", 500.0);
-                double defaultHeight = GetDouble(model, "default_height", 500.0);
                 string anchor = NormalizeAnchor(GetString(model, "anchor", "center"));
 
                 objectAssets[groupAsset] = new JsonObject
                 {
                     ["type"] = "svg",
                     ["src"] = NormalizeAssetPath(GetString(model, "group_src", "assets/objects/" + groupAsset + ".svg")),
-                    ["default_width"] = defaultWidth,
-                    ["default_height"] = defaultHeight,
                     ["anchor"] = anchor
                 };
 
@@ -126,8 +120,6 @@ public class Script_Instance : GH_ScriptInstance
                 {
                     ["type"] = "svg",
                     ["src"] = NormalizeAssetPath(GetString(model, "variable_src", "assets/objects/" + variableAsset + ".svg")),
-                    ["default_width"] = defaultWidth,
-                    ["default_height"] = defaultHeight,
                     ["anchor"] = anchor
                 };
             }
@@ -145,8 +137,6 @@ public class Script_Instance : GH_ScriptInstance
                 string groupAsset = GetString(model, "group_asset", modelId + "_group");
                 string variableAsset = GetString(model, "variable_asset", modelId + "_variable");
                 string anchor = NormalizeAnchor(GetString(model, "anchor", "center"));
-                double defaultWidth = GetDouble(model, "default_width", 500.0);
-                double defaultHeight = GetDouble(model, "default_height", 500.0);
 
                 int pointIndex = GetInt(placement, "point_index", 1);
                 int zeroIndex = pointIndex - 1;
@@ -182,8 +172,7 @@ public class Script_Instance : GH_ScriptInstance
                     ["x"] = basePoint.X,
                     ["y"] = basePoint.Y,
                     ["rotation"] = angleDeg,
-                    ["width"] = defaultWidth,
-                    ["height"] = defaultHeight,
+                    ["initial"] = BuildPose(basePoint.X, basePoint.Y, angleDeg),
                     ["anchor"] = anchor,
                     ["behavior"] = new JsonObject
                     {
@@ -207,11 +196,10 @@ public class Script_Instance : GH_ScriptInstance
                     ["role"] = "variable",
                     ["group_id"] = groupId,
                     ["asset"] = variableAsset,
-                    ["x"] = variableX,
-                    ["y"] = variableY,
-                    ["rotation"] = variableRotation,
-                    ["width"] = defaultWidth,
-                    ["height"] = defaultHeight,
+                    ["x"] = basePoint.X,
+                    ["y"] = basePoint.Y,
+                    ["rotation"] = angleDeg,
+                    ["initial"] = BuildPose(basePoint.X, basePoint.Y, angleDeg),
                     ["anchor"] = anchor,
                     ["behavior"] = new JsonObject
                     {
@@ -280,8 +268,6 @@ public class Script_Instance : GH_ScriptInstance
                 ["variable_asset"] = id + "_variable",
                 ["group_src"] = "assets/objects/" + id + "_group.svg",
                 ["variable_src"] = "assets/objects/" + id + "_variable.svg",
-                ["default_width"] = 500.0,
-                ["default_height"] = 500.0,
                 ["anchor"] = "center"
             };
         }
@@ -316,9 +302,17 @@ public class Script_Instance : GH_ScriptInstance
             ["variable_asset"] = modelId + "_variable",
             ["group_src"] = "assets/objects/" + modelId + "_group.svg",
             ["variable_src"] = "assets/objects/" + modelId + "_variable.svg",
-            ["default_width"] = 500.0,
-            ["default_height"] = 500.0,
             ["anchor"] = "center"
+        };
+    }
+
+    private JsonObject BuildPose(double x, double y, double rotationDeg)
+    {
+        return new JsonObject
+        {
+            ["x"] = x,
+            ["y"] = y,
+            ["rotation_deg"] = rotationDeg
         };
     }
 

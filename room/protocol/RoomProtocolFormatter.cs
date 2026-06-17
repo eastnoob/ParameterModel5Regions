@@ -89,6 +89,9 @@ public class Script_Instance : GH_ScriptInstance
             // LayoutTask 直接使用 CAD world unit，所以这里不做坐标缩放。
             JsonObject world = new JsonObject
             {
+                ["unit"] = "mm",
+                ["coordinate_source"] = "rhino",
+                ["unit_scale"] = 1.0,
                 ["viewBox"] = new JsonObject
                 {
                     ["x"] = bbox.Min.X,

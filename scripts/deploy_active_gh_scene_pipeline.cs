@@ -53,6 +53,7 @@ var sampler = EnsureScriptComponent(
     new[]
     {
         ParamSpec.Input("points", "Five placement points P01-P05", typeof(Point3d), GH_ParamAccess.list),
+        ParamSpec.Input("train_shift_slider", "Circular train shift: 0..4", typeof(int)),
         ParamSpec.Input("p01_angle_deg", "Angle for point P01", typeof(double)),
         ParamSpec.Input("p02_angle_deg", "Angle for point P02", typeof(double)),
         ParamSpec.Input("p03_angle_deg", "Angle for point P03", typeof(double)),
@@ -206,11 +207,12 @@ RemoveObjectsByNick(
     "sampler_angle_2_index_slider",
     "sampler_angle_3_index_slider",
     "sampler_angle_4_index_slider");
-var p01AngleIndex = EnsureSlider(gh, "sampler_p01_angle_index_slider", 0, 0, 4, baseX - 260, topY + 100);
-var p02AngleIndex = EnsureSlider(gh, "sampler_p02_angle_index_slider", 0, 0, 4, baseX - 260, topY + 135);
-var p03AngleIndex = EnsureSlider(gh, "sampler_p03_angle_index_slider", 0, 0, 4, baseX - 260, topY + 170);
-var p04AngleIndex = EnsureSlider(gh, "sampler_p04_angle_index_slider", 0, 0, 4, baseX - 260, topY + 205);
-var p05AngleIndex = EnsureSlider(gh, "sampler_p05_angle_index_slider", 0, 0, 4, baseX - 260, topY + 240);
+var trainShift = EnsureSlider(gh, "sampler_train_shift_slider", 0, 0, 4, baseX - 260, topY + 65);
+var p01AngleIndex = EnsureSlider(gh, "sampler_p01_angle_index_slider", 0, 0, 2, baseX - 260, topY + 100);
+var p02AngleIndex = EnsureSlider(gh, "sampler_p02_angle_index_slider", 0, 0, 2, baseX - 260, topY + 135);
+var p03AngleIndex = EnsureSlider(gh, "sampler_p03_angle_index_slider", 0, 0, 2, baseX - 260, topY + 170);
+var p04AngleIndex = EnsureSlider(gh, "sampler_p04_angle_index_slider", 0, 0, 2, baseX - 260, topY + 205);
+var p05AngleIndex = EnsureSlider(gh, "sampler_p05_angle_index_slider", 0, 0, 2, baseX - 260, topY + 240);
 var seed = EnsureSlider(gh, "sampler_random_seed_slider", 0, 314, 999999, baseX - 260, topY + 285);
 var maxModelAttempts = EnsureSlider(gh, "sampler_max_attempts_per_model", 1, 20, 100, baseX - 260, topY + 320);
 var maxSceneAttempts = EnsureSlider(gh, "sampler_max_attempts_per_scene", 1, 40, 200, baseX - 260, topY + 355);
@@ -247,6 +249,7 @@ var sceneStateCapture = EnsureStringParam(gh, "scene_state_json", baseX + 1180, 
 // ===== 5. 接线 =====
 WireManyToList(new[] { p01, p02, p03, p04, p05 }, sampler, "points");
 SetInputMapping(sampler, "points", GH_DataMapping.Flatten);
+Wire(trainShift, "", sampler, "train_shift_slider");
 Wire(p01AngleIndex, "", angleDecoder, "p01_angle_index_slider");
 Wire(p02AngleIndex, "", angleDecoder, "p02_angle_index_slider");
 Wire(p03AngleIndex, "", angleDecoder, "p03_angle_index_slider");
@@ -603,11 +606,11 @@ void PrintStatus(IGH_Component comp)
 string DefaultAssetConfigJson()
 {
     return @"{""schema"":""parameter_model_assets.v1"",""models"":{
-""m01"":{""group_asset"":""m01_group"",""variable_asset"":""m01_variable"",""group_src"":""assets/objects/m01_group.svg"",""variable_src"":""assets/objects/m01_variable.svg"",""default_width"":500,""default_height"":500,""anchor"":""center""},
-""m02"":{""group_asset"":""m02_group"",""variable_asset"":""m02_variable"",""group_src"":""assets/objects/m02_group.svg"",""variable_src"":""assets/objects/m02_variable.svg"",""default_width"":500,""default_height"":500,""anchor"":""center""},
-""m03"":{""group_asset"":""m03_group"",""variable_asset"":""m03_variable"",""group_src"":""assets/objects/m03_group.svg"",""variable_src"":""assets/objects/m03_variable.svg"",""default_width"":500,""default_height"":500,""anchor"":""center""},
-""m04"":{""group_asset"":""m04_group"",""variable_asset"":""m04_variable"",""group_src"":""assets/objects/m04_group.svg"",""variable_src"":""assets/objects/m04_variable.svg"",""default_width"":500,""default_height"":500,""anchor"":""center""},
-""m05"":{""group_asset"":""m05_group"",""variable_asset"":""m05_variable"",""group_src"":""assets/objects/m05_group.svg"",""variable_src"":""assets/objects/m05_variable.svg"",""default_width"":500,""default_height"":500,""anchor"":""center""}
+""m01"":{""group_asset"":""m01_group"",""variable_asset"":""m01_variable"",""group_src"":""assets/objects/m01_group.svg"",""variable_src"":""assets/objects/m01_variable.svg"",""anchor"":""center""},
+""m02"":{""group_asset"":""m02_group"",""variable_asset"":""m02_variable"",""group_src"":""assets/objects/m02_group.svg"",""variable_src"":""assets/objects/m02_variable.svg"",""anchor"":""center""},
+""m03"":{""group_asset"":""m03_group"",""variable_asset"":""m03_variable"",""group_src"":""assets/objects/m03_group.svg"",""variable_src"":""assets/objects/m03_variable.svg"",""anchor"":""center""},
+""m04"":{""group_asset"":""m04_group"",""variable_asset"":""m04_variable"",""group_src"":""assets/objects/m04_group.svg"",""variable_src"":""assets/objects/m04_variable.svg"",""anchor"":""center""},
+""m05"":{""group_asset"":""m05_group"",""variable_asset"":""m05_variable"",""group_src"":""assets/objects/m05_group.svg"",""variable_src"":""assets/objects/m05_variable.svg"",""anchor"":""center""}
 }}";
 }
 

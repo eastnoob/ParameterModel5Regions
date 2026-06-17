@@ -440,11 +440,11 @@ void PrintComponentStatus(IGH_Component comp)
 string DefaultAssetConfigJson()
 {
     return @"{""schema"":""parameter_model_assets.v1"",""models"":{
-""m01"":{""group_asset"":""m01_group"",""variable_asset"":""m01_variable"",""group_src"":""assets/objects/m01_group.svg"",""variable_src"":""assets/objects/m01_variable.svg"",""default_width"":500,""default_height"":500,""anchor"":""center""},
-""m02"":{""group_asset"":""m02_group"",""variable_asset"":""m02_variable"",""group_src"":""assets/objects/m02_group.svg"",""variable_src"":""assets/objects/m02_variable.svg"",""default_width"":500,""default_height"":500,""anchor"":""center""},
-""m03"":{""group_asset"":""m03_group"",""variable_asset"":""m03_variable"",""group_src"":""assets/objects/m03_group.svg"",""variable_src"":""assets/objects/m03_variable.svg"",""default_width"":500,""default_height"":500,""anchor"":""center""},
-""m04"":{""group_asset"":""m04_group"",""variable_asset"":""m04_variable"",""group_src"":""assets/objects/m04_group.svg"",""variable_src"":""assets/objects/m04_variable.svg"",""default_width"":500,""default_height"":500,""anchor"":""center""},
-""m05"":{""group_asset"":""m05_group"",""variable_asset"":""m05_variable"",""group_src"":""assets/objects/m05_group.svg"",""variable_src"":""assets/objects/m05_variable.svg"",""default_width"":500,""default_height"":500,""anchor"":""center""}
+""m01"":{""group_asset"":""m01_group"",""variable_asset"":""m01_variable"",""group_src"":""assets/objects/m01_group.svg"",""variable_src"":""assets/objects/m01_variable.svg"",""anchor"":""center""},
+""m02"":{""group_asset"":""m02_group"",""variable_asset"":""m02_variable"",""group_src"":""assets/objects/m02_group.svg"",""variable_src"":""assets/objects/m02_variable.svg"",""anchor"":""center""},
+""m03"":{""group_asset"":""m03_group"",""variable_asset"":""m03_variable"",""group_src"":""assets/objects/m03_group.svg"",""variable_src"":""assets/objects/m03_variable.svg"",""anchor"":""center""},
+""m04"":{""group_asset"":""m04_group"",""variable_asset"":""m04_variable"",""group_src"":""assets/objects/m04_group.svg"",""variable_src"":""assets/objects/m04_variable.svg"",""anchor"":""center""},
+""m05"":{""group_asset"":""m05_group"",""variable_asset"":""m05_variable"",""group_src"":""assets/objects/m05_group.svg"",""variable_src"":""assets/objects/m05_variable.svg"",""anchor"":""center""}
 }}";
 }
 

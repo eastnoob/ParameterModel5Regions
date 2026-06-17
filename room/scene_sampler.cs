@@ -42,6 +42,7 @@ public class Script_Instance : GH_ScriptInstance
 
     private void RunScript(
         List<Point3d> points,
+        object train_shift_slider,
         object p01_angle_deg,
         object p02_angle_deg,
         object p03_angle_deg,
@@ -108,6 +109,7 @@ public class Script_Instance : GH_ScriptInstance
             bool collisionEnabled = ToBoolDefault(collision_enabled, true);
             string resolvedCollisionMode = NormalizeCollisionMode(ToText(collision_mode));
             string resolvedBlockPreviewLayer = ResolvePathOrDefault(ToText(block_preview_layer_name), DefaultBlockPreviewLayerName);
+            int trainShift = ClampIndexSlider(ToInt(train_shift_slider), 0, 4);
             double[] resolvedAngles = new double[]
             {
                 ToDouble(p01_angle_deg),
@@ -149,7 +151,8 @@ public class Script_Instance : GH_ScriptInstance
                 scene = DecodeScene(
                     points,
                     specs,
-                    resolvedAngles);
+                    resolvedAngles,
+                    trainShift);
 
                 results = BuildInitialResults(scene, statesByFile, models, effectiveSeed);
                 ok = ResolveSceneByResampling(
@@ -244,6 +247,7 @@ public class Script_Instance : GH_ScriptInstance
         public int EmptyPointSlider;
         public int MissingModelSlider;
         public int PermutationSlider;
+        public int TrainShiftSlider;
         public List<PlacementSpec> Placements = new List<PlacementSpec>();
     }
 
@@ -364,6 +368,11 @@ public class Script_Instance : GH_ScriptInstance
             return parsed;
 
         return 0.0;
+    }
+
+    private int ToInt(object value)
+    {
+        return (int)Math.Round(ToDouble(value));
     }
 
     private int CreateRunSeed(int baseSeed)
@@ -499,7 +508,7 @@ public class Script_Instance : GH_ScriptInstance
         }
     }
 
-    private DecodedScene DecodeScene(List<Point3d> points, List<ModelSpec> specs, double[] anglesDeg)
+    private DecodedScene DecodeScene(List<Point3d> points, List<ModelSpec> specs, double[] anglesDeg, int trainShift)
     {
         DecodedScene scene = new DecodedScene
         {
@@ -508,22 +517,25 @@ public class Script_Instance : GH_ScriptInstance
             MissingModelId = "",
             EmptyPointSlider = 0,
             MissingModelSlider = 0,
-            PermutationSlider = 0
+            PermutationSlider = 0,
+            TrainShiftSlider = trainShift
         };
 
         int count = Math.Min(5, Math.Min(points.Count, specs.Count));
-        for (int index = 0; index < count; index++)
+        for (int pointIndex = 0; pointIndex < count; pointIndex++)
         {
-            ModelSpec model = specs[index];
+            // 开火车逻辑：五个模型都在，只允许模型序列沿五个点循环平移。
+            int modelIndex = (pointIndex - trainShift + count) % count;
+            ModelSpec model = specs[modelIndex];
             scene.Placements.Add(new PlacementSpec
             {
-                Slot = index + 1,
-                PointId = PointId(index),
-                PointIndex = index + 1,
-                Point = points[index],
+                Slot = pointIndex + 1,
+                PointId = PointId(pointIndex),
+                PointIndex = pointIndex + 1,
+                Point = points[pointIndex],
                 ModelId = model.ModelId,
                 FileName = model.FileName,
-                AngleDeg = index < anglesDeg.Length ? anglesDeg[index] : 0.0
+                AngleDeg = pointIndex < anglesDeg.Length ? anglesDeg[pointIndex] : 0.0
             });
         }
 
@@ -1364,6 +1376,7 @@ public class Script_Instance : GH_ScriptInstance
         AppendProp(sb, "empty_point_slider", scene == null ? 0 : scene.EmptyPointSlider); sb.Append(",");
         AppendProp(sb, "missing_model_slider", scene == null ? 0 : scene.MissingModelSlider); sb.Append(",");
         AppendProp(sb, "permutation_slider", scene == null ? 0 : scene.PermutationSlider); sb.Append(",");
+        AppendProp(sb, "train_shift_slider", scene == null ? 0 : scene.TrainShiftSlider); sb.Append(",");
         sb.Append("\"angles_deg\":[");
         for (int i = 0; i < anglesDeg.Length; i++)
         {
