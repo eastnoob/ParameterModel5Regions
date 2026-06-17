@@ -12,6 +12,7 @@ using Grasshopper;
 using Grasshopper.GUI.Base;
 using Grasshopper.Kernel;
 using Grasshopper.Kernel.Data;
+using Grasshopper.Kernel.Parameters;
 using Grasshopper.Kernel.Special;
 using Rhino.Geometry;
 
@@ -241,6 +242,7 @@ var rotationStep = EnsurePanel(gh, "protocol_rotation_step", "45", baseX + 180, 
 var qid = EnsurePanel(gh, "protocol_qid", "Q_FROM_RUNNER", baseX + 620, topY + 660);
 var taskId = EnsurePanel(gh, "protocol_task_id", "scene_from_runner", baseX + 620, topY + 690);
 var displayImage = EnsurePanel(gh, "protocol_display_image_src", "", baseX + 620, topY + 720);
+var sceneStateCapture = EnsureStringParam(gh, "scene_state_json", baseX + 1180, topY + 510);
 
 // ===== 5. 接线 =====
 WireManyToList(new[] { p01, p02, p03, p04, p05 }, sampler, "points");
@@ -297,6 +299,7 @@ Wire(room, "collision_json", trial, "collision_json");
 Wire(furniture, "objects_json", trial, "objects_json");
 Wire(sampler, "scene_state_json", trial, "scene_state_json");
 Wire(displayImage, "", trial, "display_image_src");
+WireToParam(sampler, "scene_state_json", sceneStateCapture);
 
 // ===== 6. 求解和保存 =====
 gh.NewSolution(false);
@@ -468,6 +471,27 @@ GH_NumberSlider EnsureSlider(GH_Document doc, string nickname, decimal min, deci
     return slider;
 }
 
+Param_String EnsureStringParam(GH_Document doc, string nickname, float x, float y)
+{
+    foreach (var obj in doc.Objects.Where(o => o.NickName == nickname && !(o is Param_String)).ToList())
+        doc.RemoveObject(obj, false);
+
+    var param = doc.Objects.OfType<Param_String>().FirstOrDefault(p => p.NickName == nickname);
+    if (param == null)
+    {
+        param = new Param_String();
+        param.CreateAttributes();
+        param.Attributes.Pivot = new System.Drawing.PointF(x, y);
+        doc.AddObject(param, false);
+    }
+
+    param.Name = nickname;
+    param.NickName = nickname;
+    param.Description = "SceneSampler.scene_state_json capture for StimuliGenerator replay.";
+    param.ExpireSolution(false);
+    return param;
+}
+
 void RemoveObjectsByNick(GH_Document doc, params string[] nicknames)
 {
     var names = new HashSet<string>(nicknames);
@@ -526,6 +550,20 @@ void Wire(IGH_DocumentObject sourceObj, string sourceName, IGH_Component targetC
     dst.RemoveAllSources();
     dst.AddSource(src);
     dst.ExpireSolution(false);
+}
+
+void WireToParam(IGH_DocumentObject sourceObj, string sourceName, IGH_Param targetParam)
+{
+    var src = FindOutput(sourceObj, sourceName);
+    if (src == null)
+    {
+        Console.WriteLine("WARN: output not found: " + sourceObj.NickName + "." + sourceName);
+        return;
+    }
+
+    targetParam.RemoveAllSources();
+    targetParam.AddSource(src);
+    targetParam.ExpireSolution(false);
 }
 
 IGH_Param FindInput(IGH_Component comp, string name)

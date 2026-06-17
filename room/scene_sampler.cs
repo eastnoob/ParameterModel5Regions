@@ -1543,7 +1543,7 @@ public class Script_Instance : GH_ScriptInstance
             }
 
             notes = "replay built from recorded scene_state_json.";
-            return results.Count == 4;
+            return results.Count == specs.Count;
         }
         catch (Exception ex)
         {
