@@ -197,6 +197,7 @@ public class Script_Instance : GH_ScriptInstance
 
             string stateJson = BuildSceneStateJson(
                 scene,
+                models,
                 results ?? new List<PlacementResult>(),
                 random_seed_slider,
                 effectiveSeed,
@@ -275,6 +276,16 @@ public class Script_Instance : GH_ScriptInstance
         public ModelSpec Spec;
         public List<SourceGeometry> Group = new List<SourceGeometry>();
         public List<SourceGeometry> Variable = new List<SourceGeometry>();
+
+        // Measured once from untransformed local Rhino layer geometry bbox, in model units (mm for this project).
+        public double GroupWidth;
+        public double GroupHeight;
+        public double GroupCenterX;
+        public double GroupCenterY;
+        public double VariableWidth;
+        public double VariableHeight;
+        public double VariableCenterX;
+        public double VariableCenterY;
     }
 
     private class PlacementResult
@@ -697,7 +708,21 @@ public class Script_Instance : GH_ScriptInstance
                     model.Group.Add(source);
             }
 
-            logs.Add(spec.ModelId + " group=" + model.Group.Count + " variable=" + model.Variable.Count);
+            LocalLayerMetrics groupMetrics = ComputeLocalLayerMetrics(model.Group);
+            LocalLayerMetrics variableMetrics = ComputeLocalLayerMetrics(model.Variable);
+            model.GroupWidth = groupMetrics.Width;
+            model.GroupHeight = groupMetrics.Height;
+            model.GroupCenterX = groupMetrics.Center.X;
+            model.GroupCenterY = groupMetrics.Center.Y;
+            model.VariableWidth = variableMetrics.Width;
+            model.VariableHeight = variableMetrics.Height;
+            model.VariableCenterX = variableMetrics.Center.X;
+            model.VariableCenterY = variableMetrics.Center.Y;
+
+            logs.Add(spec.ModelId + " group=" + model.Group.Count +
+                     " variable=" + model.Variable.Count +
+                     " local_bbox_mm group=" + FormatSize(groupMetrics) +
+                     " variable=" + FormatSize(variableMetrics));
             models[spec.ModelId] = model;
         }
 
@@ -754,10 +779,48 @@ public class Script_Instance : GH_ScriptInstance
 
     private Point3d GetVariableGroupCenter(ModelGeometry model)
     {
+        return new Point3d(model.VariableCenterX, model.VariableCenterY, 0.0);
+    }
+
+    private LocalLayerMetrics ComputeLocalLayerMetrics(List<SourceGeometry> sources)
+    {
+        // IMPORTANT: this uses source geometry before point placement, model rotation,
+        // train shift, or VARIABLE action transforms. Do not replace with world bbox.
         BoundingBox bbox = BoundingBox.Empty;
-        foreach (SourceGeometry source in model.Variable)
+        foreach (SourceGeometry source in sources)
+        {
+            if (source == null || source.Geometry == null)
+                continue;
             bbox.Union(source.Geometry.GetBoundingBox(true));
-        return bbox.IsValid ? bbox.Center : Point3d.Origin;
+        }
+
+        if (!bbox.IsValid)
+            return new LocalLayerMetrics(0, 0, Point3d.Origin);
+        return new LocalLayerMetrics(
+            Math.Max(0, bbox.Max.X - bbox.Min.X),
+            Math.Max(0, bbox.Max.Y - bbox.Min.Y),
+            bbox.Center);
+    }
+
+    private string FormatSize(LocalLayerMetrics size)
+    {
+        return size.Width.ToString("0.###", CultureInfo.InvariantCulture) +
+               "x" +
+               size.Height.ToString("0.###", CultureInfo.InvariantCulture);
+    }
+
+    private struct LocalLayerMetrics
+    {
+        public double Width;
+        public double Height;
+        public Point3d Center;
+
+        public LocalLayerMetrics(double width, double height, Point3d center)
+        {
+            Width = width;
+            Height = height;
+            Center = center;
+        }
     }
 
     private Transform BuildPlacementTransform(Point3d targetPoint, double angleDeg)
@@ -1347,6 +1410,7 @@ public class Script_Instance : GH_ScriptInstance
 
     private string BuildSceneStateJson(
         DecodedScene scene,
+        Dictionary<string, ModelGeometry> models,
         List<PlacementResult> results,
         int randomSeed,
         int effectiveSeed,
@@ -1388,7 +1452,37 @@ public class Script_Instance : GH_ScriptInstance
         AppendProp(sb, "randomize_each_run", randomizeEachRun);
         sb.Append("},");
 
-        sb.Append("\"placements\":[");
+        AppendString(sb, "asset_dimensions"); sb.Append(":{");
+        List<string> modelIds = models == null
+            ? new List<string>()
+            : models.Keys.OrderBy(k => k, StringComparer.OrdinalIgnoreCase).ToList();
+        for (int i = 0; i < modelIds.Count; i++)
+        {
+            if (i > 0) sb.Append(",");
+            string modelId = modelIds[i];
+            ModelGeometry model = models[modelId];
+            AppendString(sb, modelId); sb.Append(":{");
+            AppendProp(sb, "group_asset", modelId.ToLowerInvariant() + "_group"); sb.Append(",");
+            AppendProp(sb, "variable_asset", modelId.ToLowerInvariant() + "_variable"); sb.Append(",");
+            sb.Append("\"group\":{");
+            AppendProp(sb, "width", model.GroupWidth); sb.Append(",");
+            AppendProp(sb, "height", model.GroupHeight); sb.Append(",");
+            AppendProp(sb, "center_x", model.GroupCenterX); sb.Append(",");
+            AppendProp(sb, "center_y", model.GroupCenterY); sb.Append(",");
+            AppendProp(sb, "unit", "mm");
+            sb.Append("},");
+            sb.Append("\"variable\":{");
+            AppendProp(sb, "width", model.VariableWidth); sb.Append(",");
+            AppendProp(sb, "height", model.VariableHeight); sb.Append(",");
+            AppendProp(sb, "center_x", model.VariableCenterX); sb.Append(",");
+            AppendProp(sb, "center_y", model.VariableCenterY); sb.Append(",");
+            AppendProp(sb, "unit", "mm");
+            sb.Append("}");
+            sb.Append("}");
+        }
+        sb.Append("},");
+
+        AppendString(sb, "placements"); sb.Append(":[");
         for (int i = 0; i < results.Count; i++)
         {
             if (i > 0) sb.Append(",");

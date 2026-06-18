@@ -42,6 +42,47 @@ pixi run validate-batch --input <layouttask-source>\batch.json
 - 资产 SVG 本身不由这个协议管线生成，只引用 `assets/objects/...` 和 `assets/backgrounds/...`。
 - Y 轴方向按当前 LayoutTask world convention 直接使用 CAD 坐标，正式生成前需要视觉抽查。
 
+## 2026-06-19 Asset Dimensions
+
+家具 asset 尺寸现在以 Rhino 源几何为权威，不再使用占位尺寸，也不依赖 SVG `viewBox` 作为主要来源。
+
+- `SceneSampler` 在读取每个 `.3dm` 时，只计算一次 `GROUP` / `VARIABLE` 源几何的本地 bbox。
+- bbox 必须是未摆放、未整体旋转、未 train shift、未行动模式变换前的本地坐标 XY 尺寸。
+- 单位按当前 Rhino/GH 任务空间记录为 `mm`。
+- 缓存结果写入 `scene_state_json.asset_dimensions`。
+- `FurnitureProtocolFormatter` 从 `asset_dimensions` 把尺寸写入 `object_assets_json.objects.*.default_width/default_height`。
+- `trial.objects[]` 仍然不写 per-instance `width/height`。
+- `asset_config_json` 只负责 asset key/src/anchor，不作为尺寸来源。
+- `FurnitureProtocolFormatter` 也会从 `scene_state_json.placements[]` 读取 `model_id/file_name`，并写入每个 object asset：
+  `model_id` 用于说明 `m01/m02/...` 对应 `M01/M02/...`，`source_file` 用于说明原始 `.3dm` 文件名。
+  这两个字段是 asset metadata，不参与 LayoutTask 协议逻辑。
+
+已用 `D:\PROJECTS\RhinoGH\IsPictureEnough\stimuli\sg_output_2\data.csv` 抽查：
+
+```text
+m01_group     3855.502 x 850
+m01_variable   600     x 830
+m02_group      402.355 x 1319.612
+m02_variable   402.328 x 319.612
+m03_group     2175.207 x 2038.707
+m03_variable   475     x 450
+m04_group     3865.162 x 5550
+m04_variable  3000     x 550
+m05_group     1970.422 x 1908.983
+m05_variable  1058.817 x 638.272
+```
+
+## 2026-06-19 LayoutTask Coordinate Protocol Alignment
+
+- `objects[].x/y/rotation` 是重建初始状态，使用 Rhino/world mm 坐标。
+- GH 端的 `objects[].x/y` 来自各 asset 的本地 bbox center 经过当前点位摆放/整体旋转后的 world 坐标；不是直接使用五个布置点的裸坐标。
+- VARIABLE 的 `target.absolute.x/y` 如存在，则使用同一个本地 bbox center 再叠加 VARIABLE 行动模式后的 world 坐标。
+- `target.relative` 是 canonical answer，Python assembler 会原样保留。
+- `target.absolute` 是可选分析数据；Python assembler 不会自行合成。
+- 默认 package assembly 会保留 `object_assets_json` 中来自 Rhino local bbox 的 `default_width/default_height`。
+- `--trust-svg-viewbox` 是显式 opt-in 模式：启用后才会剥离 SVG object 尺寸和 SVG background placement，让 Player 从 SVG root `viewBox` 推断。
+- local bbox 指源模型图层几何在点位摆放、train shift、整体旋转、VARIABLE action transform 之前的本地 XY bbox。
+
 ## 2026-06-17 Progress
 
 已完成：

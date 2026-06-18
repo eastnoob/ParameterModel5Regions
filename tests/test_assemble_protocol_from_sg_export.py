@@ -56,8 +56,8 @@ def write_sg_csv(path):
             "m01_variable": {
                 "type": "svg",
                 "src": "assets/objects/m01_variable.svg",
-                "default_width": 500,
-                "default_height": 500,
+                "default_width": 600,
+                "default_height": 830,
                 "anchor": "center",
             }
         },
@@ -123,9 +123,14 @@ class AssembleProtocolFromSgExportTests(unittest.TestCase):
         self.assertIn("room_scene_0001_bg", background_assets["backgrounds"])
         self.assertEqual(behavior_library["schema"], "layouttask.behaviors.v1")
         self.assertEqual(
-            behavior_library["behaviors"]["drag500_rotate45_limited"]["movement"],
-            {"mode": "drag", "step": 500, "max_left": 2, "max_right": 2, "max_up": 2, "max_down": 2},
+            batch["trials"][0]["objects"][0]["behavior"]["template"],
+            "button500_rotate45_limited",
         )
+        self.assertEqual(
+            behavior_library["behaviors"]["button500_rotate45_limited"]["movement"],
+            {"mode": "button", "step": 500, "max_left": 2, "max_right": 2, "max_up": 2, "max_down": 2},
+        )
+        self.assertFalse(behavior_library["behaviors"]["button500_rotate45_limited"]["free_drag"]["enabled"])
 
     def test_main_writes_behavior_library_file(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -156,7 +161,7 @@ class AssembleProtocolFromSgExportTests(unittest.TestCase):
             behavior_path = out_dir / "behaviors" / "behaviors.json"
             self.assertTrue(behavior_path.exists())
             behavior_library = json.loads(behavior_path.read_text(encoding="utf-8"))
-            self.assertIn("drag500_rotate45_limited", behavior_library["behaviors"])
+            self.assertIn("button500_rotate45_limited", behavior_library["behaviors"])
 
     def test_main_copies_referenced_static_svg_assets(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -215,10 +220,115 @@ class AssembleProtocolFromSgExportTests(unittest.TestCase):
 
             object_library = json.loads((out_dir / "assets" / "objects.json").read_text(encoding="utf-8"))
             batch = json.loads((out_dir / "batch.json").read_text(encoding="utf-8"))
-            self.assertEqual(object_library["objects"]["m01_variable"]["default_width"], 1200)
-            self.assertEqual(object_library["objects"]["m01_variable"]["default_height"], 300)
+            self.assertEqual(object_library["objects"]["m01_variable"]["default_width"], 600)
+            self.assertEqual(object_library["objects"]["m01_variable"]["default_height"], 830)
             self.assertNotIn("width", batch["trials"][0]["objects"][0])
             self.assertNotIn("height", batch["trials"][0]["objects"][0])
+
+    def test_main_preserves_rhino_local_bbox_dimensions_by_default(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            csv_path = Path(tmp) / "data.csv"
+            asset_root = Path(tmp) / "source_assets"
+            out_dir = Path(tmp) / "out"
+            write_sg_csv(csv_path)
+
+            object_svg = asset_root / "assets" / "objects" / "m01_variable.svg"
+            background_svg = asset_root / "assets" / "backgrounds" / "room_scene_0001_bg.svg"
+            object_svg.parent.mkdir(parents=True)
+            background_svg.parent.mkdir(parents=True)
+            object_svg.write_text("<svg id=\"object\" viewBox=\"0 0 1200 300\" />", encoding="utf-8")
+            background_svg.write_text("<svg id=\"background\" viewBox=\"0 0 35000 14000\" />", encoding="utf-8")
+
+            old_argv = sys.argv
+            try:
+                sys.argv = [
+                    "assemble_protocol_batch_from_stimuli_csv.py",
+                    "--csv",
+                    str(csv_path),
+                    "--out",
+                    str(out_dir),
+                    "--experiment-id",
+                    "parameter_model_5regions_v1",
+                    "--title",
+                    "Parameter Model 5 Regions",
+                    "--asset-root",
+                    str(asset_root),
+                ]
+                main()
+            finally:
+                sys.argv = old_argv
+
+            object_library = json.loads((out_dir / "assets" / "objects.json").read_text(encoding="utf-8"))
+            batch = json.loads((out_dir / "batch.json").read_text(encoding="utf-8"))
+
+            self.assertEqual(object_library["objects"]["m01_variable"]["default_width"], 600)
+            self.assertEqual(object_library["objects"]["m01_variable"]["default_height"], 830)
+            self.assertEqual(batch["trials"][0]["background"]["width"], 35000)
+            self.assertEqual(batch["trials"][0]["background"]["height"], 14000)
+
+    def test_main_trust_svg_viewbox_strips_svg_dimensions_and_background_placement(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            csv_path = Path(tmp) / "data.csv"
+            asset_root = Path(tmp) / "source_assets"
+            out_dir = Path(tmp) / "out"
+            write_sg_csv(csv_path)
+
+            object_svg = asset_root / "assets" / "objects" / "m01_variable.svg"
+            background_svg = asset_root / "assets" / "backgrounds" / "room_scene_0001_bg.svg"
+            object_svg.parent.mkdir(parents=True)
+            background_svg.parent.mkdir(parents=True)
+            object_svg.write_text("<svg id=\"object\" viewBox=\"0 0 1200 300\" />", encoding="utf-8")
+            background_svg.write_text("<svg id=\"background\" viewBox=\"0 0 35000 14000\" />", encoding="utf-8")
+
+            old_argv = sys.argv
+            try:
+                sys.argv = [
+                    "assemble_protocol_batch_from_stimuli_csv.py",
+                    "--csv",
+                    str(csv_path),
+                    "--out",
+                    str(out_dir),
+                    "--experiment-id",
+                    "parameter_model_5regions_v1",
+                    "--title",
+                    "Parameter Model 5 Regions",
+                    "--asset-root",
+                    str(asset_root),
+                    "--trust-svg-viewbox",
+                ]
+                main()
+            finally:
+                sys.argv = old_argv
+
+            object_library = json.loads((out_dir / "assets" / "objects.json").read_text(encoding="utf-8"))
+            batch = json.loads((out_dir / "batch.json").read_text(encoding="utf-8"))
+            asset = object_library["objects"]["m01_variable"]
+            background = batch["trials"][0]["background"]
+
+            self.assertNotIn("default_width", asset)
+            self.assertNotIn("default_height", asset)
+            for key in ("x", "y", "width", "height"):
+                self.assertNotIn(key, background)
+
+    def test_assembler_preserves_relative_target_and_does_not_synthesize_absolute(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            csv_path = Path(tmp) / "data.csv"
+            write_sg_csv(csv_path)
+            rows = load_rows(csv_path)
+
+            trial = json.loads(rows[0]["metric_trial_protocol_json"])
+            trial["objects"][0]["target"].pop("absolute")
+            rows[0]["metric_trial_protocol_json"] = json.dumps(trial)
+
+            batch, _object_assets, _background_assets, _behavior_library = assemble(
+                rows,
+                "parameter_model_5regions_v1",
+                "Parameter Model 5 Regions",
+            )
+
+            target = batch["trials"][0]["objects"][0]["target"]
+            self.assertEqual(target["relative"], {"dx_steps": 1, "dy_steps": -1, "rotation_steps": 2})
+            self.assertNotIn("absolute", target)
 
 
 if __name__ == "__main__":

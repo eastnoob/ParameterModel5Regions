@@ -14,8 +14,9 @@ from pathlib import Path
 
 
 PLACEHOLDER_TASK_ID = "scene_from_runner"
+LEGACY_DEFAULT_BEHAVIOR_TEMPLATE = "drag500_rotate45_limited"
+DEFAULT_BEHAVIOR_TEMPLATE = "button500_rotate45_limited"
 TASK_ID_SAFE = re.compile(r"[^A-Za-z0-9_-]+")
-SVG_VIEWBOX = re.compile(r"\bviewBox\s*=\s*['\"]([^'\"]+)['\"]", re.IGNORECASE)
 
 
 def parse_args():
@@ -28,6 +29,11 @@ def parse_args():
         "--asset-root",
         default=str(Path(__file__).resolve().parents[1]),
         help="Root directory containing referenced assets/ paths. Defaults to the project root.",
+    )
+    parser.add_argument(
+        "--trust-svg-viewbox",
+        action="store_true",
+        help="Omit SVG object/background dimensions so the Player infers absolute size from SVG viewBox.",
     )
     return parser.parse_args()
 
@@ -136,13 +142,24 @@ def apply_display_image(trial, image_src):
         trial["display_image"]["record_metrics"] = existing["record_metrics"]
 
 
+def normalize_default_behavior_template(value):
+    if isinstance(value, list):
+        return [normalize_default_behavior_template(item) for item in value]
+    if isinstance(value, dict):
+        result = {key: normalize_default_behavior_template(item) for key, item in value.items()}
+        if result.get("template") == LEGACY_DEFAULT_BEHAVIOR_TEMPLATE:
+            result["template"] = DEFAULT_BEHAVIOR_TEMPLATE
+        return result
+    return value
+
+
 def default_behavior_library():
     return {
         "schema": "layouttask.behaviors.v1",
         "behaviors": {
-            "drag500_rotate45_limited": {
+            DEFAULT_BEHAVIOR_TEMPLATE: {
                 "movement": {
-                    "mode": "drag",
+                    "mode": "button",
                     "step": 500,
                     "max_left": 2,
                     "max_right": 2,
@@ -155,7 +172,7 @@ def default_behavior_library():
                     "max_ccw": 2,
                 },
                 "free_drag": {
-                    "enabled": True,
+                    "enabled": False,
                     "snap": True,
                 },
             }
@@ -163,7 +180,41 @@ def default_behavior_library():
     }
 
 
-def assemble(rows, experiment_id, title):
+def is_svg_asset(value):
+    if not isinstance(value, dict):
+        return False
+    asset_type = str(value.get("type") or "").lower()
+    src = str(value.get("src") or "").lower().split("?", 1)[0].split("#", 1)[0]
+    return asset_type == "svg" or src.endswith(".svg")
+
+
+def strip_svg_asset_dimensions(assets):
+    for asset in assets.values():
+        if not is_svg_asset(asset):
+            continue
+        asset.pop("default_width", None)
+        asset.pop("default_height", None)
+
+
+def strip_trial_svg_dimensions(trial, object_assets, background_assets):
+    for obj in trial.get("objects") or []:
+        if not isinstance(obj, dict):
+            continue
+        if is_svg_asset(object_assets.get(str(obj.get("asset") or ""))):
+            obj.pop("width", None)
+            obj.pop("height", None)
+
+    background = trial.get("background")
+    if not isinstance(background, dict):
+        return
+    if not is_svg_asset(background_assets.get(str(background.get("asset") or ""))):
+        return
+
+    for key in ("x", "y", "width", "height"):
+        background.pop(key, None)
+
+
+def assemble(rows, experiment_id, title, trust_svg_viewbox=False):
     trials = []
     object_assets = {}
     background_assets = {}
@@ -183,9 +234,17 @@ def assemble(rows, experiment_id, title):
         if trial.get("qid") in ("", "Q_FROM_RUNNER", None):
             trial["qid"] = "Q_" + task_id
         apply_display_image(trial, display_image_from_row(row))
+        trial = normalize_default_behavior_template(trial)
 
         object_library = parse_json_cell(row, "object_assets_json")
         background_library = parse_json_cell(row, "background_assets_json")
+        if trust_svg_viewbox:
+            strip_svg_asset_dimensions(object_library.get("objects", {}))
+            strip_trial_svg_dimensions(
+                trial,
+                object_library.get("objects", {}),
+                background_library.get("backgrounds", {}),
+            )
         merge_dict(object_assets, object_library.get("objects", {}), "object")
         merge_dict(background_assets, background_library.get("backgrounds", {}), "background")
         trials.append(trial)
@@ -287,80 +346,19 @@ def copy_display_images(csv_path, out_dir, batch):
     )
 
 
-def parse_svg_viewbox_size(path):
-    try:
-        sample = path.read_text(encoding="utf-8", errors="ignore")[:4096]
-    except OSError:
-        return None
-
-    match = SVG_VIEWBOX.search(sample)
-    if not match:
-        return None
-
-    parts = re.split(r"[,\s]+", match.group(1).strip())
-    if len(parts) != 4:
-        return None
-
-    try:
-        width = float(parts[2])
-        height = float(parts[3])
-    except ValueError:
-        return None
-
-    if width <= 0 or height <= 0:
-        return None
-    return width, height
-
-
-def as_json_number(value):
-    return int(value) if float(value).is_integer() else value
-
-
-def apply_svg_viewbox_object_dimensions(asset_root, batch, object_library):
-    dimensions_by_asset = {}
-    root = Path(asset_root)
-
-    for asset_id, asset in object_library.get("objects", {}).items():
-        if not isinstance(asset, dict) or asset.get("type") != "svg":
-            continue
-
-        src = asset.get("src")
-        if not src:
-            continue
-
-        size = parse_svg_viewbox_size(root / Path(str(src).replace("\\", "/").lstrip("/")))
-        if not size:
-            continue
-
-        width, height = size
-        width_value = as_json_number(width)
-        height_value = as_json_number(height)
-        asset["default_width"] = width_value
-        asset["default_height"] = height_value
-        dimensions_by_asset[asset_id] = (width_value, height_value)
-
-    for trial in batch.get("trials", []):
-        for obj in trial.get("objects", []):
-            size = dimensions_by_asset.get(obj.get("asset"))
-            if not size:
-                continue
-            # Object instances should inherit dimensions from the asset library.
-            # This keeps the pose JSON focused on x/y/rotation and avoids stale 500x500 captures.
-            obj.pop("width", None)
-            obj.pop("height", None)
-
-    return len(dimensions_by_asset)
-
-
 def main():
     args = parse_args()
     rows = load_rows(args.csv)
     if not rows:
         raise ValueError("CSV has no data rows.")
 
-    batch, object_library, background_library, behavior_library = assemble(rows, args.experiment_id, args.title)
+    batch, object_library, background_library, behavior_library = assemble(
+        rows,
+        args.experiment_id,
+        args.title,
+        args.trust_svg_viewbox,
+    )
     out_dir = Path(args.out)
-    resized_objects = apply_svg_viewbox_object_dimensions(args.asset_root, batch, object_library)
     write_json(out_dir / "batch.json", batch)
     write_json(out_dir / "assets" / "objects.json", object_library)
     write_json(out_dir / "assets" / "backgrounds.json", background_library)
@@ -372,7 +370,6 @@ def main():
     print("assets/objects.json written")
     print("assets/backgrounds.json written")
     print("behaviors/behaviors.json written")
-    print(f"object svg dimensions applied: {resized_objects}")
     print(f"static assets copied: {copied_assets}")
     print(f"display images copied: {copied_images}")
     if missing_assets:

@@ -83,6 +83,8 @@ public class Script_Instance : GH_ScriptInstance
             JsonArray placements = sceneRoot == null ? null : sceneRoot["placements"] as JsonArray;
             if (placements == null)
                 throw new InvalidOperationException("scene_state_json.placements is required.");
+            Dictionary<string, AssetDimensions> assetDimensions = ReadAssetDimensions(sceneRoot);
+            Dictionary<string, ModelMetadata> modelMetadata = ReadModelMetadata(sceneRoot);
 
             JsonObject assetRoot = ParseAssetConfig(asset_config_json, notes);
             JsonObject models = assetRoot["models"] as JsonObject;
@@ -109,19 +111,21 @@ public class Script_Instance : GH_ScriptInstance
                 string variableAsset = GetString(model, "variable_asset", modelId + "_variable");
                 string anchor = NormalizeAnchor(GetString(model, "anchor", "center"));
 
-                objectAssets[groupAsset] = new JsonObject
-                {
-                    ["type"] = "svg",
-                    ["src"] = NormalizeAssetPath(GetString(model, "group_src", "assets/objects/" + groupAsset + ".svg")),
-                    ["anchor"] = anchor
-                };
+                JsonObject groupAssetJson = BuildObjectAsset(
+                    groupAsset,
+                    NormalizeAssetPath(GetString(model, "group_src", "assets/objects/" + groupAsset + ".svg")),
+                    anchor,
+                    assetDimensions,
+                    modelMetadata);
+                objectAssets[groupAsset] = groupAssetJson;
 
-                objectAssets[variableAsset] = new JsonObject
-                {
-                    ["type"] = "svg",
-                    ["src"] = NormalizeAssetPath(GetString(model, "variable_src", "assets/objects/" + variableAsset + ".svg")),
-                    ["anchor"] = anchor
-                };
+                JsonObject variableAssetJson = BuildObjectAsset(
+                    variableAsset,
+                    NormalizeAssetPath(GetString(model, "variable_src", "assets/objects/" + variableAsset + ".svg")),
+                    anchor,
+                    assetDimensions,
+                    modelMetadata);
+                objectAssets[variableAsset] = variableAssetJson;
             }
 
             // ===== 2. Trial objects =====
@@ -159,8 +163,14 @@ public class Script_Instance : GH_ScriptInstance
                 string groupId = "scene_from_runner_" + modelId;
                 string groupObjectId = groupId + "_group";
                 string variableObjectId = groupId + "_variable";
-                double variableX = basePoint.X + dxSteps * resolvedMoveStep;
-                double variableY = basePoint.Y + dySteps * resolvedMoveStep;
+                AssetDimensions groupDims = ResolveAssetDimensions(assetDimensions, groupAsset);
+                AssetDimensions variableDims = ResolveAssetDimensions(assetDimensions, variableAsset);
+                Transform placementTransform = BuildPlacementTransform(basePoint, angleDeg);
+                Transform internalTransform = BuildInternalVariableTransform(variableDims, dxSteps, dySteps, rotationSteps, resolvedMoveStep, resolvedRotationStep);
+                Transform variableFinalTransform = placementTransform * internalTransform;
+                Point3d groupInitial = TransformPoint(groupDims.Center, placementTransform);
+                Point3d variableInitial = TransformPoint(variableDims.Center, placementTransform);
+                Point3d variableFinal = TransformPoint(variableDims.Center, variableFinalTransform);
                 double variableRotation = angleDeg + rotationSteps * resolvedRotationStep;
 
                 objects.Add(new JsonObject
@@ -169,10 +179,10 @@ public class Script_Instance : GH_ScriptInstance
                     ["role"] = "fixed",
                     ["group_id"] = groupId,
                     ["asset"] = groupAsset,
-                    ["x"] = basePoint.X,
-                    ["y"] = basePoint.Y,
+                    ["x"] = groupInitial.X,
+                    ["y"] = groupInitial.Y,
                     ["rotation"] = angleDeg,
-                    ["initial"] = BuildPose(basePoint.X, basePoint.Y, angleDeg),
+                    ["initial"] = BuildPose(groupInitial.X, groupInitial.Y, angleDeg),
                     ["anchor"] = anchor,
                     ["behavior"] = new JsonObject
                     {
@@ -196,10 +206,10 @@ public class Script_Instance : GH_ScriptInstance
                     ["role"] = "variable",
                     ["group_id"] = groupId,
                     ["asset"] = variableAsset,
-                    ["x"] = basePoint.X,
-                    ["y"] = basePoint.Y,
+                    ["x"] = variableInitial.X,
+                    ["y"] = variableInitial.Y,
                     ["rotation"] = angleDeg,
-                    ["initial"] = BuildPose(basePoint.X, basePoint.Y, angleDeg),
+                    ["initial"] = BuildPose(variableInitial.X, variableInitial.Y, angleDeg),
                     ["anchor"] = anchor,
                     ["behavior"] = new JsonObject
                     {
@@ -216,8 +226,8 @@ public class Script_Instance : GH_ScriptInstance
                         },
                         ["absolute"] = new JsonObject
                         {
-                            ["x"] = variableX,
-                            ["y"] = variableY,
+                            ["x"] = variableFinal.X,
+                            ["y"] = variableFinal.Y,
                             ["rotation_deg"] = variableRotation
                         }
                     },
@@ -246,6 +256,122 @@ public class Script_Instance : GH_ScriptInstance
             furniture_protocol_status = "error";
             furniture_protocol_notes = ex.Message;
         }
+    }
+
+    private class AssetDimensions
+    {
+        public double Width;
+        public double Height;
+        public Point3d Center;
+    }
+
+    private class ModelMetadata
+    {
+        public string ModelId;
+        public string SourceFile;
+    }
+
+    private Dictionary<string, AssetDimensions> ReadAssetDimensions(JsonNode sceneRoot)
+    {
+        Dictionary<string, AssetDimensions> dimensions = new Dictionary<string, AssetDimensions>(StringComparer.OrdinalIgnoreCase);
+        JsonObject root = sceneRoot == null ? null : sceneRoot["asset_dimensions"] as JsonObject;
+        if (root == null)
+            return dimensions;
+
+        foreach (KeyValuePair<string, JsonNode> pair in root)
+        {
+            JsonObject model = pair.Value as JsonObject;
+            if (model == null)
+                continue;
+
+            AddAssetDimensions(dimensions, model, "group_asset", "group");
+            AddAssetDimensions(dimensions, model, "variable_asset", "variable");
+        }
+
+        return dimensions;
+    }
+
+    private void AddAssetDimensions(Dictionary<string, AssetDimensions> dimensions, JsonObject model, string assetKeyName, string sectionName)
+    {
+        string assetKey = GetString(model, assetKeyName, "");
+        JsonObject section = model[sectionName] as JsonObject;
+        if (string.IsNullOrWhiteSpace(assetKey) || section == null)
+            return;
+
+        double width = GetDouble(section, "width", 0.0);
+        double height = GetDouble(section, "height", 0.0);
+        double centerX = GetDouble(section, "center_x", 0.0);
+        double centerY = GetDouble(section, "center_y", 0.0);
+        if (width <= RhinoMath.ZeroTolerance || height <= RhinoMath.ZeroTolerance)
+            return;
+
+        dimensions[assetKey] = new AssetDimensions { Width = width, Height = height, Center = new Point3d(centerX, centerY, 0.0) };
+    }
+
+    private Dictionary<string, ModelMetadata> ReadModelMetadata(JsonNode sceneRoot)
+    {
+        Dictionary<string, ModelMetadata> metadata = new Dictionary<string, ModelMetadata>(StringComparer.OrdinalIgnoreCase);
+        JsonArray placements = sceneRoot == null ? null : sceneRoot["placements"] as JsonArray;
+        if (placements == null)
+            return metadata;
+
+        foreach (JsonNode node in placements)
+        {
+            JsonObject placement = node as JsonObject;
+            if (placement == null)
+                continue;
+
+            string rawModelId = GetString(placement, "model_id", "");
+            string modelId = string.IsNullOrWhiteSpace(rawModelId) ? "" : rawModelId.Trim();
+            string normalizedModelId = SafeId(modelId, "");
+            if (string.IsNullOrWhiteSpace(normalizedModelId))
+                continue;
+
+            string sourceFile = GetString(placement, "file_name", "");
+            ModelMetadata entry = new ModelMetadata
+            {
+                ModelId = modelId,
+                SourceFile = sourceFile
+            };
+
+            // Asset keys are intentionally lower-case in LayoutTask: m01_group / m01_variable.
+            metadata[normalizedModelId + "_group"] = entry;
+            metadata[normalizedModelId + "_variable"] = entry;
+        }
+
+        return metadata;
+    }
+
+    private JsonObject BuildObjectAsset(
+        string assetKey,
+        string src,
+        string anchor,
+        Dictionary<string, AssetDimensions> assetDimensions,
+        Dictionary<string, ModelMetadata> modelMetadata)
+    {
+        JsonObject asset = new JsonObject
+        {
+            ["type"] = "svg",
+            ["src"] = src,
+            ["anchor"] = anchor
+        };
+
+        AssetDimensions dims;
+        if (assetDimensions != null && assetDimensions.TryGetValue(assetKey, out dims))
+        {
+            // These are local Rhino bbox dimensions measured once in scene_sampler.cs, in mm.
+            asset["default_width"] = dims.Width;
+            asset["default_height"] = dims.Height;
+        }
+
+        ModelMetadata metadata;
+        if (modelMetadata != null && modelMetadata.TryGetValue(assetKey, out metadata))
+        {
+            asset["model_id"] = metadata.ModelId;
+            asset["source_file"] = metadata.SourceFile;
+        }
+
+        return asset;
     }
 
     private JsonObject ParseAssetConfig(string json, List<string> notes)
@@ -314,6 +440,43 @@ public class Script_Instance : GH_ScriptInstance
             ["y"] = y,
             ["rotation_deg"] = rotationDeg
         };
+    }
+
+    private AssetDimensions ResolveAssetDimensions(Dictionary<string, AssetDimensions> dimensions, string assetKey)
+    {
+        AssetDimensions dims;
+        if (dimensions != null && dimensions.TryGetValue(assetKey, out dims))
+            return dims;
+
+        return new AssetDimensions
+        {
+            Width = 0.0,
+            Height = 0.0,
+            Center = Point3d.Origin
+        };
+    }
+
+    private Transform BuildPlacementTransform(Point3d targetPoint, double angleDeg)
+    {
+        Transform rotation = Transform.Rotation(RhinoMath.ToRadians(angleDeg), Vector3d.ZAxis, Point3d.Origin);
+        Transform translation = Transform.Translation(targetPoint - Point3d.Origin);
+        return translation * rotation;
+    }
+
+    private Transform BuildInternalVariableTransform(AssetDimensions variableDims, int dxSteps, int dySteps, int rotationSteps, double moveStep, double rotationStep)
+    {
+        // Match scene_sampler.cs preview: LayoutTask positive rotation steps become Rhino negative Z rotation.
+        int rhinoRotationSteps = -rotationSteps;
+        Transform rotation = Transform.Rotation(RhinoMath.ToRadians(rhinoRotationSteps * rotationStep), Vector3d.ZAxis, variableDims.Center);
+        Transform translation = Transform.Translation(dxSteps * moveStep, dySteps * moveStep, 0.0);
+        return translation * rotation;
+    }
+
+    private Point3d TransformPoint(Point3d point, Transform transform)
+    {
+        Point3d transformed = point;
+        transformed.Transform(transform);
+        return transformed;
     }
 
     private string GetString(JsonObject obj, string key, string fallback)
