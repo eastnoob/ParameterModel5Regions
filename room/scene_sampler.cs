@@ -29,8 +29,8 @@ public class Script_Instance : GH_ScriptInstance
     private const double MoveUnit = 500.0;
     private const double RotationStepDegrees = 45.0;
     private const double DefaultTolerance = 0.01;
-    private const string DefaultBlockPreviewLayerName = "__SCENE_SAMPLER_BLOCK_PREVIEW__";
-    private const string BlockPrefix = "SceneSampler";
+    private const string DefaultBlockPreviewLayerName = "GROUP";
+    private const string BlockPrefix = "IPE";
     private const string GroupBlockSuffix = "::GROUP";
     private const string VariableBlockSuffix = "::VARIABLE";
 
@@ -41,36 +41,37 @@ public class Script_Instance : GH_ScriptInstance
     private Dictionary<string, ModelGeometry> _cachedModels = null;
 
     private void RunScript(
-        List<Point3d> points,
-        object train_shift_slider,
-        object p01_angle_deg,
-        object p02_angle_deg,
-        object p03_angle_deg,
-        object p04_angle_deg,
-        object p05_angle_deg,
-        int random_seed_slider,
-        int max_attempts_per_model,
-        int max_attempts_per_scene,
-        string model_folder,
-        string state_csv_path,
-        List<GeometryBase> external_context,
-        object collision_enabled,
-        object collision_mode,
-        bool randomize_each_run,
-        bool use_recorded_state,
-        string recorded_scene_state_json,
-        object refresh_cache,
-        object block_preview_enabled,
-        object clear_block_preview,
-        object block_preview_layer_name,
-        object preview_geometry_enabled,
-        bool run,
-        ref object preview_geometry,
-        ref object preview_color,
-        ref object model_ids,
-        ref object passed,
-        ref object notes,
-        ref object scene_state_json)
+		List<Point3d> points,
+		int train_shift_slider,
+		double p01_angle_deg,
+		double p02_angle_deg,
+		double p03_angle_deg,
+		double p04_angle_deg,
+		double p05_angle_deg,
+		int random_seed_slider,
+		int max_attempts_per_model,
+		int max_attempts_per_scene,
+		string model_folder,
+		string state_csv_path,
+		List<GeometryBase> external_context,
+		bool collision_enabled,
+		string collision_mode,
+		bool randomize_each_run,
+		bool use_recorded_state,
+		string recorded_scene_state_json,
+		bool refresh_cache,
+		bool block_preview_enabled,
+		bool clear_block_preview,
+		string block_preview_layer_name,
+		bool preview_geometry_enabled,
+		bool run,
+		ref object preview_geometry,
+		ref object preview_color,
+		ref object model_ids,
+		ref object passed,
+		ref object notes,
+		ref object scene_state_json,
+		ref object block_context_json)
     {
         DataTree<GeometryBase> geometryTree = new DataTree<GeometryBase>();
         DataTree<Color> colorTree = new DataTree<Color>();
@@ -83,6 +84,7 @@ public class Script_Instance : GH_ScriptInstance
         passed = false;
         notes = "";
         scene_state_json = "";
+        block_context_json = "";
 
         if (!run)
         {
@@ -108,7 +110,7 @@ public class Script_Instance : GH_ScriptInstance
             bool previewGeometryEnabled = ToBool(preview_geometry_enabled);
             bool collisionEnabled = ToBoolDefault(collision_enabled, true);
             string resolvedCollisionMode = NormalizeCollisionMode(ToText(collision_mode));
-            string resolvedBlockPreviewLayer = ResolvePathOrDefault(ToText(block_preview_layer_name), DefaultBlockPreviewLayerName);
+            string resolvedBlockPreviewLayer = DefaultBlockPreviewLayerName;
             int trainShift = ClampIndexSlider(ToInt(train_shift_slider), 0, 4);
             double[] resolvedAngles = new double[]
             {
@@ -179,7 +181,7 @@ public class Script_Instance : GH_ScriptInstance
 
             if (clearBlockPreview && RhinoDocument != null)
             {
-                int cleared = ClearObjectsOnLayer(RhinoDocument, resolvedBlockPreviewLayer);
+                int cleared = ClearOwnedPreviewInstances(RhinoDocument);
                 logs.Add("block preview manually cleared: " + cleared.ToString(CultureInfo.InvariantCulture));
             }
 
@@ -213,12 +215,14 @@ public class Script_Instance : GH_ScriptInstance
             passed = ok;
             notes = string.Join("\n", logs.Concat(new string[] { resolveNotes }).Where(s => !string.IsNullOrWhiteSpace(s)));
             scene_state_json = stateJson;
+            block_context_json = BuildBlockContextJson(results ?? new List<PlacementResult>(), models);
         }
         catch (Exception ex)
         {
             passed = false;
             notes = "ERROR: " + ex.Message + "\n" + ex.StackTrace;
             scene_state_json = "";
+            block_context_json = "";
         }
     }
 
@@ -280,12 +284,8 @@ public class Script_Instance : GH_ScriptInstance
         // Measured once from untransformed local Rhino layer geometry bbox, in model units (mm for this project).
         public double GroupWidth;
         public double GroupHeight;
-        public double GroupCenterX;
-        public double GroupCenterY;
         public double VariableWidth;
         public double VariableHeight;
-        public double VariableCenterX;
-        public double VariableCenterY;
     }
 
     private class PlacementResult
@@ -427,7 +427,7 @@ public class Script_Instance : GH_ScriptInstance
 
         statesByFile = LoadPassedStatesByFile(stateCsvPath);
         specs = BuildModelSpecs(modelFolder, statesByFile, logs);
-        models = LoadModels(specs, logs);
+        models = LoadEmbeddedModels(specs, logs);
 
         _cachedModelFolder = modelFolder;
         _cachedStateCsvPath = stateCsvPath;
@@ -439,50 +439,38 @@ public class Script_Instance : GH_ScriptInstance
 
     private List<ModelSpec> BuildModelSpecs(string modelFolder, Dictionary<string, List<InternalState>> statesByFile, List<string> logs)
     {
-        if (string.IsNullOrWhiteSpace(modelFolder))
-            throw new InvalidOperationException("model_folder is empty.");
-        if (!Directory.Exists(modelFolder))
-            throw new DirectoryNotFoundException("Model folder not found: " + modelFolder);
         if (statesByFile == null || statesByFile.Count == 0)
             throw new InvalidOperationException("No passed state rows found in state CSV.");
 
-        Dictionary<string, string> existingFiles = Directory.GetFiles(modelFolder, "*.3dm")
-            .ToDictionary(path => Path.GetFileName(path), path => path, StringComparer.OrdinalIgnoreCase);
-
-        List<string> matchedFileNames = statesByFile.Keys
-            .Where(fileName => existingFiles.ContainsKey(fileName) && statesByFile[fileName].Count > 0)
-            .OrderBy(fileName => fileName, StringComparer.OrdinalIgnoreCase)
-            .ToList();
-
-        List<string> csvOnly = statesByFile.Keys
-            .Where(fileName => !existingFiles.ContainsKey(fileName))
-            .OrderBy(fileName => fileName, StringComparer.OrdinalIgnoreCase)
-            .ToList();
-
-        if (csvOnly.Count > 0)
-            logs.Add("CSV states skipped because 3dm file is missing: " + string.Join(", ", csvOnly));
-
-        if (matchedFileNames.Count != 5)
+        string[] orderedFileNames = new string[]
         {
-            throw new InvalidOperationException(
-                "Expected exactly 5 matched models from state CSV and model_folder, found " +
-                matchedFileNames.Count.ToString(CultureInfo.InvariantCulture) + ": " +
-                string.Join(", ", matchedFileNames));
-        }
+            "armchairAndTeatable.3dm",
+            "bedsideTable3.3dm",
+            "dining tablle.3dm",
+            "shortBookcase.3dm",
+            "sofaAndTeatable.3dm"
+        };
+
+        List<string> missingStates = orderedFileNames
+            .Where(fileName => !statesByFile.ContainsKey(fileName) || statesByFile[fileName].Count == 0)
+            .ToList();
+        if (missingStates.Count > 0)
+            throw new InvalidOperationException("Missing passed state rows for embedded models: " + string.Join(", ", missingStates));
 
         List<ModelSpec> specs = new List<ModelSpec>();
-        for (int i = 0; i < matchedFileNames.Count; i++)
+        for (int i = 0; i < orderedFileNames.Length; i++)
         {
-            string fileName = matchedFileNames[i];
+            string fileName = orderedFileNames[i];
             specs.Add(new ModelSpec
             {
                 ModelId = "M" + (i + 1).ToString("00", CultureInfo.InvariantCulture),
                 FileName = fileName,
-                FilePath = existingFiles[fileName]
+                FilePath = ""
             });
         }
 
-        logs.Add("matched models: " + string.Join(", ", specs.Select(s => s.ModelId + "=" + s.FileName)));
+        logs.Add("embedded models: " + string.Join(", ", specs.Select(s => s.ModelId + "=" + s.FileName)));
+        logs.Add("model_folder ignored in embedded-block mode; Rhino document block definitions are the source of geometry.");
         return specs;
     }
 
@@ -655,78 +643,60 @@ public class Script_Instance : GH_ScriptInstance
         return result;
     }
 
-    private Dictionary<string, ModelGeometry> LoadModels(List<ModelSpec> specs, List<string> logs)
+    private Dictionary<string, ModelGeometry> LoadEmbeddedModels(List<ModelSpec> specs, List<string> logs)
     {
-        Dictionary<string, ModelGeometry> models = new Dictionary<string, ModelGeometry>();
+        if (RhinoDocument == null)
+            throw new InvalidOperationException("RhinoDocument is null; embedded block mode requires an open Rhino document.");
 
+        Dictionary<string, ModelGeometry> models = new Dictionary<string, ModelGeometry>();
         foreach (ModelSpec spec in specs)
         {
-            File3dm file = File3dm.Read(spec.FilePath);
-            if (file == null)
-                throw new InvalidOperationException("Failed to read 3dm: " + spec.FilePath);
-
-            int variableLayerIndex = -1;
-            Dictionary<int, string> layerNames = new Dictionary<int, string>();
-            Dictionary<int, Layer> layersByIndex = new Dictionary<int, Layer>();
-            foreach (var layer in file.AllLayers)
-            {
-                layerNames[layer.Index] = layer.FullPath;
-                layersByIndex[layer.Index] = layer;
-                if (layer.Name.Equals(VariableLayerName, StringComparison.OrdinalIgnoreCase))
-                    variableLayerIndex = layer.Index;
-            }
-
-            if (variableLayerIndex < 0)
-                throw new InvalidOperationException("VARIABLE layer not found in " + spec.FileName);
+            string groupName = BlockPrefix + "::" + spec.ModelId + GroupBlockSuffix;
+            string variableName = BlockPrefix + "::" + spec.ModelId + VariableBlockSuffix;
+            InstanceDefinition groupDef = RhinoDocument.InstanceDefinitions.Find(groupName, true);
+            InstanceDefinition variableDef = RhinoDocument.InstanceDefinitions.Find(variableName, true);
+            if (groupDef == null || groupDef.IsDeleted)
+                throw new InvalidOperationException("Embedded block definition missing: " + groupName);
+            if (variableDef == null || variableDef.IsDeleted)
+                throw new InvalidOperationException("Embedded block definition missing: " + variableName);
 
             ModelGeometry model = new ModelGeometry { Spec = spec };
-            foreach (var obj in file.Objects)
-            {
-                if (obj == null || obj.Geometry == null)
-                    continue;
+            model.Group.Add(MakeSourceFromDefinition(groupDef, false, Color.LightSteelBlue));
+            model.Variable.Add(MakeSourceFromDefinition(variableDef, true, Color.LightCoral));
 
-                GeometryBase duplicate = obj.Geometry.Duplicate();
-                if (duplicate == null)
-                    continue;
+            Size2d groupSize = ComputeLocalLayerDimensions(model.Group);
+            Size2d variableSize = ComputeLocalLayerDimensions(model.Variable);
+            model.GroupWidth = groupSize.Width;
+            model.GroupHeight = groupSize.Height;
+            model.VariableWidth = variableSize.Width;
+            model.VariableHeight = variableSize.Height;
 
-                bool isVariable = obj.Attributes.LayerIndex == variableLayerIndex;
-                string sourceLayer = layerNames.ContainsKey(obj.Attributes.LayerIndex) ? layerNames[obj.Attributes.LayerIndex] : "";
-                string visualSource;
-                Color previewColor = ResolvePreviewColor(file, obj, layersByIndex, out visualSource);
-                SourceGeometry source = new SourceGeometry
-                {
-                    Geometry = duplicate,
-                    SourceLayer = sourceLayer,
-                    IsVariable = isVariable,
-                    PreviewColor = previewColor,
-                    VisualSource = visualSource
-                };
-
-                if (isVariable)
-                    model.Variable.Add(source);
-                else
-                    model.Group.Add(source);
-            }
-
-            LocalLayerMetrics groupMetrics = ComputeLocalLayerMetrics(model.Group);
-            LocalLayerMetrics variableMetrics = ComputeLocalLayerMetrics(model.Variable);
-            model.GroupWidth = groupMetrics.Width;
-            model.GroupHeight = groupMetrics.Height;
-            model.GroupCenterX = groupMetrics.Center.X;
-            model.GroupCenterY = groupMetrics.Center.Y;
-            model.VariableWidth = variableMetrics.Width;
-            model.VariableHeight = variableMetrics.Height;
-            model.VariableCenterX = variableMetrics.Center.X;
-            model.VariableCenterY = variableMetrics.Center.Y;
-
-            logs.Add(spec.ModelId + " group=" + model.Group.Count +
-                     " variable=" + model.Variable.Count +
-                     " local_bbox_mm group=" + FormatSize(groupMetrics) +
-                     " variable=" + FormatSize(variableMetrics));
+            logs.Add(spec.ModelId + " embedded blocks group=" + groupName +
+                     " variable=" + variableName +
+                     " local_bbox_mm group=" + FormatSize(groupSize) +
+                     " variable=" + FormatSize(variableSize));
             models[spec.ModelId] = model;
         }
-
         return models;
+    }
+
+    private SourceGeometry MakeSourceFromDefinition(InstanceDefinition definition, bool isVariable, Color previewColor)
+    {
+        BoundingBox bbox = BoundingBox.Empty;
+        foreach (RhinoObject obj in definition.GetObjects())
+        {
+            if (obj != null && obj.Geometry != null)
+                bbox.Union(obj.Geometry.GetBoundingBox(true));
+        }
+        GeometryBase geometry = bbox.IsValid ? (GeometryBase)new Box(bbox).ToBrep() : new Rhino.Geometry.Point(Point3d.Origin);
+        return new SourceGeometry
+        {
+            Geometry = geometry,
+            SourceLayer = isVariable ? VariableLayerName : "GROUP",
+            IsVariable = isVariable,
+            PreviewColor = previewColor,
+            VisualSource = "embedded_block_bbox"
+        };
     }
 
     private Color ResolvePreviewColor(File3dm file, File3dmObject obj, Dictionary<int, Layer> layersByIndex, out string visualSource)
@@ -779,10 +749,13 @@ public class Script_Instance : GH_ScriptInstance
 
     private Point3d GetVariableGroupCenter(ModelGeometry model)
     {
-        return new Point3d(model.VariableCenterX, model.VariableCenterY, 0.0);
+        BoundingBox bbox = BoundingBox.Empty;
+        foreach (SourceGeometry source in model.Variable)
+            bbox.Union(source.Geometry.GetBoundingBox(true));
+        return bbox.IsValid ? bbox.Center : Point3d.Origin;
     }
 
-    private LocalLayerMetrics ComputeLocalLayerMetrics(List<SourceGeometry> sources)
+    private Size2d ComputeLocalLayerDimensions(List<SourceGeometry> sources)
     {
         // IMPORTANT: this uses source geometry before point placement, model rotation,
         // train shift, or VARIABLE action transforms. Do not replace with world bbox.
@@ -795,31 +768,26 @@ public class Script_Instance : GH_ScriptInstance
         }
 
         if (!bbox.IsValid)
-            return new LocalLayerMetrics(0, 0, Point3d.Origin);
-        return new LocalLayerMetrics(
-            Math.Max(0, bbox.Max.X - bbox.Min.X),
-            Math.Max(0, bbox.Max.Y - bbox.Min.Y),
-            bbox.Center);
+            return new Size2d(0, 0);
+        return new Size2d(Math.Max(0, bbox.Max.X - bbox.Min.X), Math.Max(0, bbox.Max.Y - bbox.Min.Y));
     }
 
-    private string FormatSize(LocalLayerMetrics size)
+    private string FormatSize(Size2d size)
     {
         return size.Width.ToString("0.###", CultureInfo.InvariantCulture) +
                "x" +
                size.Height.ToString("0.###", CultureInfo.InvariantCulture);
     }
 
-    private struct LocalLayerMetrics
+    private struct Size2d
     {
         public double Width;
         public double Height;
-        public Point3d Center;
 
-        public LocalLayerMetrics(double width, double height, Point3d center)
+        public Size2d(double width, double height)
         {
             Width = width;
             Height = height;
-            Center = center;
         }
     }
 
@@ -832,6 +800,9 @@ public class Script_Instance : GH_ScriptInstance
 
     private Transform BuildInternalVariableTransform(ModelGeometry model, InternalState state)
     {
+        if (model == null || state == null)
+            return Transform.Identity;
+
         int rhinoRotationSteps = -state.RotationStepsLayoutTask;
         Point3d center = GetVariableGroupCenter(model);
         Transform rotation = Transform.Rotation(RhinoMath.ToRadians(rhinoRotationSteps * RotationStepDegrees), Vector3d.ZAxis, center);
@@ -854,16 +825,18 @@ public class Script_Instance : GH_ScriptInstance
         return index;
     }
 
-    private int ClearObjectsOnLayer(RhinoDoc doc, string layerName)
+    private int ClearOwnedPreviewInstances(RhinoDoc doc)
     {
-        RhinoObject[] existing = doc.Objects.FindByLayer(layerName);
-        if (existing == null || existing.Length == 0)
-            return 0;
+        List<Guid> ids = doc.Objects
+            .Where(o => o != null && o.Attributes != null && o.ObjectType == ObjectType.InstanceReference)
+            .Where(o => (o.Attributes.Name ?? "").StartsWith(BlockPrefix + "::PREVIEW::", StringComparison.Ordinal))
+            .Select(o => o.Id)
+            .ToList();
 
         int deleted = 0;
-        foreach (RhinoObject obj in existing)
+        foreach (Guid id in ids)
         {
-            if (obj != null && doc.Objects.Delete(obj.Id, true))
+            if (doc.Objects.Delete(id, true))
                 deleted++;
         }
         return deleted;
@@ -969,7 +942,8 @@ public class Script_Instance : GH_ScriptInstance
 
     private int RebuildBlockPreview(RhinoDoc doc, List<PlacementResult> results, Dictionary<string, ModelGeometry> models, string layerName, List<string> logs)
     {
-        int layerIndex = EnsureLayer(doc, layerName);
+        int groupLayerIndex = EnsureLayer(doc, "GROUP");
+        int variableLayerIndex = EnsureLayer(doc, VariableLayerName);
         int updated = 0;
         int inserted = 0;
         int deleted = 0;
@@ -977,20 +951,14 @@ public class Script_Instance : GH_ScriptInstance
 
         foreach (PlacementResult result in results)
         {
-            string baseName = BlockBaseName(new ModelSpec
-            {
-                ModelId = result.Placement.ModelId,
-                FileName = result.Placement.FileName,
-                FilePath = ""
-            });
-            string groupBlockName = baseName + GroupBlockSuffix;
-            string variableBlockName = baseName + VariableBlockSuffix;
+            string groupBlockName = BlockPrefix + "::" + result.Placement.ModelId + GroupBlockSuffix;
+            string variableBlockName = BlockPrefix + "::" + result.Placement.ModelId + VariableBlockSuffix;
             int groupDefinitionIndex = FindInstanceDefinition(doc, groupBlockName);
             if (groupDefinitionIndex < 0)
-                throw new InvalidOperationException("Block definition not found: " + groupBlockName);
+                throw new InvalidOperationException("Embedded block definition not found: " + groupBlockName);
             int variableDefinitionIndex = FindInstanceDefinition(doc, variableBlockName);
             if (variableDefinitionIndex < 0)
-                throw new InvalidOperationException("Block definition not found: " + variableBlockName);
+                throw new InvalidOperationException("Embedded block definition not found: " + variableBlockName);
 
             Transform placementTransform = BuildPlacementTransform(result.Placement.Point, result.Placement.AngleDeg);
             ModelGeometry model;
@@ -1001,13 +969,13 @@ public class Script_Instance : GH_ScriptInstance
             Transform variableTransform = placementTransform * internalTransform;
 
             string groupName = PreviewObjectName(result, "GROUP");
-            if (UpsertPreviewInstance(doc, layerIndex, groupName, groupDefinitionIndex, placementTransform, keepIds))
+            if (UpsertPreviewInstance(doc, groupLayerIndex, groupName, groupDefinitionIndex, placementTransform, keepIds))
                 inserted++;
             else
                 updated++;
 
             string variableName = PreviewObjectName(result, "VARIABLE");
-            if (UpsertPreviewInstance(doc, layerIndex, variableName, variableDefinitionIndex, variableTransform, keepIds))
+            if (UpsertPreviewInstance(doc, variableLayerIndex, variableName, variableDefinitionIndex, variableTransform, keepIds))
                 inserted++;
             else
                 updated++;
@@ -1017,12 +985,9 @@ public class Script_Instance : GH_ScriptInstance
         {
             if (obj == null || obj.Attributes == null)
                 continue;
-            int objLayer = obj.Attributes.LayerIndex;
-            if (objLayer < 0 || objLayer >= doc.Layers.Count)
-                continue;
-            if (!string.Equals(doc.Layers[objLayer].FullPath, layerName, StringComparison.Ordinal))
-                continue;
             if (obj.ObjectType != ObjectType.InstanceReference)
+                continue;
+            if (!(obj.Attributes.Name ?? "").StartsWith(BlockPrefix + "::PREVIEW::", StringComparison.Ordinal))
                 continue;
             if (keepIds.Contains(obj.Id))
                 continue;
@@ -1032,10 +997,10 @@ public class Script_Instance : GH_ScriptInstance
         }
 
         doc.Views.Redraw();
-        logs.Add("block preview layer=" + layerName +
-                 " updated=" + updated.ToString(CultureInfo.InvariantCulture) +
+        logs.Add("embedded block preview updated=" + updated.ToString(CultureInfo.InvariantCulture) +
                  " inserted=" + inserted.ToString(CultureInfo.InvariantCulture) +
-                 " deleted=" + deleted.ToString(CultureInfo.InvariantCulture));
+                 " deleted=" + deleted.ToString(CultureInfo.InvariantCulture) +
+                 " layers=GROUP,VARIABLE");
         return inserted;
     }
 
@@ -1467,15 +1432,11 @@ public class Script_Instance : GH_ScriptInstance
             sb.Append("\"group\":{");
             AppendProp(sb, "width", model.GroupWidth); sb.Append(",");
             AppendProp(sb, "height", model.GroupHeight); sb.Append(",");
-            AppendProp(sb, "center_x", model.GroupCenterX); sb.Append(",");
-            AppendProp(sb, "center_y", model.GroupCenterY); sb.Append(",");
             AppendProp(sb, "unit", "mm");
             sb.Append("},");
             sb.Append("\"variable\":{");
             AppendProp(sb, "width", model.VariableWidth); sb.Append(",");
             AppendProp(sb, "height", model.VariableHeight); sb.Append(",");
-            AppendProp(sb, "center_x", model.VariableCenterX); sb.Append(",");
-            AppendProp(sb, "center_y", model.VariableCenterY); sb.Append(",");
             AppendProp(sb, "unit", "mm");
             sb.Append("}");
             sb.Append("}");
@@ -1520,6 +1481,62 @@ public class Script_Instance : GH_ScriptInstance
         sb.Append("}");
         sb.Append("}");
         return sb.ToString();
+    }
+
+    private string BuildBlockContextJson(List<PlacementResult> results, Dictionary<string, ModelGeometry> models)
+    {
+        StringBuilder sb = new StringBuilder();
+        sb.Append("[");
+        int count = 0;
+        foreach (PlacementResult result in results ?? new List<PlacementResult>())
+        {
+            ModelGeometry model;
+            if (result == null || result.Placement == null || models == null || !models.TryGetValue(result.Placement.ModelId, out model))
+                continue;
+
+            Transform placementTransform = BuildPlacementTransform(result.Placement.Point, result.Placement.AngleDeg);
+            AppendBlockContextEntry(sb, ref count, result, "GROUP", placementTransform);
+            AppendBlockContextEntry(sb, ref count, result, "VARIABLE", placementTransform * BuildInternalVariableTransform(model, result.State));
+        }
+        sb.Append("]");
+        return sb.ToString();
+    }
+
+    private void AppendBlockContextEntry(StringBuilder sb, ref int count, PlacementResult result, string part, Transform finalTransform)
+    {
+        if (count > 0) sb.Append(",");
+        count++;
+
+        sb.Append("{");
+        AppendProp(sb, "model_id", result.Placement.ModelId); sb.Append(",");
+        AppendProp(sb, "file_name", result.Placement.FileName); sb.Append(",");
+        AppendProp(sb, "point_id", result.Placement.PointId); sb.Append(",");
+        AppendProp(sb, "point_index", result.Placement.PointIndex); sb.Append(",");
+        AppendProp(sb, "part", part); sb.Append(",");
+        AppendProp(sb, "block_definition_name", BlockPrefix + "::" + result.Placement.ModelId + "::" + part); sb.Append(",");
+        AppendProp(sb, "variable_state_label", result.State == null ? "" : result.State.StateLabel); sb.Append(",");
+        AppendString(sb, "final_transform"); sb.Append(":");
+        AppendTransformArray(sb, finalTransform);
+        sb.Append("}");
+    }
+
+    private void AppendTransformArray(StringBuilder sb, Transform transform)
+    {
+        double[] values = new double[]
+        {
+            transform.M00, transform.M01, transform.M02, transform.M03,
+            transform.M10, transform.M11, transform.M12, transform.M13,
+            transform.M20, transform.M21, transform.M22, transform.M23,
+            transform.M30, transform.M31, transform.M32, transform.M33
+        };
+
+        sb.Append("[");
+        for (int i = 0; i < values.Length; i++)
+        {
+            if (i > 0) sb.Append(",");
+            sb.Append(values[i].ToString("0.############", CultureInfo.InvariantCulture));
+        }
+        sb.Append("]");
     }
 
     private void AppendProp(StringBuilder sb, string key, string value)

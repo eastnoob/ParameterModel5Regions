@@ -19,6 +19,7 @@ using Rhino.Geometry;
 var projectRoot = @"D:\PROJECTS\RhinoGH\ParameterModel5Regions";
 var formatterDir = Path.Combine(projectRoot, @"room\protocol");
 var scriptGuid = new Guid("b6ba1144-02d6-4a2d-b53c-ec62e290eeb7");
+var python3Guid = new Guid("719467e6-7cf5-4848-99b0-c5dd57e5442c");
 
 var gh = Grasshopper.Instances.ActiveCanvas == null ? null : Grasshopper.Instances.ActiveCanvas.Document;
 if (gh == null)
@@ -84,7 +85,8 @@ var sampler = EnsureScriptComponent(
         ParamSpec.Output("model_ids", "Preview model ids", typeof(string), GH_ParamAccess.tree),
         ParamSpec.Output("passed", "Sampler passed", typeof(bool)),
         ParamSpec.Output("notes", "Sampler notes", typeof(string)),
-        ParamSpec.Output("scene_state_json", "Scene state JSON", typeof(string))
+        ParamSpec.Output("scene_state_json", "Scene state JSON", typeof(string)),
+        ParamSpec.Output("block_context_json", "Block definitions and final transforms for proxy extraction", typeof(string))
     });
 
 var angleDecoder = EnsureScriptComponent(
@@ -110,6 +112,24 @@ var angleDecoder = EnsureScriptComponent(
         ParamSpec.Output("p04_angle_deg", "Resolved degree angle for point P04", typeof(double)),
         ParamSpec.Output("p05_angle_deg", "Resolved degree angle for point P05", typeof(double)),
         ParamSpec.Output("angle_decoder_notes", "Angle decoding notes", typeof(string))
+    });
+
+var proxyExtractor = EnsureScriptComponent(
+    gh,
+    python3Guid,
+    "BlockProxyExtractor",
+    Path.Combine(projectRoot, @"room\block_proxy_extractor.py"),
+    baseX + 420,
+    topY - 70,
+    new[]
+    {
+        ParamSpec.Input("block_context_json", "SceneSampler.block_context_json", typeof(string)),
+        ParamSpec.Input("proxy_group", "ProxyGroup user string to extract", typeof(string))
+    },
+    new[]
+    {
+        ParamSpec.Output("proxy_geometry", "Extracted proxy geometry", typeof(GeometryBase), GH_ParamAccess.tree),
+        ParamSpec.Output("proxy_notes", "Proxy extraction notes", typeof(string))
     });
 
 // ===== 3. 创建 / 更新 protocol formatters =====
@@ -206,7 +226,16 @@ RemoveObjectsByNick(
     "sampler_angle_1_index_slider",
     "sampler_angle_2_index_slider",
     "sampler_angle_3_index_slider",
-    "sampler_angle_4_index_slider");
+    "sampler_angle_4_index_slider",
+    "sampler_p01_angle_index_slider",
+    "sampler_p02_angle_index_slider",
+    "sampler_p03_angle_index_slider",
+    "sampler_p04_angle_index_slider",
+    "sampler_p05_angle_index_slider",
+    "sampler_m01_angle_index_slider",
+    "sampler_m03_angle_index_slider",
+    "sampler_m04_angle_index_slider",
+    "sampler_m05_angle_index_slider");
 var trainShift = EnsureSlider(gh, "sampler_train_shift_slider", 0, 0, 4, baseX - 260, topY + 65);
 var p01AngleIndex = EnsureSlider(gh, "sampler_p01_angle_index_slider", 0, 0, 2, baseX - 260, topY + 100);
 var p02AngleIndex = EnsureSlider(gh, "sampler_p02_angle_index_slider", 0, 0, 2, baseX - 260, topY + 135);
@@ -229,6 +258,7 @@ var clearPreview = EnsurePanel(gh, "sampler_clear_block_preview", "False", baseX
 var blockLayer = EnsurePanel(gh, "sampler_block_preview_layer_name", "__SCENE_SAMPLER_BLOCK_PREVIEW__", baseX - 260, topY + 700);
 var ghPreview = EnsurePanel(gh, "sampler_preview_geometry_enabled", "False", baseX - 260, topY + 730);
 var run = EnsurePanel(gh, "sampler_run", "True", baseX - 260, topY + 760);
+var proxyGroup = EnsurePanel(gh, "proxy_group_BODY_PROXY", "BODY_PROXY", baseX + 180, topY - 45);
 
 var roomId = EnsurePanel(gh, "protocol_room_id", "room_001", baseX + 180, topY + 280);
 var bgKey = EnsurePanel(gh, "protocol_background_asset_key", "room_scene_0001_bg", baseX + 180, topY + 310);
@@ -303,6 +333,24 @@ Wire(furniture, "objects_json", trial, "objects_json");
 Wire(sampler, "scene_state_json", trial, "scene_state_json");
 Wire(displayImage, "", trial, "display_image_src");
 WireToParam(sampler, "scene_state_json", sceneStateCapture);
+Wire(sampler, "block_context_json", proxyExtractor, "block_context_json");
+Wire(proxyGroup, "", proxyExtractor, "proxy_group");
+
+// 如果画布上已有 StimuliGenerator Runner，顺手把 Vars 收敛到真实组合维度：
+// 1 个 train shift + 5 个点位角度 = 5 * 3^5 = 1215。
+var sgRunner = gh.Objects
+    .OfType<IGH_Component>()
+    .FirstOrDefault(c => c.NickName == "SG_Runner_Fixed5_Capture" || c.Name == "SG Runner");
+if (sgRunner != null)
+{
+    WireManyToList(new IGH_DocumentObject[] { trainShift, p01AngleIndex, p02AngleIndex, p03AngleIndex, p04AngleIndex, p05AngleIndex }, sgRunner, "Vars");
+    EnsureInputHasSource(sgRunner, "Record Data", sceneStateCapture);
+    Console.WriteLine("StimuliGenerator Vars rewired: train_shift + P01/P02/P03/P04/P05 angle sliders.");
+}
+else
+{
+    Console.WriteLine("WARN: StimuliGenerator runner not found; skipped Vars rewiring.");
+}
 
 // ===== 6. 求解和保存 =====
 gh.NewSolution(false);
@@ -317,6 +365,7 @@ PrintStatus(angleDecoder);
 PrintStatus(room);
 PrintStatus(furniture);
 PrintStatus(trial);
+PrintStatus(proxyExtractor);
 
 IGH_DocumentObject RequireObject(GH_Document doc, string nickname)
 {
@@ -567,6 +616,20 @@ void WireToParam(IGH_DocumentObject sourceObj, string sourceName, IGH_Param targ
     targetParam.RemoveAllSources();
     targetParam.AddSource(src);
     targetParam.ExpireSolution(false);
+}
+
+void EnsureInputHasSource(IGH_Component targetComp, string targetName, IGH_DocumentObject sourceObj)
+{
+    var dst = FindInput(targetComp, targetName);
+    var src = FindOutput(sourceObj, "");
+    if (dst == null || src == null)
+        return;
+
+    if (!dst.Sources.Contains(src))
+    {
+        dst.AddSource(src);
+        dst.ExpireSolution(false);
+    }
 }
 
 IGH_Param FindInput(IGH_Component comp, string name)
