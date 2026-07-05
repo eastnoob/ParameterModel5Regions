@@ -34,6 +34,7 @@ class ProtocolInitialTargetWorldUnitsTests(unittest.TestCase):
         self.assertIn("ReadAssetDimensions(sceneRoot)", source)
         self.assertIn('["default_width"] = dims.Width', source)
         self.assertIn('["default_height"] = dims.Height', source)
+        self.assertIn('["intrinsic_unit"] = "mm"', source)
         self.assertIn('Center = new Point3d(centerX, centerY, 0.0)', source)
         self.assertIn("local Rhino bbox dimensions", source)
         self.assertIn('["model_id"] = metadata.ModelId', source)

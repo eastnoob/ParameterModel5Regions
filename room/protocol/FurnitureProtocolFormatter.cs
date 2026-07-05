@@ -353,6 +353,7 @@ public class Script_Instance : GH_ScriptInstance
         {
             ["type"] = "svg",
             ["src"] = src,
+            ["intrinsic_unit"] = "mm",
             ["anchor"] = anchor
         };
 

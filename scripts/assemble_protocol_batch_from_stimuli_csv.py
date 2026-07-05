@@ -16,6 +16,7 @@ from pathlib import Path
 PLACEHOLDER_TASK_ID = "scene_from_runner"
 LEGACY_DEFAULT_BEHAVIOR_TEMPLATE = "drag500_rotate45_limited"
 DEFAULT_BEHAVIOR_TEMPLATE = "button500_rotate45_limited"
+DEFAULT_COLLIDER_SUFFIX = "_COLLISION"
 TASK_ID_SAFE = re.compile(r"[^A-Za-z0-9_-]+")
 
 
@@ -34,6 +35,16 @@ def parse_args():
         "--trust-svg-viewbox",
         action="store_true",
         help="Omit SVG object/background dimensions so the Player infers absolute size from SVG viewBox.",
+    )
+    parser.add_argument(
+        "--attach-collider-svg",
+        action="store_true",
+        help="Attach same-name SVG collider sources to SVG objects with missing or legacy box collision.",
+    )
+    parser.add_argument(
+        "--collider-suffix",
+        default=DEFAULT_COLLIDER_SUFFIX,
+        help="Suffix inserted before .svg for collider assets. Defaults to _COLLISION.",
     )
     return parser.parse_args()
 
@@ -188,6 +199,37 @@ def is_svg_asset(value):
     return asset_type == "svg" or src.endswith(".svg")
 
 
+def collider_source_from_object_asset(asset, collider_suffix):
+    if not is_svg_asset(asset):
+        return None
+    src = str(asset.get("src") or "").replace("\\", "/").split("?", 1)[0].split("#", 1)[0]
+    file_name = src.rsplit("/", 1)[-1]
+    stem = re.sub(r"\.svg$", "", file_name, flags=re.IGNORECASE)
+    return f"assets/collision/objects/{stem}{collider_suffix}.svg" if stem else None
+
+
+def should_attach_collider(collision):
+    if collision is None:
+        return True
+    if not isinstance(collision, dict) or collision.get("enabled") is False:
+        return False
+    return collision.get("shape") in (None, "box")
+
+
+def attach_object_collider_svgs(trial, object_assets, collider_suffix):
+    for obj in trial.get("objects") or []:
+        if not isinstance(obj, dict) or not should_attach_collider(obj.get("collision")):
+            continue
+        asset_key = str(obj.get("asset") or "")
+        collider_src = collider_source_from_object_asset(object_assets.get(asset_key), collider_suffix)
+        if collider_src:
+            collision = dict(obj.get("collision") or {})
+            collision.setdefault("enabled", True)
+            collision["shape"] = "asset_outline"
+            collision["source"] = {"type": "svg", "src": collider_src}
+            obj["collision"] = collision
+
+
 def strip_svg_asset_dimensions(assets):
     for asset in assets.values():
         if not is_svg_asset(asset):
@@ -214,7 +256,7 @@ def strip_trial_svg_dimensions(trial, object_assets, background_assets):
         background.pop(key, None)
 
 
-def assemble(rows, experiment_id, title, trust_svg_viewbox=False):
+def assemble(rows, experiment_id, title, trust_svg_viewbox=False, attach_collider_svg=False, collider_suffix=DEFAULT_COLLIDER_SUFFIX):
     trials = []
     object_assets = {}
     background_assets = {}
@@ -245,6 +287,8 @@ def assemble(rows, experiment_id, title, trust_svg_viewbox=False):
                 object_library.get("objects", {}),
                 background_library.get("backgrounds", {}),
             )
+        if attach_collider_svg:
+            attach_object_collider_svgs(trial, object_library.get("objects", {}), collider_suffix)
         merge_dict(object_assets, object_library.get("objects", {}), "object")
         merge_dict(background_assets, background_library.get("backgrounds", {}), "background")
         trials.append(trial)
@@ -297,6 +341,18 @@ def collect_asset_paths(object_library, background_library):
     return sorted(set(paths))
 
 
+def collect_collision_paths(batch):
+    paths = []
+    for trial in batch.get("trials", []):
+        for obj in trial.get("objects") or []:
+            collision = obj.get("collision") if isinstance(obj, dict) else None
+            source = collision.get("source") if isinstance(collision, dict) else None
+            src = source.get("src") if isinstance(source, dict) else None
+            if src:
+                paths.append(src)
+    return sorted(set(paths))
+
+
 def collect_display_image_paths(batch):
     paths = []
     for trial in batch.get("trials", []):
@@ -338,6 +394,10 @@ def copy_static_assets(asset_root, out_dir, object_library, background_library):
     )
 
 
+def copy_collision_assets(asset_root, out_dir, batch):
+    return copy_relative_paths(asset_root, out_dir, collect_collision_paths(batch))
+
+
 def copy_display_images(csv_path, out_dir, batch):
     return copy_relative_paths(
         Path(csv_path).resolve().parent,
@@ -357,6 +417,8 @@ def main():
         args.experiment_id,
         args.title,
         args.trust_svg_viewbox,
+        args.attach_collider_svg,
+        args.collider_suffix,
     )
     out_dir = Path(args.out)
     write_json(out_dir / "batch.json", batch)
@@ -364,6 +426,7 @@ def main():
     write_json(out_dir / "assets" / "backgrounds.json", background_library)
     write_json(out_dir / "behaviors" / "behaviors.json", behavior_library)
     copied_assets, missing_assets = copy_static_assets(args.asset_root, out_dir, object_library, background_library)
+    copied_collision, missing_collision = copy_collision_assets(args.asset_root, out_dir, batch)
     copied_images, missing_images = copy_display_images(args.csv, out_dir, batch)
 
     print("batch.json written")
@@ -371,10 +434,15 @@ def main():
     print("assets/backgrounds.json written")
     print("behaviors/behaviors.json written")
     print(f"static assets copied: {copied_assets}")
+    print(f"collision assets copied: {copied_collision}")
     print(f"display images copied: {copied_images}")
     if missing_assets:
         print("missing static assets:")
         for path in missing_assets:
+            print(f"  {path}")
+    if missing_collision:
+        print("missing collision assets:")
+        for path in missing_collision:
             print(f"  {path}")
     if missing_images:
         print("missing display images:")

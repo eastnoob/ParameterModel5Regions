@@ -97,17 +97,46 @@ def unique_material_name(doc, base_name):
     return candidate
 
 
+def existing_material_index(doc, name):
+    return doc.Materials.Find(name, True)
+
+
 def import_materials(doc, file3dm):
     material_map = {}
     for source in file3dm.AllMaterials:
         if source is None:
             continue
+        target_name = "SceneSampler_" + safe_name(source.Name)
+        existing = existing_material_index(doc, target_name)
+        if existing >= 0:
+            material_map[source.Index] = existing
+            continue
         target = Rhino.DocObjects.Material(source)
-        target.Name = unique_material_name(doc, "SceneSampler_" + safe_name(source.Name))
+        target.Name = target_name
         target_index = doc.Materials.Add(target)
         if target_index >= 0:
             material_map[source.Index] = target_index
     return material_map
+
+
+def purge_unused_duplicate_scene_sampler_materials(doc, logs):
+    deleted = 0
+    seen = set()
+    for i in range(doc.Materials.Count - 1, -1, -1):
+        material = doc.Materials[i]
+        if material is None or material.IsDeleted:
+            continue
+        name = material.Name or ""
+        if not name.startswith("SceneSampler_"):
+            continue
+        base = re.sub(r"_\d+$", "", name)
+        if base in seen:
+            if doc.Materials.Delete(material):
+                deleted += 1
+            continue
+        seen.add(base)
+    if deleted:
+        logs.append("unused duplicate SceneSampler materials deleted: {}".format(deleted))
 
 
 def remap_material(attributes, material_map):
@@ -254,8 +283,10 @@ def main():
     )
     if REBUILD_EXISTING_BLOCKS:
         clear_preview_layer_instances(doc, logs)
+        purge_unused_duplicate_scene_sampler_materials(doc, logs)
     for spec in specs:
         build_model_blocks(doc, spec, logs)
+    purge_unused_duplicate_scene_sampler_materials(doc, logs)
     doc.Views.Redraw()
     print("\n".join(logs))
 

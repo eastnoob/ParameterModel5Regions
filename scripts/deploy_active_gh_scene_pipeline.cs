@@ -132,6 +132,66 @@ var proxyExtractor = EnsureScriptComponent(
         ParamSpec.Output("proxy_notes", "Proxy extraction notes", typeof(string))
     });
 
+var pointProxySelector = EnsureScriptComponent(
+    gh,
+    python3Guid,
+    "PointProxySelector",
+    Path.Combine(projectRoot, @"room\point_proxy_selector.py"),
+    baseX + 420,
+    topY + 40,
+    new[]
+    {
+        ParamSpec.Input("block_context_json", "SceneSampler.block_context_json", typeof(string)),
+        ParamSpec.Input("point_index", "Numeric point index 1..5", typeof(int)),
+        ParamSpec.Input("part", "GROUP, VARIABLE, or BOTH", typeof(string)),
+        ParamSpec.Input("proxy_name", "Proxy name/group; empty means all proxies", typeof(string))
+    },
+    new[]
+    {
+        ParamSpec.Output("selected_instance_context_json", "Selected point instance context JSON", typeof(string)),
+        ParamSpec.Output("proxy_geometry", "Selected proxy geometry", typeof(GeometryBase), GH_ParamAccess.tree),
+        ParamSpec.Output("proxy_metadata_json", "Selected proxy metadata JSON", typeof(string)),
+        ParamSpec.Output("selector_notes", "Selector diagnostics", typeof(string))
+    });
+
+var scenePointProxyTree = EnsureScriptComponent(
+    gh,
+    python3Guid,
+    "ScenePointProxyTree",
+    Path.Combine(projectRoot, @"room\scene_point_proxy_tree.py"),
+    baseX + 760,
+    topY + 40,
+    new[]
+    {
+        ParamSpec.Input("block_context_json", "SceneSampler.block_context_json", typeof(string)),
+        ParamSpec.Input("proxy_name", "Proxy name/group; empty means all proxies", typeof(string))
+    },
+    new[]
+    {
+        ParamSpec.Output("group_proxy_tree", "GROUP proxy tree by point {1}..{5}", typeof(GeometryBase), GH_ParamAccess.tree),
+        ParamSpec.Output("variable_proxy_tree", "VARIABLE proxy tree by point {1}..{5}", typeof(GeometryBase), GH_ParamAccess.tree),
+        ParamSpec.Output("all_proxy_tree", "All proxies by {point;part}", typeof(GeometryBase), GH_ParamAccess.tree),
+        ParamSpec.Output("proxy_metadata_json", "Proxy metadata JSON", typeof(string)),
+        ParamSpec.Output("notes", "Tree extraction notes", typeof(string))
+    });
+
+var proxyTreeToFixtureRects = EnsureScriptComponent(
+    gh,
+    python3Guid,
+    "ProxyTreeToFixtureRects",
+    Path.Combine(projectRoot, @"room\proxy_tree_to_fixture_rects.py"),
+    baseX + 1040,
+    topY + 40,
+    new[]
+    {
+        ParamSpec.Input("proxy_tree", "Proxy geometry tree from ScenePointProxyTree", typeof(GeometryBase), GH_ParamAccess.tree)
+    },
+    new[]
+    {
+        ParamSpec.Output("fixture_rects", "Grouped Region fixture rect text records", typeof(string), GH_ParamAccess.tree),
+        ParamSpec.Output("notes", "Adapter notes", typeof(string))
+    });
+
 // ===== 3. 创建 / 更新 protocol formatters =====
 var room = EnsureScriptComponent(
     gh,
@@ -259,6 +319,19 @@ var blockLayer = EnsurePanel(gh, "sampler_block_preview_layer_name", "__SCENE_SA
 var ghPreview = EnsurePanel(gh, "sampler_preview_geometry_enabled", "False", baseX - 260, topY + 730);
 var run = EnsurePanel(gh, "sampler_run", "True", baseX - 260, topY + 760);
 var proxyGroup = EnsurePanel(gh, "proxy_group_BODY_PROXY", "BODY_PROXY", baseX + 180, topY - 45);
+var proxySelectorPoint = EnsureSlider(gh, "proxy_selector_point_index", 1, 1, 5, baseX + 180, topY + 35);
+var proxySelectorPart = EnsurePanel(gh, "proxy_selector_part", "BOTH", baseX + 180, topY + 70);
+var proxySelectorName = EnsurePanel(gh, "proxy_selector_name", "BODY_PROXY", baseX + 180, topY + 100);
+var scenePointProxyTreeName = EnsurePanel(gh, "scene_point_proxy_tree_name", "BODY_PROXY", baseX + 520, topY + 100);
+var regionGroupId = EnsureSlider(gh, "region_group_id", 0, 1, 9999, baseX + 1320, topY - 130);
+var regionFocusId = EnsureSlider(gh, "region_focus_id", 0, 1, 9999, baseX + 1320, topY - 100);
+var regionContextId = EnsureSlider(gh, "region_context_id", 0, 2, 9999, baseX + 1320, topY - 70);
+var regionCellSize = EnsureSlider(gh, "region_cell_size", 1, 100, 1000, baseX + 1320, topY - 40);
+var regionPadding = EnsureSlider(gh, "region_padding", 0, 0, 1000, baseX + 1320, topY - 10);
+var regionRadiusCells = EnsureSlider(gh, "region_radius_cells", 0, 2, 20, baseX + 1320, topY + 20);
+var regionMinArea = EnsureSlider(gh, "region_min_region_area", 0, 0, 1000000, baseX + 1320, topY + 50);
+var regionWeight = EnsureSlider(gh, "region_weight", 0, 1, 1000, baseX + 1320, topY + 80);
+var regionFrameMode = EnsurePanel(gh, "region_frame_mode", "bbox", baseX + 1320, topY + 110);
 
 var roomId = EnsurePanel(gh, "protocol_room_id", "room_001", baseX + 180, topY + 280);
 var bgKey = EnsurePanel(gh, "protocol_background_asset_key", "room_scene_0001_bg", baseX + 180, topY + 310);
@@ -335,6 +408,36 @@ Wire(displayImage, "", trial, "display_image_src");
 WireToParam(sampler, "scene_state_json", sceneStateCapture);
 Wire(sampler, "block_context_json", proxyExtractor, "block_context_json");
 Wire(proxyGroup, "", proxyExtractor, "proxy_group");
+Wire(sampler, "block_context_json", pointProxySelector, "block_context_json");
+Wire(proxySelectorPoint, "", pointProxySelector, "point_index");
+Wire(proxySelectorPart, "", pointProxySelector, "part");
+Wire(proxySelectorName, "", pointProxySelector, "proxy_name");
+Wire(sampler, "block_context_json", scenePointProxyTree, "block_context_json");
+Wire(scenePointProxyTreeName, "", scenePointProxyTree, "proxy_name");
+Wire(scenePointProxyTree, "all_proxy_tree", proxyTreeToFixtureRects, "proxy_tree");
+
+var groupedRegionGenerator = gh.Objects
+    .OfType<IGH_Component>()
+    .FirstOrDefault(c => c.NickName == "Grouped Region Generator" || c.Name == "Grouped Region Generator");
+if (groupedRegionGenerator != null)
+{
+    Wire(regionGroupId, "", groupedRegionGenerator, "GroupId");
+    Wire(regionFocusId, "", groupedRegionGenerator, "FocusId");
+    Wire(regionContextId, "", groupedRegionGenerator, "ContextId");
+    Wire(proxyTreeToFixtureRects, "fixture_rects", groupedRegionGenerator, "FixtureRects");
+    SetInputMapping(groupedRegionGenerator, "FixtureRects", GH_DataMapping.Flatten);
+    Wire(regionCellSize, "", groupedRegionGenerator, "CellSize");
+    Wire(regionPadding, "", groupedRegionGenerator, "Padding");
+    Wire(regionRadiusCells, "", groupedRegionGenerator, "RadiusCells");
+    Wire(regionMinArea, "", groupedRegionGenerator, "MinRegionArea");
+    Wire(regionWeight, "", groupedRegionGenerator, "Weight");
+    Wire(regionFrameMode, "", groupedRegionGenerator, "FrameMode");
+    Console.WriteLine("Grouped Region Generator wired from ProxyTreeToFixtureRects.fixture_rects.");
+}
+else
+{
+    Console.WriteLine("WARN: Grouped Region Generator not found; skipped region wiring.");
+}
 
 // 如果画布上已有 StimuliGenerator Runner，顺手把 Vars 收敛到真实组合维度：
 // 1 个 train shift + 5 个点位角度 = 5 * 3^5 = 1215。
@@ -366,6 +469,11 @@ PrintStatus(room);
 PrintStatus(furniture);
 PrintStatus(trial);
 PrintStatus(proxyExtractor);
+PrintStatus(pointProxySelector);
+PrintStatus(scenePointProxyTree);
+PrintStatus(proxyTreeToFixtureRects);
+if (groupedRegionGenerator != null)
+    PrintStatus(groupedRegionGenerator);
 
 IGH_DocumentObject RequireObject(GH_Document doc, string nickname)
 {

@@ -330,6 +330,64 @@ class AssembleProtocolFromSgExportTests(unittest.TestCase):
             self.assertEqual(target["relative"], {"dx_steps": 1, "dy_steps": -1, "rotation_steps": 2})
             self.assertNotIn("absolute", target)
 
+    def test_assembler_can_attach_asset_outline_collider_sidecars(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            csv_path = Path(tmp) / "data.csv"
+            write_sg_csv(csv_path)
+
+            batch, _object_assets, _background_assets, _behavior_library = assemble(
+                load_rows(csv_path),
+                "parameter_model_5regions_v1",
+                "Parameter Model 5 Regions",
+                attach_collider_svg=True,
+            )
+
+            self.assertEqual(
+                batch["trials"][0]["objects"][0]["collision"],
+                {
+                    "enabled": True,
+                    "shape": "asset_outline",
+                    "source": {"type": "svg", "src": "assets/collision/objects/m01_variable_COLLISION.svg"},
+                },
+            )
+
+    def test_main_copies_attached_collider_sidecars(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            csv_path = Path(tmp) / "data.csv"
+            asset_root = Path(tmp) / "source_assets"
+            out_dir = Path(tmp) / "out"
+            write_sg_csv(csv_path)
+
+            object_svg = asset_root / "assets" / "objects" / "m01_variable.svg"
+            background_svg = asset_root / "assets" / "backgrounds" / "room_scene_0001_bg.svg"
+            collider_svg = asset_root / "assets" / "collision" / "objects" / "m01_variable_COLLISION.svg"
+            object_svg.parent.mkdir(parents=True)
+            background_svg.parent.mkdir(parents=True)
+            collider_svg.parent.mkdir(parents=True)
+            object_svg.write_text("<svg viewBox=\"0 0 1 1\" />", encoding="utf-8")
+            background_svg.write_text("<svg viewBox=\"0 0 1 1\" />", encoding="utf-8")
+            collider_svg.write_text("<svg><rect data-collision=\"block\" x=\"0\" y=\"0\" width=\"1\" height=\"1\" /></svg>", encoding="utf-8")
+
+            old_argv = sys.argv
+            try:
+                sys.argv = [
+                    "assemble_protocol_batch_from_stimuli_csv.py",
+                    "--csv",
+                    str(csv_path),
+                    "--out",
+                    str(out_dir),
+                    "--experiment-id",
+                    "parameter_model_5regions_v1",
+                    "--asset-root",
+                    str(asset_root),
+                    "--attach-collider-svg",
+                ]
+                main()
+            finally:
+                sys.argv = old_argv
+
+            self.assertTrue((out_dir / "assets" / "collision" / "objects" / "m01_variable_COLLISION.svg").exists())
+
 
 if __name__ == "__main__":
     unittest.main()
