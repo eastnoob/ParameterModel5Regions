@@ -192,6 +192,34 @@ var proxyTreeToFixtureRects = EnsureScriptComponent(
         ParamSpec.Output("notes", "Adapter notes", typeof(string))
     });
 
+var analysisCapture = EnsureScriptComponent(
+    gh,
+    python3Guid,
+    "AnalysisCaptureFormatter",
+    Path.Combine(projectRoot, @"room\analysis_capture_formatter.py"),
+    baseX + 1320,
+    topY + 170,
+    new[]
+    {
+        ParamSpec.Input("scene_state_json", "SceneSampler.scene_state_json", typeof(string)),
+        ParamSpec.Input("block_context_json", "SceneSampler.block_context_json", typeof(string)),
+        ParamSpec.Input("region_labels", "Grouped Region Generator.RegionLabels", typeof(string), GH_ParamAccess.tree),
+        ParamSpec.Input("region_metrics", "Grouped Region Generator.RegionMetrics", typeof(string), GH_ParamAccess.tree),
+        ParamSpec.Input("region_geometry_trace", "Grouped Region Generator.RegionGeometryTrace", typeof(string), GH_ParamAccess.tree),
+        ParamSpec.Input("region_weights", "Grouped Region Generator.RegionWeights", typeof(double), GH_ParamAccess.tree),
+        ParamSpec.Input("feature_labels", "Optional feature result labels", typeof(string), GH_ParamAccess.tree),
+        ParamSpec.Input("feature_metrics", "Optional feature result metrics", null, GH_ParamAccess.tree),
+        ParamSpec.Input("feature_warnings", "Optional feature result warnings", typeof(string), GH_ParamAccess.tree)
+    },
+    new[]
+    {
+        ParamSpec.Output("point_occupancy_json", "Single-string point occupancy JSON for StimuliGenerator", typeof(string)),
+        ParamSpec.Output("analysis_identity_json", "Single-string analysis identity JSON for StimuliGenerator", typeof(string)),
+        ParamSpec.Output("region_results_json", "Single-string same-group region JSON for StimuliGenerator", typeof(string)),
+        ParamSpec.Output("var_feature_results_json", "Single-string variable feature JSON for StimuliGenerator", typeof(string)),
+        ParamSpec.Output("capture_notes", "Analysis capture diagnostics", typeof(string))
+    });
+
 // ===== 3. 创建 / 更新 protocol formatters =====
 var room = EnsureScriptComponent(
     gh,
@@ -305,7 +333,7 @@ var p05AngleIndex = EnsureSlider(gh, "sampler_p05_angle_index_slider", 0, 0, 2, 
 var seed = EnsureSlider(gh, "sampler_random_seed_slider", 0, 314, 999999, baseX - 260, topY + 285);
 var maxModelAttempts = EnsureSlider(gh, "sampler_max_attempts_per_model", 1, 20, 100, baseX - 260, topY + 320);
 var maxSceneAttempts = EnsureSlider(gh, "sampler_max_attempts_per_scene", 1, 40, 200, baseX - 260, topY + 355);
-var modelFolder = EnsurePanel(gh, "sampler_model_folder", Path.Combine(projectRoot, "fufurniture_group"), baseX - 260, topY + 400);
+var modelFolder = EnsurePanel(gh, "sampler_model_folder", @"D:\PROJECTS\RhinoGH\IsPictureEnough\stimuli\funitures\group_instance_replaced", baseX - 260, topY + 400);
 var stateCsv = EnsurePanel(gh, "sampler_state_csv_path", Path.Combine(projectRoot, @"fufurniture_group\variable_state_collision_layouttask_style.csv"), baseX - 260, topY + 430);
 var collisionEnabled = EnsurePanel(gh, "sampler_collision_enabled", "False", baseX - 260, topY + 460);
 var collisionMode = EnsurePanel(gh, "sampler_collision_mode", "bbox_fast", baseX - 260, topY + 490);
@@ -324,8 +352,8 @@ var proxySelectorPart = EnsurePanel(gh, "proxy_selector_part", "BOTH", baseX + 1
 var proxySelectorName = EnsurePanel(gh, "proxy_selector_name", "BODY_PROXY", baseX + 180, topY + 100);
 var scenePointProxyTreeName = EnsurePanel(gh, "scene_point_proxy_tree_name", "BODY_PROXY", baseX + 520, topY + 100);
 var regionGroupId = EnsureSlider(gh, "region_group_id", 0, 1, 9999, baseX + 1320, topY - 130);
-var regionFocusId = EnsureSlider(gh, "region_focus_id", 0, 1, 9999, baseX + 1320, topY - 100);
-var regionContextId = EnsureSlider(gh, "region_context_id", 0, 2, 9999, baseX + 1320, topY - 70);
+var regionFocusId = EnsureSlider(gh, "region_focus_id", 0, 2, 9999, baseX + 1320, topY - 100);
+var regionContextId = EnsureSlider(gh, "region_context_id", 0, 1, 9999, baseX + 1320, topY - 70);
 var regionCellSize = EnsureSlider(gh, "region_cell_size", 1, 100, 1000, baseX + 1320, topY - 40);
 var regionPadding = EnsureSlider(gh, "region_padding", 0, 0, 1000, baseX + 1320, topY - 10);
 var regionRadiusCells = EnsureSlider(gh, "region_radius_cells", 0, 2, 20, baseX + 1320, topY + 20);
@@ -348,6 +376,10 @@ var qid = EnsurePanel(gh, "protocol_qid", "Q_FROM_RUNNER", baseX + 620, topY + 6
 var taskId = EnsurePanel(gh, "protocol_task_id", "scene_from_runner", baseX + 620, topY + 690);
 var displayImage = EnsurePanel(gh, "protocol_display_image_src", "", baseX + 620, topY + 720);
 var sceneStateCapture = EnsureStringParam(gh, "scene_state_json", baseX + 1180, topY + 510);
+var pointOccupancyCapture = EnsureStringParam(gh, "point_occupancy_json", baseX + 1640, topY + 180);
+var analysisIdentityCapture = EnsureStringParam(gh, "analysis_identity_json", baseX + 1640, topY + 215);
+var regionResultsCapture = EnsureStringParam(gh, "region_results_json", baseX + 1640, topY + 250);
+var varFeatureResultsCapture = EnsureStringParam(gh, "var_feature_results_json", baseX + 1640, topY + 285);
 
 // ===== 5. 接线 =====
 WireManyToList(new[] { p01, p02, p03, p04, p05 }, sampler, "points");
@@ -415,6 +447,12 @@ Wire(proxySelectorName, "", pointProxySelector, "proxy_name");
 Wire(sampler, "block_context_json", scenePointProxyTree, "block_context_json");
 Wire(scenePointProxyTreeName, "", scenePointProxyTree, "proxy_name");
 Wire(scenePointProxyTree, "all_proxy_tree", proxyTreeToFixtureRects, "proxy_tree");
+Wire(sampler, "scene_state_json", analysisCapture, "scene_state_json");
+Wire(sampler, "block_context_json", analysisCapture, "block_context_json");
+WireToParam(analysisCapture, "point_occupancy_json", pointOccupancyCapture);
+WireToParam(analysisCapture, "analysis_identity_json", analysisIdentityCapture);
+WireToParam(analysisCapture, "region_results_json", regionResultsCapture);
+WireToParam(analysisCapture, "var_feature_results_json", varFeatureResultsCapture);
 
 var groupedRegionGenerator = gh.Objects
     .OfType<IGH_Component>()
@@ -425,13 +463,18 @@ if (groupedRegionGenerator != null)
     Wire(regionFocusId, "", groupedRegionGenerator, "FocusId");
     Wire(regionContextId, "", groupedRegionGenerator, "ContextId");
     Wire(proxyTreeToFixtureRects, "fixture_rects", groupedRegionGenerator, "FixtureRects");
-    SetInputMapping(groupedRegionGenerator, "FixtureRects", GH_DataMapping.Flatten);
+    SetInputAccess(groupedRegionGenerator, "FixtureRects", GH_ParamAccess.tree);
+    SetInputMapping(groupedRegionGenerator, "FixtureRects", GH_DataMapping.None);
     Wire(regionCellSize, "", groupedRegionGenerator, "CellSize");
     Wire(regionPadding, "", groupedRegionGenerator, "Padding");
     Wire(regionRadiusCells, "", groupedRegionGenerator, "RadiusCells");
     Wire(regionMinArea, "", groupedRegionGenerator, "MinRegionArea");
     Wire(regionWeight, "", groupedRegionGenerator, "Weight");
     Wire(regionFrameMode, "", groupedRegionGenerator, "FrameMode");
+    WireIfOutputExists(groupedRegionGenerator, "RegionLabels", analysisCapture, "region_labels");
+    WireIfOutputExists(groupedRegionGenerator, "RegionMetrics", analysisCapture, "region_metrics");
+    WireIfOutputExists(groupedRegionGenerator, "RegionGeometryTrace", analysisCapture, "region_geometry_trace");
+    WireIfOutputExists(groupedRegionGenerator, "RegionWeights", analysisCapture, "region_weights");
     Console.WriteLine("Grouped Region Generator wired from ProxyTreeToFixtureRects.fixture_rects.");
 }
 else
@@ -448,6 +491,10 @@ if (sgRunner != null)
 {
     WireManyToList(new IGH_DocumentObject[] { trainShift, p01AngleIndex, p02AngleIndex, p03AngleIndex, p04AngleIndex, p05AngleIndex }, sgRunner, "Vars");
     EnsureInputHasSource(sgRunner, "Record Data", sceneStateCapture);
+    EnsureInputHasSource(sgRunner, "Record Data", pointOccupancyCapture);
+    EnsureInputHasSource(sgRunner, "Record Data", analysisIdentityCapture);
+    EnsureInputHasSource(sgRunner, "Record Data", regionResultsCapture);
+    EnsureInputHasSource(sgRunner, "Record Data", varFeatureResultsCapture);
     Console.WriteLine("StimuliGenerator Vars rewired: train_shift + P01/P02/P03/P04/P05 angle sliders.");
 }
 else
@@ -472,6 +519,7 @@ PrintStatus(proxyExtractor);
 PrintStatus(pointProxySelector);
 PrintStatus(scenePointProxyTree);
 PrintStatus(proxyTreeToFixtureRects);
+PrintStatus(analysisCapture);
 if (groupedRegionGenerator != null)
     PrintStatus(groupedRegionGenerator);
 
@@ -693,6 +741,15 @@ void SetInputMapping(IGH_Component comp, string inputName, GH_DataMapping mappin
     input.ExpireSolution(false);
 }
 
+void SetInputAccess(IGH_Component comp, string inputName, GH_ParamAccess access)
+{
+    var input = FindInput(comp, inputName);
+    if (input == null)
+        return;
+    input.Access = access;
+    input.ExpireSolution(false);
+}
+
 void Wire(IGH_DocumentObject sourceObj, string sourceName, IGH_Component targetComp, string targetName)
 {
     var dst = FindInput(targetComp, targetName);
@@ -710,6 +767,17 @@ void Wire(IGH_DocumentObject sourceObj, string sourceName, IGH_Component targetC
     dst.RemoveAllSources();
     dst.AddSource(src);
     dst.ExpireSolution(false);
+}
+
+void WireIfOutputExists(IGH_DocumentObject sourceObj, string sourceName, IGH_Component targetComp, string targetName)
+{
+    if (FindOutput(sourceObj, sourceName) == null)
+    {
+        Console.WriteLine("WARN: optional output not found: " + sourceObj.NickName + "." + sourceName);
+        return;
+    }
+
+    Wire(sourceObj, sourceName, targetComp, targetName);
 }
 
 void WireToParam(IGH_DocumentObject sourceObj, string sourceName, IGH_Param targetParam)

@@ -5,14 +5,22 @@ from Grasshopper.Kernel.Data import GH_Path
 # Adapter contract:
 # Grouped Region Generator expects text records, not Rhino geometry.
 # Record format is: owner=<id>;minX=<x0>;minY=<y0>;maxX=<x1>;maxY=<y1>
-# The input proxy tree can keep any branch layout; the output preserves branches.
+# ScenePointProxyTree emits {point;0}=GROUP and {point;1}=VARIABLE.
+# This adapter collapses both roles to {point}; each point becomes one local
+# pair for Grouped Region Generator. Local owners are fixed: GROUP=1, VARIABLE=2.
+
+
+def output_path_from_path(path):
+    if path is None or path.Length == 0:
+        return GH_Path(0)
+    return GH_Path(int(path[0]))
 
 
 def owner_from_path(path, fallback):
-    if path is None or path.Length == 0:
+    if path is None or path.Length < 2:
         return fallback
-    # The first path element is the scene point index in ScenePointProxyTree.
-    return int(path[0])
+    # {point;0}=GROUP, {point;1}=VARIABLE; local region pair wants 1/2 owners.
+    return 1 if int(path[1]) == 0 else 2
 
 
 def record_from_geometry(geom, owner):
@@ -40,7 +48,7 @@ try:
     tree = proxy_tree
     for branch_index in range(tree.BranchCount):
         path = tree.Path(branch_index)
-        out_path = GH_Path(*[path[i] for i in range(path.Length)])
+        out_path = output_path_from_path(path)
         fixture_rects.EnsurePath(out_path)
         owner = owner_from_path(path, item_index)
 

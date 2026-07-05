@@ -1,0 +1,6512 @@
+[
+  {
+    "file_name": "armchairAndTeatable.3dm",
+    "state": "x-2,y-2",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": -2,
+        "dy_steps": -2,
+        "rotation_steps": 0
+      }
+    },
+    "passed": true,
+    "notes": ""
+  },
+  {
+    "file_name": "armchairAndTeatable.3dm",
+    "state": "x-2,y-1",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": -2,
+        "dy_steps": -1,
+        "rotation_steps": 0
+      }
+    },
+    "passed": false,
+    "notes": "collision:brep:group_0"
+  },
+  {
+    "file_name": "armchairAndTeatable.3dm",
+    "state": "x-2,y-1,R+1",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": -2,
+        "dy_steps": -1,
+        "rotation_steps": 1
+      }
+    },
+    "passed": false,
+    "notes": "collision:brep:group_0"
+  },
+  {
+    "file_name": "armchairAndTeatable.3dm",
+    "state": "x-2,y-1,L+1",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": -2,
+        "dy_steps": -1,
+        "rotation_steps": -1
+      }
+    },
+    "passed": false,
+    "notes": "collision:brep:group_2"
+  },
+  {
+    "file_name": "armchairAndTeatable.3dm",
+    "state": "x-2",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": -2,
+        "dy_steps": 0,
+        "rotation_steps": 0
+      }
+    },
+    "passed": false,
+    "notes": "collision:brep:group_2"
+  },
+  {
+    "file_name": "armchairAndTeatable.3dm",
+    "state": "x-2,R+1",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": -2,
+        "dy_steps": 0,
+        "rotation_steps": 1
+      }
+    },
+    "passed": false,
+    "notes": "collision:brep:group_0"
+  },
+  {
+    "file_name": "armchairAndTeatable.3dm",
+    "state": "x-2,R+2",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": -2,
+        "dy_steps": 0,
+        "rotation_steps": 2
+      }
+    },
+    "passed": false,
+    "notes": "collision:brep:group_0"
+  },
+  {
+    "file_name": "armchairAndTeatable.3dm",
+    "state": "x-2,L+1",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": -2,
+        "dy_steps": 0,
+        "rotation_steps": -1
+      }
+    },
+    "passed": false,
+    "notes": "collision:brep:group_0"
+  },
+  {
+    "file_name": "armchairAndTeatable.3dm",
+    "state": "x-2,L+2",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": -2,
+        "dy_steps": 0,
+        "rotation_steps": -2
+      }
+    },
+    "passed": false,
+    "notes": "collision:brep:group_0"
+  },
+  {
+    "file_name": "armchairAndTeatable.3dm",
+    "state": "x-2,y+1",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": -2,
+        "dy_steps": 1,
+        "rotation_steps": 0
+      }
+    },
+    "passed": false,
+    "notes": "collision:brep:group_0"
+  },
+  {
+    "file_name": "armchairAndTeatable.3dm",
+    "state": "x-2,y+1,R+1",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": -2,
+        "dy_steps": 1,
+        "rotation_steps": 1
+      }
+    },
+    "passed": false,
+    "notes": "collision:brep:group_3"
+  },
+  {
+    "file_name": "armchairAndTeatable.3dm",
+    "state": "x-2,y+1,L+1",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": -2,
+        "dy_steps": 1,
+        "rotation_steps": -1
+      }
+    },
+    "passed": false,
+    "notes": "collision:brep:group_0"
+  },
+  {
+    "file_name": "armchairAndTeatable.3dm",
+    "state": "x-2,y+2",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": -2,
+        "dy_steps": 2,
+        "rotation_steps": 0
+      }
+    },
+    "passed": true,
+    "notes": ""
+  },
+  {
+    "file_name": "armchairAndTeatable.3dm",
+    "state": "x-1,y-2",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": -1,
+        "dy_steps": -2,
+        "rotation_steps": 0
+      }
+    },
+    "passed": true,
+    "notes": ""
+  },
+  {
+    "file_name": "armchairAndTeatable.3dm",
+    "state": "x-1,y-2,R+1",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": -1,
+        "dy_steps": -2,
+        "rotation_steps": 1
+      }
+    },
+    "passed": true,
+    "notes": ""
+  },
+  {
+    "file_name": "armchairAndTeatable.3dm",
+    "state": "x-1,y-2,L+1",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": -1,
+        "dy_steps": -2,
+        "rotation_steps": -1
+      }
+    },
+    "passed": true,
+    "notes": ""
+  },
+  {
+    "file_name": "armchairAndTeatable.3dm",
+    "state": "x-1,y-1",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": -1,
+        "dy_steps": -1,
+        "rotation_steps": 0
+      }
+    },
+    "passed": true,
+    "notes": ""
+  },
+  {
+    "file_name": "armchairAndTeatable.3dm",
+    "state": "x-1,y-1,R+1",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": -1,
+        "dy_steps": -1,
+        "rotation_steps": 1
+      }
+    },
+    "passed": true,
+    "notes": ""
+  },
+  {
+    "file_name": "armchairAndTeatable.3dm",
+    "state": "x-1,y-1,R+2",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": -1,
+        "dy_steps": -1,
+        "rotation_steps": 2
+      }
+    },
+    "passed": true,
+    "notes": ""
+  },
+  {
+    "file_name": "armchairAndTeatable.3dm",
+    "state": "x-1,y-1,L+1",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": -1,
+        "dy_steps": -1,
+        "rotation_steps": -1
+      }
+    },
+    "passed": true,
+    "notes": ""
+  },
+  {
+    "file_name": "armchairAndTeatable.3dm",
+    "state": "x-1,y-1,L+2",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": -1,
+        "dy_steps": -1,
+        "rotation_steps": -2
+      }
+    },
+    "passed": true,
+    "notes": ""
+  },
+  {
+    "file_name": "armchairAndTeatable.3dm",
+    "state": "x-1",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": -1,
+        "dy_steps": 0,
+        "rotation_steps": 0
+      }
+    },
+    "passed": true,
+    "notes": ""
+  },
+  {
+    "file_name": "armchairAndTeatable.3dm",
+    "state": "x-1,R+1",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": -1,
+        "dy_steps": 0,
+        "rotation_steps": 1
+      }
+    },
+    "passed": true,
+    "notes": ""
+  },
+  {
+    "file_name": "armchairAndTeatable.3dm",
+    "state": "x-1,R+2",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": -1,
+        "dy_steps": 0,
+        "rotation_steps": 2
+      }
+    },
+    "passed": true,
+    "notes": ""
+  },
+  {
+    "file_name": "armchairAndTeatable.3dm",
+    "state": "x-1,L+1",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": -1,
+        "dy_steps": 0,
+        "rotation_steps": -1
+      }
+    },
+    "passed": true,
+    "notes": ""
+  },
+  {
+    "file_name": "armchairAndTeatable.3dm",
+    "state": "x-1,L+2",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": -1,
+        "dy_steps": 0,
+        "rotation_steps": -2
+      }
+    },
+    "passed": true,
+    "notes": ""
+  },
+  {
+    "file_name": "armchairAndTeatable.3dm",
+    "state": "x-1,y+1",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": -1,
+        "dy_steps": 1,
+        "rotation_steps": 0
+      }
+    },
+    "passed": true,
+    "notes": ""
+  },
+  {
+    "file_name": "armchairAndTeatable.3dm",
+    "state": "x-1,y+1,R+1",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": -1,
+        "dy_steps": 1,
+        "rotation_steps": 1
+      }
+    },
+    "passed": true,
+    "notes": ""
+  },
+  {
+    "file_name": "armchairAndTeatable.3dm",
+    "state": "x-1,y+1,R+2",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": -1,
+        "dy_steps": 1,
+        "rotation_steps": 2
+      }
+    },
+    "passed": true,
+    "notes": ""
+  },
+  {
+    "file_name": "armchairAndTeatable.3dm",
+    "state": "x-1,y+1,L+1",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": -1,
+        "dy_steps": 1,
+        "rotation_steps": -1
+      }
+    },
+    "passed": true,
+    "notes": ""
+  },
+  {
+    "file_name": "armchairAndTeatable.3dm",
+    "state": "x-1,y+1,L+2",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": -1,
+        "dy_steps": 1,
+        "rotation_steps": -2
+      }
+    },
+    "passed": true,
+    "notes": ""
+  },
+  {
+    "file_name": "armchairAndTeatable.3dm",
+    "state": "x-1,y+2",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": -1,
+        "dy_steps": 2,
+        "rotation_steps": 0
+      }
+    },
+    "passed": true,
+    "notes": ""
+  },
+  {
+    "file_name": "armchairAndTeatable.3dm",
+    "state": "x-1,y+2,R+1",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": -1,
+        "dy_steps": 2,
+        "rotation_steps": 1
+      }
+    },
+    "passed": true,
+    "notes": ""
+  },
+  {
+    "file_name": "armchairAndTeatable.3dm",
+    "state": "x-1,y+2,L+1",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": -1,
+        "dy_steps": 2,
+        "rotation_steps": -1
+      }
+    },
+    "passed": true,
+    "notes": ""
+  },
+  {
+    "file_name": "armchairAndTeatable.3dm",
+    "state": "y-2",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": 0,
+        "dy_steps": -2,
+        "rotation_steps": 0
+      }
+    },
+    "passed": true,
+    "notes": ""
+  },
+  {
+    "file_name": "armchairAndTeatable.3dm",
+    "state": "y-2,R+1",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": 0,
+        "dy_steps": -2,
+        "rotation_steps": 1
+      }
+    },
+    "passed": true,
+    "notes": ""
+  },
+  {
+    "file_name": "armchairAndTeatable.3dm",
+    "state": "y-2,R+2",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": 0,
+        "dy_steps": -2,
+        "rotation_steps": 2
+      }
+    },
+    "passed": true,
+    "notes": ""
+  },
+  {
+    "file_name": "armchairAndTeatable.3dm",
+    "state": "y-2,L+1",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": 0,
+        "dy_steps": -2,
+        "rotation_steps": -1
+      }
+    },
+    "passed": true,
+    "notes": ""
+  },
+  {
+    "file_name": "armchairAndTeatable.3dm",
+    "state": "y-2,L+2",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": 0,
+        "dy_steps": -2,
+        "rotation_steps": -2
+      }
+    },
+    "passed": true,
+    "notes": ""
+  },
+  {
+    "file_name": "armchairAndTeatable.3dm",
+    "state": "y-1",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": 0,
+        "dy_steps": -1,
+        "rotation_steps": 0
+      }
+    },
+    "passed": true,
+    "notes": ""
+  },
+  {
+    "file_name": "armchairAndTeatable.3dm",
+    "state": "y-1,R+1",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": 0,
+        "dy_steps": -1,
+        "rotation_steps": 1
+      }
+    },
+    "passed": true,
+    "notes": ""
+  },
+  {
+    "file_name": "armchairAndTeatable.3dm",
+    "state": "y-1,R+2",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": 0,
+        "dy_steps": -1,
+        "rotation_steps": 2
+      }
+    },
+    "passed": true,
+    "notes": ""
+  },
+  {
+    "file_name": "armchairAndTeatable.3dm",
+    "state": "y-1,L+1",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": 0,
+        "dy_steps": -1,
+        "rotation_steps": -1
+      }
+    },
+    "passed": true,
+    "notes": ""
+  },
+  {
+    "file_name": "armchairAndTeatable.3dm",
+    "state": "y-1,L+2",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": 0,
+        "dy_steps": -1,
+        "rotation_steps": -2
+      }
+    },
+    "passed": true,
+    "notes": ""
+  },
+  {
+    "file_name": "armchairAndTeatable.3dm",
+    "state": "origin",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": 0,
+        "dy_steps": 0,
+        "rotation_steps": 0
+      }
+    },
+    "passed": true,
+    "notes": ""
+  },
+  {
+    "file_name": "armchairAndTeatable.3dm",
+    "state": "R+1",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": 0,
+        "dy_steps": 0,
+        "rotation_steps": 1
+      }
+    },
+    "passed": true,
+    "notes": ""
+  },
+  {
+    "file_name": "armchairAndTeatable.3dm",
+    "state": "R+2",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": 0,
+        "dy_steps": 0,
+        "rotation_steps": 2
+      }
+    },
+    "passed": true,
+    "notes": ""
+  },
+  {
+    "file_name": "armchairAndTeatable.3dm",
+    "state": "L+1",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": 0,
+        "dy_steps": 0,
+        "rotation_steps": -1
+      }
+    },
+    "passed": true,
+    "notes": ""
+  },
+  {
+    "file_name": "armchairAndTeatable.3dm",
+    "state": "L+2",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": 0,
+        "dy_steps": 0,
+        "rotation_steps": -2
+      }
+    },
+    "passed": true,
+    "notes": ""
+  },
+  {
+    "file_name": "armchairAndTeatable.3dm",
+    "state": "y+1",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": 0,
+        "dy_steps": 1,
+        "rotation_steps": 0
+      }
+    },
+    "passed": true,
+    "notes": ""
+  },
+  {
+    "file_name": "armchairAndTeatable.3dm",
+    "state": "y+1,R+1",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": 0,
+        "dy_steps": 1,
+        "rotation_steps": 1
+      }
+    },
+    "passed": true,
+    "notes": ""
+  },
+  {
+    "file_name": "armchairAndTeatable.3dm",
+    "state": "y+1,R+2",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": 0,
+        "dy_steps": 1,
+        "rotation_steps": 2
+      }
+    },
+    "passed": true,
+    "notes": ""
+  },
+  {
+    "file_name": "armchairAndTeatable.3dm",
+    "state": "y+1,L+1",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": 0,
+        "dy_steps": 1,
+        "rotation_steps": -1
+      }
+    },
+    "passed": true,
+    "notes": ""
+  },
+  {
+    "file_name": "armchairAndTeatable.3dm",
+    "state": "y+1,L+2",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": 0,
+        "dy_steps": 1,
+        "rotation_steps": -2
+      }
+    },
+    "passed": true,
+    "notes": ""
+  },
+  {
+    "file_name": "armchairAndTeatable.3dm",
+    "state": "y+2",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": 0,
+        "dy_steps": 2,
+        "rotation_steps": 0
+      }
+    },
+    "passed": true,
+    "notes": ""
+  },
+  {
+    "file_name": "armchairAndTeatable.3dm",
+    "state": "y+2,R+1",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": 0,
+        "dy_steps": 2,
+        "rotation_steps": 1
+      }
+    },
+    "passed": true,
+    "notes": ""
+  },
+  {
+    "file_name": "armchairAndTeatable.3dm",
+    "state": "y+2,R+2",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": 0,
+        "dy_steps": 2,
+        "rotation_steps": 2
+      }
+    },
+    "passed": true,
+    "notes": ""
+  },
+  {
+    "file_name": "armchairAndTeatable.3dm",
+    "state": "y+2,L+1",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": 0,
+        "dy_steps": 2,
+        "rotation_steps": -1
+      }
+    },
+    "passed": true,
+    "notes": ""
+  },
+  {
+    "file_name": "armchairAndTeatable.3dm",
+    "state": "y+2,L+2",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": 0,
+        "dy_steps": 2,
+        "rotation_steps": -2
+      }
+    },
+    "passed": true,
+    "notes": ""
+  },
+  {
+    "file_name": "armchairAndTeatable.3dm",
+    "state": "x+1,y-2",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": 1,
+        "dy_steps": -2,
+        "rotation_steps": 0
+      }
+    },
+    "passed": true,
+    "notes": ""
+  },
+  {
+    "file_name": "armchairAndTeatable.3dm",
+    "state": "x+1,y-2,R+1",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": 1,
+        "dy_steps": -2,
+        "rotation_steps": 1
+      }
+    },
+    "passed": true,
+    "notes": ""
+  },
+  {
+    "file_name": "armchairAndTeatable.3dm",
+    "state": "x+1,y-2,L+1",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": 1,
+        "dy_steps": -2,
+        "rotation_steps": -1
+      }
+    },
+    "passed": true,
+    "notes": ""
+  },
+  {
+    "file_name": "armchairAndTeatable.3dm",
+    "state": "x+1,y-1",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": 1,
+        "dy_steps": -1,
+        "rotation_steps": 0
+      }
+    },
+    "passed": true,
+    "notes": ""
+  },
+  {
+    "file_name": "armchairAndTeatable.3dm",
+    "state": "x+1,y-1,R+1",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": 1,
+        "dy_steps": -1,
+        "rotation_steps": 1
+      }
+    },
+    "passed": true,
+    "notes": ""
+  },
+  {
+    "file_name": "armchairAndTeatable.3dm",
+    "state": "x+1,y-1,R+2",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": 1,
+        "dy_steps": -1,
+        "rotation_steps": 2
+      }
+    },
+    "passed": true,
+    "notes": ""
+  },
+  {
+    "file_name": "armchairAndTeatable.3dm",
+    "state": "x+1,y-1,L+1",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": 1,
+        "dy_steps": -1,
+        "rotation_steps": -1
+      }
+    },
+    "passed": true,
+    "notes": ""
+  },
+  {
+    "file_name": "armchairAndTeatable.3dm",
+    "state": "x+1,y-1,L+2",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": 1,
+        "dy_steps": -1,
+        "rotation_steps": -2
+      }
+    },
+    "passed": true,
+    "notes": ""
+  },
+  {
+    "file_name": "armchairAndTeatable.3dm",
+    "state": "x+1",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": 1,
+        "dy_steps": 0,
+        "rotation_steps": 0
+      }
+    },
+    "passed": true,
+    "notes": ""
+  },
+  {
+    "file_name": "armchairAndTeatable.3dm",
+    "state": "x+1,R+1",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": 1,
+        "dy_steps": 0,
+        "rotation_steps": 1
+      }
+    },
+    "passed": true,
+    "notes": ""
+  },
+  {
+    "file_name": "armchairAndTeatable.3dm",
+    "state": "x+1,R+2",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": 1,
+        "dy_steps": 0,
+        "rotation_steps": 2
+      }
+    },
+    "passed": true,
+    "notes": ""
+  },
+  {
+    "file_name": "armchairAndTeatable.3dm",
+    "state": "x+1,L+1",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": 1,
+        "dy_steps": 0,
+        "rotation_steps": -1
+      }
+    },
+    "passed": true,
+    "notes": ""
+  },
+  {
+    "file_name": "armchairAndTeatable.3dm",
+    "state": "x+1,L+2",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": 1,
+        "dy_steps": 0,
+        "rotation_steps": -2
+      }
+    },
+    "passed": true,
+    "notes": ""
+  },
+  {
+    "file_name": "armchairAndTeatable.3dm",
+    "state": "x+1,y+1",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": 1,
+        "dy_steps": 1,
+        "rotation_steps": 0
+      }
+    },
+    "passed": true,
+    "notes": ""
+  },
+  {
+    "file_name": "armchairAndTeatable.3dm",
+    "state": "x+1,y+1,R+1",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": 1,
+        "dy_steps": 1,
+        "rotation_steps": 1
+      }
+    },
+    "passed": true,
+    "notes": ""
+  },
+  {
+    "file_name": "armchairAndTeatable.3dm",
+    "state": "x+1,y+1,R+2",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": 1,
+        "dy_steps": 1,
+        "rotation_steps": 2
+      }
+    },
+    "passed": true,
+    "notes": ""
+  },
+  {
+    "file_name": "armchairAndTeatable.3dm",
+    "state": "x+1,y+1,L+1",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": 1,
+        "dy_steps": 1,
+        "rotation_steps": -1
+      }
+    },
+    "passed": true,
+    "notes": ""
+  },
+  {
+    "file_name": "armchairAndTeatable.3dm",
+    "state": "x+1,y+1,L+2",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": 1,
+        "dy_steps": 1,
+        "rotation_steps": -2
+      }
+    },
+    "passed": true,
+    "notes": ""
+  },
+  {
+    "file_name": "armchairAndTeatable.3dm",
+    "state": "x+1,y+2",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": 1,
+        "dy_steps": 2,
+        "rotation_steps": 0
+      }
+    },
+    "passed": true,
+    "notes": ""
+  },
+  {
+    "file_name": "armchairAndTeatable.3dm",
+    "state": "x+1,y+2,R+1",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": 1,
+        "dy_steps": 2,
+        "rotation_steps": 1
+      }
+    },
+    "passed": true,
+    "notes": ""
+  },
+  {
+    "file_name": "armchairAndTeatable.3dm",
+    "state": "x+1,y+2,L+1",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": 1,
+        "dy_steps": 2,
+        "rotation_steps": -1
+      }
+    },
+    "passed": true,
+    "notes": ""
+  },
+  {
+    "file_name": "armchairAndTeatable.3dm",
+    "state": "x+2,y-2",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": 2,
+        "dy_steps": -2,
+        "rotation_steps": 0
+      }
+    },
+    "passed": true,
+    "notes": ""
+  },
+  {
+    "file_name": "armchairAndTeatable.3dm",
+    "state": "x+2,y-1",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": 2,
+        "dy_steps": -1,
+        "rotation_steps": 0
+      }
+    },
+    "passed": false,
+    "notes": "collision:brep:group_5"
+  },
+  {
+    "file_name": "armchairAndTeatable.3dm",
+    "state": "x+2,y-1,R+1",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": 2,
+        "dy_steps": -1,
+        "rotation_steps": 1
+      }
+    },
+    "passed": false,
+    "notes": "collision:brep:group_5"
+  },
+  {
+    "file_name": "armchairAndTeatable.3dm",
+    "state": "x+2,y-1,L+1",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": 2,
+        "dy_steps": -1,
+        "rotation_steps": -1
+      }
+    },
+    "passed": false,
+    "notes": "collision:brep:group_5"
+  },
+  {
+    "file_name": "armchairAndTeatable.3dm",
+    "state": "x+2",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": 2,
+        "dy_steps": 0,
+        "rotation_steps": 0
+      }
+    },
+    "passed": false,
+    "notes": "collision:brep:group_8"
+  },
+  {
+    "file_name": "armchairAndTeatable.3dm",
+    "state": "x+2,R+1",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": 2,
+        "dy_steps": 0,
+        "rotation_steps": 1
+      }
+    },
+    "passed": false,
+    "notes": "collision:brep:group_5"
+  },
+  {
+    "file_name": "armchairAndTeatable.3dm",
+    "state": "x+2,R+2",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": 2,
+        "dy_steps": 0,
+        "rotation_steps": 2
+      }
+    },
+    "passed": false,
+    "notes": "collision:brep:group_5"
+  },
+  {
+    "file_name": "armchairAndTeatable.3dm",
+    "state": "x+2,L+1",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": 2,
+        "dy_steps": 0,
+        "rotation_steps": -1
+      }
+    },
+    "passed": false,
+    "notes": "collision:brep:group_5"
+  },
+  {
+    "file_name": "armchairAndTeatable.3dm",
+    "state": "x+2,L+2",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": 2,
+        "dy_steps": 0,
+        "rotation_steps": -2
+      }
+    },
+    "passed": false,
+    "notes": "collision:brep:group_5"
+  },
+  {
+    "file_name": "armchairAndTeatable.3dm",
+    "state": "x+2,y+1",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": 2,
+        "dy_steps": 1,
+        "rotation_steps": 0
+      }
+    },
+    "passed": false,
+    "notes": "collision:brep:group_5"
+  },
+  {
+    "file_name": "armchairAndTeatable.3dm",
+    "state": "x+2,y+1,R+1",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": 2,
+        "dy_steps": 1,
+        "rotation_steps": 1
+      }
+    },
+    "passed": false,
+    "notes": "collision:brep:group_5"
+  },
+  {
+    "file_name": "armchairAndTeatable.3dm",
+    "state": "x+2,y+1,L+1",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": 2,
+        "dy_steps": 1,
+        "rotation_steps": -1
+      }
+    },
+    "passed": false,
+    "notes": "collision:brep:group_5"
+  },
+  {
+    "file_name": "armchairAndTeatable.3dm",
+    "state": "x+2,y+2",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": 2,
+        "dy_steps": 2,
+        "rotation_steps": 0
+      }
+    },
+    "passed": true,
+    "notes": ""
+  },
+  {
+    "file_name": "bedsideTable3.3dm",
+    "state": "x-2,y-2",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": -2,
+        "dy_steps": -2,
+        "rotation_steps": 0
+      }
+    },
+    "passed": true,
+    "notes": ""
+  },
+  {
+    "file_name": "bedsideTable3.3dm",
+    "state": "x-2,y-1",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": -2,
+        "dy_steps": -1,
+        "rotation_steps": 0
+      }
+    },
+    "passed": true,
+    "notes": ""
+  },
+  {
+    "file_name": "bedsideTable3.3dm",
+    "state": "x-2,y-1,R+1",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": -2,
+        "dy_steps": -1,
+        "rotation_steps": 1
+      }
+    },
+    "passed": true,
+    "notes": ""
+  },
+  {
+    "file_name": "bedsideTable3.3dm",
+    "state": "x-2,y-1,L+1",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": -2,
+        "dy_steps": -1,
+        "rotation_steps": -1
+      }
+    },
+    "passed": true,
+    "notes": ""
+  },
+  {
+    "file_name": "bedsideTable3.3dm",
+    "state": "x-2",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": -2,
+        "dy_steps": 0,
+        "rotation_steps": 0
+      }
+    },
+    "passed": true,
+    "notes": ""
+  },
+  {
+    "file_name": "bedsideTable3.3dm",
+    "state": "x-2,R+1",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": -2,
+        "dy_steps": 0,
+        "rotation_steps": 1
+      }
+    },
+    "passed": true,
+    "notes": ""
+  },
+  {
+    "file_name": "bedsideTable3.3dm",
+    "state": "x-2,R+2",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": -2,
+        "dy_steps": 0,
+        "rotation_steps": 2
+      }
+    },
+    "passed": true,
+    "notes": ""
+  },
+  {
+    "file_name": "bedsideTable3.3dm",
+    "state": "x-2,L+1",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": -2,
+        "dy_steps": 0,
+        "rotation_steps": -1
+      }
+    },
+    "passed": true,
+    "notes": ""
+  },
+  {
+    "file_name": "bedsideTable3.3dm",
+    "state": "x-2,L+2",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": -2,
+        "dy_steps": 0,
+        "rotation_steps": -2
+      }
+    },
+    "passed": true,
+    "notes": ""
+  },
+  {
+    "file_name": "bedsideTable3.3dm",
+    "state": "x-2,y+1",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": -2,
+        "dy_steps": 1,
+        "rotation_steps": 0
+      }
+    },
+    "passed": true,
+    "notes": ""
+  },
+  {
+    "file_name": "bedsideTable3.3dm",
+    "state": "x-2,y+1,R+1",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": -2,
+        "dy_steps": 1,
+        "rotation_steps": 1
+      }
+    },
+    "passed": true,
+    "notes": ""
+  },
+  {
+    "file_name": "bedsideTable3.3dm",
+    "state": "x-2,y+1,L+1",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": -2,
+        "dy_steps": 1,
+        "rotation_steps": -1
+      }
+    },
+    "passed": true,
+    "notes": ""
+  },
+  {
+    "file_name": "bedsideTable3.3dm",
+    "state": "x-2,y+2",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": -2,
+        "dy_steps": 2,
+        "rotation_steps": 0
+      }
+    },
+    "passed": true,
+    "notes": ""
+  },
+  {
+    "file_name": "bedsideTable3.3dm",
+    "state": "x-1,y-2",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": -1,
+        "dy_steps": -2,
+        "rotation_steps": 0
+      }
+    },
+    "passed": true,
+    "notes": ""
+  },
+  {
+    "file_name": "bedsideTable3.3dm",
+    "state": "x-1,y-2,R+1",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": -1,
+        "dy_steps": -2,
+        "rotation_steps": 1
+      }
+    },
+    "passed": true,
+    "notes": ""
+  },
+  {
+    "file_name": "bedsideTable3.3dm",
+    "state": "x-1,y-2,L+1",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": -1,
+        "dy_steps": -2,
+        "rotation_steps": -1
+      }
+    },
+    "passed": true,
+    "notes": ""
+  },
+  {
+    "file_name": "bedsideTable3.3dm",
+    "state": "x-1,y-1",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": -1,
+        "dy_steps": -1,
+        "rotation_steps": 0
+      }
+    },
+    "passed": true,
+    "notes": ""
+  },
+  {
+    "file_name": "bedsideTable3.3dm",
+    "state": "x-1,y-1,R+1",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": -1,
+        "dy_steps": -1,
+        "rotation_steps": 1
+      }
+    },
+    "passed": true,
+    "notes": ""
+  },
+  {
+    "file_name": "bedsideTable3.3dm",
+    "state": "x-1,y-1,R+2",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": -1,
+        "dy_steps": -1,
+        "rotation_steps": 2
+      }
+    },
+    "passed": true,
+    "notes": ""
+  },
+  {
+    "file_name": "bedsideTable3.3dm",
+    "state": "x-1,y-1,L+1",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": -1,
+        "dy_steps": -1,
+        "rotation_steps": -1
+      }
+    },
+    "passed": true,
+    "notes": ""
+  },
+  {
+    "file_name": "bedsideTable3.3dm",
+    "state": "x-1,y-1,L+2",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": -1,
+        "dy_steps": -1,
+        "rotation_steps": -2
+      }
+    },
+    "passed": true,
+    "notes": ""
+  },
+  {
+    "file_name": "bedsideTable3.3dm",
+    "state": "x-1",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": -1,
+        "dy_steps": 0,
+        "rotation_steps": 0
+      }
+    },
+    "passed": true,
+    "notes": ""
+  },
+  {
+    "file_name": "bedsideTable3.3dm",
+    "state": "x-1,R+1",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": -1,
+        "dy_steps": 0,
+        "rotation_steps": 1
+      }
+    },
+    "passed": true,
+    "notes": ""
+  },
+  {
+    "file_name": "bedsideTable3.3dm",
+    "state": "x-1,R+2",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": -1,
+        "dy_steps": 0,
+        "rotation_steps": 2
+      }
+    },
+    "passed": true,
+    "notes": ""
+  },
+  {
+    "file_name": "bedsideTable3.3dm",
+    "state": "x-1,L+1",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": -1,
+        "dy_steps": 0,
+        "rotation_steps": -1
+      }
+    },
+    "passed": true,
+    "notes": ""
+  },
+  {
+    "file_name": "bedsideTable3.3dm",
+    "state": "x-1,L+2",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": -1,
+        "dy_steps": 0,
+        "rotation_steps": -2
+      }
+    },
+    "passed": true,
+    "notes": ""
+  },
+  {
+    "file_name": "bedsideTable3.3dm",
+    "state": "x-1,y+1",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": -1,
+        "dy_steps": 1,
+        "rotation_steps": 0
+      }
+    },
+    "passed": true,
+    "notes": ""
+  },
+  {
+    "file_name": "bedsideTable3.3dm",
+    "state": "x-1,y+1,R+1",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": -1,
+        "dy_steps": 1,
+        "rotation_steps": 1
+      }
+    },
+    "passed": true,
+    "notes": ""
+  },
+  {
+    "file_name": "bedsideTable3.3dm",
+    "state": "x-1,y+1,R+2",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": -1,
+        "dy_steps": 1,
+        "rotation_steps": 2
+      }
+    },
+    "passed": true,
+    "notes": ""
+  },
+  {
+    "file_name": "bedsideTable3.3dm",
+    "state": "x-1,y+1,L+1",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": -1,
+        "dy_steps": 1,
+        "rotation_steps": -1
+      }
+    },
+    "passed": true,
+    "notes": ""
+  },
+  {
+    "file_name": "bedsideTable3.3dm",
+    "state": "x-1,y+1,L+2",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": -1,
+        "dy_steps": 1,
+        "rotation_steps": -2
+      }
+    },
+    "passed": true,
+    "notes": ""
+  },
+  {
+    "file_name": "bedsideTable3.3dm",
+    "state": "x-1,y+2",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": -1,
+        "dy_steps": 2,
+        "rotation_steps": 0
+      }
+    },
+    "passed": true,
+    "notes": ""
+  },
+  {
+    "file_name": "bedsideTable3.3dm",
+    "state": "x-1,y+2,R+1",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": -1,
+        "dy_steps": 2,
+        "rotation_steps": 1
+      }
+    },
+    "passed": true,
+    "notes": ""
+  },
+  {
+    "file_name": "bedsideTable3.3dm",
+    "state": "x-1,y+2,L+1",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": -1,
+        "dy_steps": 2,
+        "rotation_steps": -1
+      }
+    },
+    "passed": true,
+    "notes": ""
+  },
+  {
+    "file_name": "bedsideTable3.3dm",
+    "state": "y-2",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": 0,
+        "dy_steps": -2,
+        "rotation_steps": 0
+      }
+    },
+    "passed": false,
+    "notes": "collision:brep:group_0"
+  },
+  {
+    "file_name": "bedsideTable3.3dm",
+    "state": "y-2,R+1",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": 0,
+        "dy_steps": -2,
+        "rotation_steps": 1
+      }
+    },
+    "passed": false,
+    "notes": "collision:brep:group_0"
+  },
+  {
+    "file_name": "bedsideTable3.3dm",
+    "state": "y-2,R+2",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": 0,
+        "dy_steps": -2,
+        "rotation_steps": 2
+      }
+    },
+    "passed": false,
+    "notes": "collision:brep:group_0"
+  },
+  {
+    "file_name": "bedsideTable3.3dm",
+    "state": "y-2,L+1",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": 0,
+        "dy_steps": -2,
+        "rotation_steps": -1
+      }
+    },
+    "passed": false,
+    "notes": "collision:brep:group_0"
+  },
+  {
+    "file_name": "bedsideTable3.3dm",
+    "state": "y-2,L+2",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": 0,
+        "dy_steps": -2,
+        "rotation_steps": -2
+      }
+    },
+    "passed": false,
+    "notes": "collision:brep:group_0"
+  },
+  {
+    "file_name": "bedsideTable3.3dm",
+    "state": "y-1",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": 0,
+        "dy_steps": -1,
+        "rotation_steps": 0
+      }
+    },
+    "passed": false,
+    "notes": "collision:brep:group_1"
+  },
+  {
+    "file_name": "bedsideTable3.3dm",
+    "state": "y-1,R+1",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": 0,
+        "dy_steps": -1,
+        "rotation_steps": 1
+      }
+    },
+    "passed": false,
+    "notes": "collision:brep:group_1"
+  },
+  {
+    "file_name": "bedsideTable3.3dm",
+    "state": "y-1,R+2",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": 0,
+        "dy_steps": -1,
+        "rotation_steps": 2
+      }
+    },
+    "passed": false,
+    "notes": "collision:brep:group_1"
+  },
+  {
+    "file_name": "bedsideTable3.3dm",
+    "state": "y-1,L+1",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": 0,
+        "dy_steps": -1,
+        "rotation_steps": -1
+      }
+    },
+    "passed": false,
+    "notes": "collision:brep:group_1"
+  },
+  {
+    "file_name": "bedsideTable3.3dm",
+    "state": "y-1,L+2",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": 0,
+        "dy_steps": -1,
+        "rotation_steps": -2
+      }
+    },
+    "passed": false,
+    "notes": "collision:brep:group_1"
+  },
+  {
+    "file_name": "bedsideTable3.3dm",
+    "state": "origin",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": 0,
+        "dy_steps": 0,
+        "rotation_steps": 0
+      }
+    },
+    "passed": true,
+    "notes": ""
+  },
+  {
+    "file_name": "bedsideTable3.3dm",
+    "state": "R+1",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": 0,
+        "dy_steps": 0,
+        "rotation_steps": 1
+      }
+    },
+    "passed": true,
+    "notes": ""
+  },
+  {
+    "file_name": "bedsideTable3.3dm",
+    "state": "R+2",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": 0,
+        "dy_steps": 0,
+        "rotation_steps": 2
+      }
+    },
+    "passed": true,
+    "notes": ""
+  },
+  {
+    "file_name": "bedsideTable3.3dm",
+    "state": "L+1",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": 0,
+        "dy_steps": 0,
+        "rotation_steps": -1
+      }
+    },
+    "passed": true,
+    "notes": ""
+  },
+  {
+    "file_name": "bedsideTable3.3dm",
+    "state": "L+2",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": 0,
+        "dy_steps": 0,
+        "rotation_steps": -2
+      }
+    },
+    "passed": true,
+    "notes": ""
+  },
+  {
+    "file_name": "bedsideTable3.3dm",
+    "state": "y+1",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": 0,
+        "dy_steps": 1,
+        "rotation_steps": 0
+      }
+    },
+    "passed": true,
+    "notes": ""
+  },
+  {
+    "file_name": "bedsideTable3.3dm",
+    "state": "y+1,R+1",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": 0,
+        "dy_steps": 1,
+        "rotation_steps": 1
+      }
+    },
+    "passed": true,
+    "notes": ""
+  },
+  {
+    "file_name": "bedsideTable3.3dm",
+    "state": "y+1,R+2",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": 0,
+        "dy_steps": 1,
+        "rotation_steps": 2
+      }
+    },
+    "passed": true,
+    "notes": ""
+  },
+  {
+    "file_name": "bedsideTable3.3dm",
+    "state": "y+1,L+1",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": 0,
+        "dy_steps": 1,
+        "rotation_steps": -1
+      }
+    },
+    "passed": true,
+    "notes": ""
+  },
+  {
+    "file_name": "bedsideTable3.3dm",
+    "state": "y+1,L+2",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": 0,
+        "dy_steps": 1,
+        "rotation_steps": -2
+      }
+    },
+    "passed": true,
+    "notes": ""
+  },
+  {
+    "file_name": "bedsideTable3.3dm",
+    "state": "y+2",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": 0,
+        "dy_steps": 2,
+        "rotation_steps": 0
+      }
+    },
+    "passed": true,
+    "notes": ""
+  },
+  {
+    "file_name": "bedsideTable3.3dm",
+    "state": "y+2,R+1",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": 0,
+        "dy_steps": 2,
+        "rotation_steps": 1
+      }
+    },
+    "passed": true,
+    "notes": ""
+  },
+  {
+    "file_name": "bedsideTable3.3dm",
+    "state": "y+2,R+2",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": 0,
+        "dy_steps": 2,
+        "rotation_steps": 2
+      }
+    },
+    "passed": true,
+    "notes": ""
+  },
+  {
+    "file_name": "bedsideTable3.3dm",
+    "state": "y+2,L+1",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": 0,
+        "dy_steps": 2,
+        "rotation_steps": -1
+      }
+    },
+    "passed": true,
+    "notes": ""
+  },
+  {
+    "file_name": "bedsideTable3.3dm",
+    "state": "y+2,L+2",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": 0,
+        "dy_steps": 2,
+        "rotation_steps": -2
+      }
+    },
+    "passed": true,
+    "notes": ""
+  },
+  {
+    "file_name": "bedsideTable3.3dm",
+    "state": "x+1,y-2",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": 1,
+        "dy_steps": -2,
+        "rotation_steps": 0
+      }
+    },
+    "passed": true,
+    "notes": ""
+  },
+  {
+    "file_name": "bedsideTable3.3dm",
+    "state": "x+1,y-2,R+1",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": 1,
+        "dy_steps": -2,
+        "rotation_steps": 1
+      }
+    },
+    "passed": true,
+    "notes": ""
+  },
+  {
+    "file_name": "bedsideTable3.3dm",
+    "state": "x+1,y-2,L+1",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": 1,
+        "dy_steps": -2,
+        "rotation_steps": -1
+      }
+    },
+    "passed": true,
+    "notes": ""
+  },
+  {
+    "file_name": "bedsideTable3.3dm",
+    "state": "x+1,y-1",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": 1,
+        "dy_steps": -1,
+        "rotation_steps": 0
+      }
+    },
+    "passed": true,
+    "notes": ""
+  },
+  {
+    "file_name": "bedsideTable3.3dm",
+    "state": "x+1,y-1,R+1",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": 1,
+        "dy_steps": -1,
+        "rotation_steps": 1
+      }
+    },
+    "passed": true,
+    "notes": ""
+  },
+  {
+    "file_name": "bedsideTable3.3dm",
+    "state": "x+1,y-1,R+2",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": 1,
+        "dy_steps": -1,
+        "rotation_steps": 2
+      }
+    },
+    "passed": true,
+    "notes": ""
+  },
+  {
+    "file_name": "bedsideTable3.3dm",
+    "state": "x+1,y-1,L+1",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": 1,
+        "dy_steps": -1,
+        "rotation_steps": -1
+      }
+    },
+    "passed": true,
+    "notes": ""
+  },
+  {
+    "file_name": "bedsideTable3.3dm",
+    "state": "x+1,y-1,L+2",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": 1,
+        "dy_steps": -1,
+        "rotation_steps": -2
+      }
+    },
+    "passed": true,
+    "notes": ""
+  },
+  {
+    "file_name": "bedsideTable3.3dm",
+    "state": "x+1",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": 1,
+        "dy_steps": 0,
+        "rotation_steps": 0
+      }
+    },
+    "passed": true,
+    "notes": ""
+  },
+  {
+    "file_name": "bedsideTable3.3dm",
+    "state": "x+1,R+1",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": 1,
+        "dy_steps": 0,
+        "rotation_steps": 1
+      }
+    },
+    "passed": true,
+    "notes": ""
+  },
+  {
+    "file_name": "bedsideTable3.3dm",
+    "state": "x+1,R+2",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": 1,
+        "dy_steps": 0,
+        "rotation_steps": 2
+      }
+    },
+    "passed": true,
+    "notes": ""
+  },
+  {
+    "file_name": "bedsideTable3.3dm",
+    "state": "x+1,L+1",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": 1,
+        "dy_steps": 0,
+        "rotation_steps": -1
+      }
+    },
+    "passed": true,
+    "notes": ""
+  },
+  {
+    "file_name": "bedsideTable3.3dm",
+    "state": "x+1,L+2",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": 1,
+        "dy_steps": 0,
+        "rotation_steps": -2
+      }
+    },
+    "passed": true,
+    "notes": ""
+  },
+  {
+    "file_name": "bedsideTable3.3dm",
+    "state": "x+1,y+1",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": 1,
+        "dy_steps": 1,
+        "rotation_steps": 0
+      }
+    },
+    "passed": true,
+    "notes": ""
+  },
+  {
+    "file_name": "bedsideTable3.3dm",
+    "state": "x+1,y+1,R+1",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": 1,
+        "dy_steps": 1,
+        "rotation_steps": 1
+      }
+    },
+    "passed": true,
+    "notes": ""
+  },
+  {
+    "file_name": "bedsideTable3.3dm",
+    "state": "x+1,y+1,R+2",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": 1,
+        "dy_steps": 1,
+        "rotation_steps": 2
+      }
+    },
+    "passed": true,
+    "notes": ""
+  },
+  {
+    "file_name": "bedsideTable3.3dm",
+    "state": "x+1,y+1,L+1",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": 1,
+        "dy_steps": 1,
+        "rotation_steps": -1
+      }
+    },
+    "passed": true,
+    "notes": ""
+  },
+  {
+    "file_name": "bedsideTable3.3dm",
+    "state": "x+1,y+1,L+2",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": 1,
+        "dy_steps": 1,
+        "rotation_steps": -2
+      }
+    },
+    "passed": true,
+    "notes": ""
+  },
+  {
+    "file_name": "bedsideTable3.3dm",
+    "state": "x+1,y+2",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": 1,
+        "dy_steps": 2,
+        "rotation_steps": 0
+      }
+    },
+    "passed": true,
+    "notes": ""
+  },
+  {
+    "file_name": "bedsideTable3.3dm",
+    "state": "x+1,y+2,R+1",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": 1,
+        "dy_steps": 2,
+        "rotation_steps": 1
+      }
+    },
+    "passed": true,
+    "notes": ""
+  },
+  {
+    "file_name": "bedsideTable3.3dm",
+    "state": "x+1,y+2,L+1",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": 1,
+        "dy_steps": 2,
+        "rotation_steps": -1
+      }
+    },
+    "passed": true,
+    "notes": ""
+  },
+  {
+    "file_name": "bedsideTable3.3dm",
+    "state": "x+2,y-2",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": 2,
+        "dy_steps": -2,
+        "rotation_steps": 0
+      }
+    },
+    "passed": true,
+    "notes": ""
+  },
+  {
+    "file_name": "bedsideTable3.3dm",
+    "state": "x+2,y-1",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": 2,
+        "dy_steps": -1,
+        "rotation_steps": 0
+      }
+    },
+    "passed": true,
+    "notes": ""
+  },
+  {
+    "file_name": "bedsideTable3.3dm",
+    "state": "x+2,y-1,R+1",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": 2,
+        "dy_steps": -1,
+        "rotation_steps": 1
+      }
+    },
+    "passed": true,
+    "notes": ""
+  },
+  {
+    "file_name": "bedsideTable3.3dm",
+    "state": "x+2,y-1,L+1",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": 2,
+        "dy_steps": -1,
+        "rotation_steps": -1
+      }
+    },
+    "passed": true,
+    "notes": ""
+  },
+  {
+    "file_name": "bedsideTable3.3dm",
+    "state": "x+2",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": 2,
+        "dy_steps": 0,
+        "rotation_steps": 0
+      }
+    },
+    "passed": true,
+    "notes": ""
+  },
+  {
+    "file_name": "bedsideTable3.3dm",
+    "state": "x+2,R+1",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": 2,
+        "dy_steps": 0,
+        "rotation_steps": 1
+      }
+    },
+    "passed": true,
+    "notes": ""
+  },
+  {
+    "file_name": "bedsideTable3.3dm",
+    "state": "x+2,R+2",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": 2,
+        "dy_steps": 0,
+        "rotation_steps": 2
+      }
+    },
+    "passed": true,
+    "notes": ""
+  },
+  {
+    "file_name": "bedsideTable3.3dm",
+    "state": "x+2,L+1",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": 2,
+        "dy_steps": 0,
+        "rotation_steps": -1
+      }
+    },
+    "passed": true,
+    "notes": ""
+  },
+  {
+    "file_name": "bedsideTable3.3dm",
+    "state": "x+2,L+2",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": 2,
+        "dy_steps": 0,
+        "rotation_steps": -2
+      }
+    },
+    "passed": true,
+    "notes": ""
+  },
+  {
+    "file_name": "bedsideTable3.3dm",
+    "state": "x+2,y+1",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": 2,
+        "dy_steps": 1,
+        "rotation_steps": 0
+      }
+    },
+    "passed": true,
+    "notes": ""
+  },
+  {
+    "file_name": "bedsideTable3.3dm",
+    "state": "x+2,y+1,R+1",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": 2,
+        "dy_steps": 1,
+        "rotation_steps": 1
+      }
+    },
+    "passed": true,
+    "notes": ""
+  },
+  {
+    "file_name": "bedsideTable3.3dm",
+    "state": "x+2,y+1,L+1",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": 2,
+        "dy_steps": 1,
+        "rotation_steps": -1
+      }
+    },
+    "passed": true,
+    "notes": ""
+  },
+  {
+    "file_name": "bedsideTable3.3dm",
+    "state": "x+2,y+2",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": 2,
+        "dy_steps": 2,
+        "rotation_steps": 0
+      }
+    },
+    "passed": true,
+    "notes": ""
+  },
+  {
+    "file_name": "dining tablle.3dm",
+    "state": "x-2,y-2",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": -2,
+        "dy_steps": -2,
+        "rotation_steps": 0
+      }
+    },
+    "passed": true,
+    "notes": ""
+  },
+  {
+    "file_name": "dining tablle.3dm",
+    "state": "x-2,y-1",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": -2,
+        "dy_steps": -1,
+        "rotation_steps": 0
+      }
+    },
+    "passed": false,
+    "notes": "collision:brep:group_19"
+  },
+  {
+    "file_name": "dining tablle.3dm",
+    "state": "x-2,y-1,R+1",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": -2,
+        "dy_steps": -1,
+        "rotation_steps": 1
+      }
+    },
+    "passed": false,
+    "notes": "collision:brep:group_19"
+  },
+  {
+    "file_name": "dining tablle.3dm",
+    "state": "x-2,y-1,L+1",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": -2,
+        "dy_steps": -1,
+        "rotation_steps": -1
+      }
+    },
+    "passed": false,
+    "notes": "collision:brep:group_19"
+  },
+  {
+    "file_name": "dining tablle.3dm",
+    "state": "x-2",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": -2,
+        "dy_steps": 0,
+        "rotation_steps": 0
+      }
+    },
+    "passed": false,
+    "notes": "collision:brep:group_22"
+  },
+  {
+    "file_name": "dining tablle.3dm",
+    "state": "x-2,R+1",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": -2,
+        "dy_steps": 0,
+        "rotation_steps": 1
+      }
+    },
+    "passed": false,
+    "notes": "collision:brep:group_22"
+  },
+  {
+    "file_name": "dining tablle.3dm",
+    "state": "x-2,R+2",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": -2,
+        "dy_steps": 0,
+        "rotation_steps": 2
+      }
+    },
+    "passed": false,
+    "notes": "collision:brep:group_22"
+  },
+  {
+    "file_name": "dining tablle.3dm",
+    "state": "x-2,L+1",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": -2,
+        "dy_steps": 0,
+        "rotation_steps": -1
+      }
+    },
+    "passed": false,
+    "notes": "collision:brep:group_22"
+  },
+  {
+    "file_name": "dining tablle.3dm",
+    "state": "x-2,L+2",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": -2,
+        "dy_steps": 0,
+        "rotation_steps": -2
+      }
+    },
+    "passed": false,
+    "notes": "collision:brep:group_22"
+  },
+  {
+    "file_name": "dining tablle.3dm",
+    "state": "x-2,y+1",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": -2,
+        "dy_steps": 1,
+        "rotation_steps": 0
+      }
+    },
+    "passed": false,
+    "notes": "collision:brep:group_22"
+  },
+  {
+    "file_name": "dining tablle.3dm",
+    "state": "x-2,y+1,R+1",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": -2,
+        "dy_steps": 1,
+        "rotation_steps": 1
+      }
+    },
+    "passed": false,
+    "notes": "collision:brep:group_22"
+  },
+  {
+    "file_name": "dining tablle.3dm",
+    "state": "x-2,y+1,L+1",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": -2,
+        "dy_steps": 1,
+        "rotation_steps": -1
+      }
+    },
+    "passed": false,
+    "notes": "collision:brep:group_22"
+  },
+  {
+    "file_name": "dining tablle.3dm",
+    "state": "x-2,y+2",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": -2,
+        "dy_steps": 2,
+        "rotation_steps": 0
+      }
+    },
+    "passed": false,
+    "notes": "collision:brep:group_22"
+  },
+  {
+    "file_name": "dining tablle.3dm",
+    "state": "x-1,y-2",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": -1,
+        "dy_steps": -2,
+        "rotation_steps": 0
+      }
+    },
+    "passed": true,
+    "notes": ""
+  },
+  {
+    "file_name": "dining tablle.3dm",
+    "state": "x-1,y-2,R+1",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": -1,
+        "dy_steps": -2,
+        "rotation_steps": 1
+      }
+    },
+    "passed": true,
+    "notes": ""
+  },
+  {
+    "file_name": "dining tablle.3dm",
+    "state": "x-1,y-2,L+1",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": -1,
+        "dy_steps": -2,
+        "rotation_steps": -1
+      }
+    },
+    "passed": true,
+    "notes": ""
+  },
+  {
+    "file_name": "dining tablle.3dm",
+    "state": "x-1,y-1",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": -1,
+        "dy_steps": -1,
+        "rotation_steps": 0
+      }
+    },
+    "passed": false,
+    "notes": "collision:brep:group_18"
+  },
+  {
+    "file_name": "dining tablle.3dm",
+    "state": "x-1,y-1,R+1",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": -1,
+        "dy_steps": -1,
+        "rotation_steps": 1
+      }
+    },
+    "passed": false,
+    "notes": "collision:brep:group_18"
+  },
+  {
+    "file_name": "dining tablle.3dm",
+    "state": "x-1,y-1,R+2",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": -1,
+        "dy_steps": -1,
+        "rotation_steps": 2
+      }
+    },
+    "passed": false,
+    "notes": "collision:brep:group_18"
+  },
+  {
+    "file_name": "dining tablle.3dm",
+    "state": "x-1,y-1,L+1",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": -1,
+        "dy_steps": -1,
+        "rotation_steps": -1
+      }
+    },
+    "passed": false,
+    "notes": "collision:brep:group_18"
+  },
+  {
+    "file_name": "dining tablle.3dm",
+    "state": "x-1,y-1,L+2",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": -1,
+        "dy_steps": -1,
+        "rotation_steps": -2
+      }
+    },
+    "passed": false,
+    "notes": "collision:brep:group_18"
+  },
+  {
+    "file_name": "dining tablle.3dm",
+    "state": "x-1",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": -1,
+        "dy_steps": 0,
+        "rotation_steps": 0
+      }
+    },
+    "passed": false,
+    "notes": "collision:brep:group_22"
+  },
+  {
+    "file_name": "dining tablle.3dm",
+    "state": "x-1,R+1",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": -1,
+        "dy_steps": 0,
+        "rotation_steps": 1
+      }
+    },
+    "passed": false,
+    "notes": "collision:brep:group_22"
+  },
+  {
+    "file_name": "dining tablle.3dm",
+    "state": "x-1,R+2",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": -1,
+        "dy_steps": 0,
+        "rotation_steps": 2
+      }
+    },
+    "passed": false,
+    "notes": "collision:brep:group_22"
+  },
+  {
+    "file_name": "dining tablle.3dm",
+    "state": "x-1,L+1",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": -1,
+        "dy_steps": 0,
+        "rotation_steps": -1
+      }
+    },
+    "passed": false,
+    "notes": "collision:brep:group_22"
+  },
+  {
+    "file_name": "dining tablle.3dm",
+    "state": "x-1,L+2",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": -1,
+        "dy_steps": 0,
+        "rotation_steps": -2
+      }
+    },
+    "passed": false,
+    "notes": "collision:brep:group_22"
+  },
+  {
+    "file_name": "dining tablle.3dm",
+    "state": "x-1,y+1",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": -1,
+        "dy_steps": 1,
+        "rotation_steps": 0
+      }
+    },
+    "passed": false,
+    "notes": "collision:brep:group_22"
+  },
+  {
+    "file_name": "dining tablle.3dm",
+    "state": "x-1,y+1,R+1",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": -1,
+        "dy_steps": 1,
+        "rotation_steps": 1
+      }
+    },
+    "passed": false,
+    "notes": "collision:brep:group_22"
+  },
+  {
+    "file_name": "dining tablle.3dm",
+    "state": "x-1,y+1,R+2",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": -1,
+        "dy_steps": 1,
+        "rotation_steps": 2
+      }
+    },
+    "passed": false,
+    "notes": "collision:brep:group_22"
+  },
+  {
+    "file_name": "dining tablle.3dm",
+    "state": "x-1,y+1,L+1",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": -1,
+        "dy_steps": 1,
+        "rotation_steps": -1
+      }
+    },
+    "passed": false,
+    "notes": "collision:brep:group_22"
+  },
+  {
+    "file_name": "dining tablle.3dm",
+    "state": "x-1,y+1,L+2",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": -1,
+        "dy_steps": 1,
+        "rotation_steps": -2
+      }
+    },
+    "passed": false,
+    "notes": "collision:brep:group_22"
+  },
+  {
+    "file_name": "dining tablle.3dm",
+    "state": "x-1,y+2",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": -1,
+        "dy_steps": 2,
+        "rotation_steps": 0
+      }
+    },
+    "passed": false,
+    "notes": "collision:brep:group_22"
+  },
+  {
+    "file_name": "dining tablle.3dm",
+    "state": "x-1,y+2,R+1",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": -1,
+        "dy_steps": 2,
+        "rotation_steps": 1
+      }
+    },
+    "passed": false,
+    "notes": "collision:brep:group_0"
+  },
+  {
+    "file_name": "dining tablle.3dm",
+    "state": "x-1,y+2,L+1",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": -1,
+        "dy_steps": 2,
+        "rotation_steps": -1
+      }
+    },
+    "passed": false,
+    "notes": "collision:brep:group_0"
+  },
+  {
+    "file_name": "dining tablle.3dm",
+    "state": "y-2",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": 0,
+        "dy_steps": -2,
+        "rotation_steps": 0
+      }
+    },
+    "passed": true,
+    "notes": ""
+  },
+  {
+    "file_name": "dining tablle.3dm",
+    "state": "y-2,R+1",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": 0,
+        "dy_steps": -2,
+        "rotation_steps": 1
+      }
+    },
+    "passed": true,
+    "notes": ""
+  },
+  {
+    "file_name": "dining tablle.3dm",
+    "state": "y-2,R+2",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": 0,
+        "dy_steps": -2,
+        "rotation_steps": 2
+      }
+    },
+    "passed": true,
+    "notes": ""
+  },
+  {
+    "file_name": "dining tablle.3dm",
+    "state": "y-2,L+1",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": 0,
+        "dy_steps": -2,
+        "rotation_steps": -1
+      }
+    },
+    "passed": true,
+    "notes": ""
+  },
+  {
+    "file_name": "dining tablle.3dm",
+    "state": "y-2,L+2",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": 0,
+        "dy_steps": -2,
+        "rotation_steps": -2
+      }
+    },
+    "passed": true,
+    "notes": ""
+  },
+  {
+    "file_name": "dining tablle.3dm",
+    "state": "y-1",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": 0,
+        "dy_steps": -1,
+        "rotation_steps": 0
+      }
+    },
+    "passed": true,
+    "notes": ""
+  },
+  {
+    "file_name": "dining tablle.3dm",
+    "state": "y-1,R+1",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": 0,
+        "dy_steps": -1,
+        "rotation_steps": 1
+      }
+    },
+    "passed": true,
+    "notes": ""
+  },
+  {
+    "file_name": "dining tablle.3dm",
+    "state": "y-1,R+2",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": 0,
+        "dy_steps": -1,
+        "rotation_steps": 2
+      }
+    },
+    "passed": true,
+    "notes": ""
+  },
+  {
+    "file_name": "dining tablle.3dm",
+    "state": "y-1,L+1",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": 0,
+        "dy_steps": -1,
+        "rotation_steps": -1
+      }
+    },
+    "passed": true,
+    "notes": ""
+  },
+  {
+    "file_name": "dining tablle.3dm",
+    "state": "y-1,L+2",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": 0,
+        "dy_steps": -1,
+        "rotation_steps": -2
+      }
+    },
+    "passed": true,
+    "notes": ""
+  },
+  {
+    "file_name": "dining tablle.3dm",
+    "state": "origin",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": 0,
+        "dy_steps": 0,
+        "rotation_steps": 0
+      }
+    },
+    "passed": true,
+    "notes": ""
+  },
+  {
+    "file_name": "dining tablle.3dm",
+    "state": "R+1",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": 0,
+        "dy_steps": 0,
+        "rotation_steps": 1
+      }
+    },
+    "passed": true,
+    "notes": ""
+  },
+  {
+    "file_name": "dining tablle.3dm",
+    "state": "R+2",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": 0,
+        "dy_steps": 0,
+        "rotation_steps": 2
+      }
+    },
+    "passed": true,
+    "notes": ""
+  },
+  {
+    "file_name": "dining tablle.3dm",
+    "state": "L+1",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": 0,
+        "dy_steps": 0,
+        "rotation_steps": -1
+      }
+    },
+    "passed": true,
+    "notes": ""
+  },
+  {
+    "file_name": "dining tablle.3dm",
+    "state": "L+2",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": 0,
+        "dy_steps": 0,
+        "rotation_steps": -2
+      }
+    },
+    "passed": true,
+    "notes": ""
+  },
+  {
+    "file_name": "dining tablle.3dm",
+    "state": "y+1",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": 0,
+        "dy_steps": 1,
+        "rotation_steps": 0
+      }
+    },
+    "passed": true,
+    "notes": ""
+  },
+  {
+    "file_name": "dining tablle.3dm",
+    "state": "y+1,R+1",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": 0,
+        "dy_steps": 1,
+        "rotation_steps": 1
+      }
+    },
+    "passed": true,
+    "notes": ""
+  },
+  {
+    "file_name": "dining tablle.3dm",
+    "state": "y+1,R+2",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": 0,
+        "dy_steps": 1,
+        "rotation_steps": 2
+      }
+    },
+    "passed": true,
+    "notes": ""
+  },
+  {
+    "file_name": "dining tablle.3dm",
+    "state": "y+1,L+1",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": 0,
+        "dy_steps": 1,
+        "rotation_steps": -1
+      }
+    },
+    "passed": false,
+    "notes": "collision:brep:group_0"
+  },
+  {
+    "file_name": "dining tablle.3dm",
+    "state": "y+1,L+2",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": 0,
+        "dy_steps": 1,
+        "rotation_steps": -2
+      }
+    },
+    "passed": true,
+    "notes": ""
+  },
+  {
+    "file_name": "dining tablle.3dm",
+    "state": "y+2",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": 0,
+        "dy_steps": 2,
+        "rotation_steps": 0
+      }
+    },
+    "passed": false,
+    "notes": "collision:brep:group_0"
+  },
+  {
+    "file_name": "dining tablle.3dm",
+    "state": "y+2,R+1",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": 0,
+        "dy_steps": 2,
+        "rotation_steps": 1
+      }
+    },
+    "passed": false,
+    "notes": "collision:brep:group_0"
+  },
+  {
+    "file_name": "dining tablle.3dm",
+    "state": "y+2,R+2",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": 0,
+        "dy_steps": 2,
+        "rotation_steps": 2
+      }
+    },
+    "passed": false,
+    "notes": "collision:brep:group_0"
+  },
+  {
+    "file_name": "dining tablle.3dm",
+    "state": "y+2,L+1",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": 0,
+        "dy_steps": 2,
+        "rotation_steps": -1
+      }
+    },
+    "passed": false,
+    "notes": "collision:brep:group_0"
+  },
+  {
+    "file_name": "dining tablle.3dm",
+    "state": "y+2,L+2",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": 0,
+        "dy_steps": 2,
+        "rotation_steps": -2
+      }
+    },
+    "passed": false,
+    "notes": "collision:brep:group_0"
+  },
+  {
+    "file_name": "dining tablle.3dm",
+    "state": "x+1,y-2",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": 1,
+        "dy_steps": -2,
+        "rotation_steps": 0
+      }
+    },
+    "passed": true,
+    "notes": ""
+  },
+  {
+    "file_name": "dining tablle.3dm",
+    "state": "x+1,y-2,R+1",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": 1,
+        "dy_steps": -2,
+        "rotation_steps": 1
+      }
+    },
+    "passed": true,
+    "notes": ""
+  },
+  {
+    "file_name": "dining tablle.3dm",
+    "state": "x+1,y-2,L+1",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": 1,
+        "dy_steps": -2,
+        "rotation_steps": -1
+      }
+    },
+    "passed": true,
+    "notes": ""
+  },
+  {
+    "file_name": "dining tablle.3dm",
+    "state": "x+1,y-1",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": 1,
+        "dy_steps": -1,
+        "rotation_steps": 0
+      }
+    },
+    "passed": true,
+    "notes": ""
+  },
+  {
+    "file_name": "dining tablle.3dm",
+    "state": "x+1,y-1,R+1",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": 1,
+        "dy_steps": -1,
+        "rotation_steps": 1
+      }
+    },
+    "passed": true,
+    "notes": ""
+  },
+  {
+    "file_name": "dining tablle.3dm",
+    "state": "x+1,y-1,R+2",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": 1,
+        "dy_steps": -1,
+        "rotation_steps": 2
+      }
+    },
+    "passed": true,
+    "notes": ""
+  },
+  {
+    "file_name": "dining tablle.3dm",
+    "state": "x+1,y-1,L+1",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": 1,
+        "dy_steps": -1,
+        "rotation_steps": -1
+      }
+    },
+    "passed": true,
+    "notes": ""
+  },
+  {
+    "file_name": "dining tablle.3dm",
+    "state": "x+1,y-1,L+2",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": 1,
+        "dy_steps": -1,
+        "rotation_steps": -2
+      }
+    },
+    "passed": true,
+    "notes": ""
+  },
+  {
+    "file_name": "dining tablle.3dm",
+    "state": "x+1",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": 1,
+        "dy_steps": 0,
+        "rotation_steps": 0
+      }
+    },
+    "passed": true,
+    "notes": ""
+  },
+  {
+    "file_name": "dining tablle.3dm",
+    "state": "x+1,R+1",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": 1,
+        "dy_steps": 0,
+        "rotation_steps": 1
+      }
+    },
+    "passed": true,
+    "notes": ""
+  },
+  {
+    "file_name": "dining tablle.3dm",
+    "state": "x+1,R+2",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": 1,
+        "dy_steps": 0,
+        "rotation_steps": 2
+      }
+    },
+    "passed": true,
+    "notes": ""
+  },
+  {
+    "file_name": "dining tablle.3dm",
+    "state": "x+1,L+1",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": 1,
+        "dy_steps": 0,
+        "rotation_steps": -1
+      }
+    },
+    "passed": true,
+    "notes": ""
+  },
+  {
+    "file_name": "dining tablle.3dm",
+    "state": "x+1,L+2",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": 1,
+        "dy_steps": 0,
+        "rotation_steps": -2
+      }
+    },
+    "passed": true,
+    "notes": ""
+  },
+  {
+    "file_name": "dining tablle.3dm",
+    "state": "x+1,y+1",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": 1,
+        "dy_steps": 1,
+        "rotation_steps": 0
+      }
+    },
+    "passed": true,
+    "notes": ""
+  },
+  {
+    "file_name": "dining tablle.3dm",
+    "state": "x+1,y+1,R+1",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": 1,
+        "dy_steps": 1,
+        "rotation_steps": 1
+      }
+    },
+    "passed": true,
+    "notes": ""
+  },
+  {
+    "file_name": "dining tablle.3dm",
+    "state": "x+1,y+1,R+2",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": 1,
+        "dy_steps": 1,
+        "rotation_steps": 2
+      }
+    },
+    "passed": true,
+    "notes": ""
+  },
+  {
+    "file_name": "dining tablle.3dm",
+    "state": "x+1,y+1,L+1",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": 1,
+        "dy_steps": 1,
+        "rotation_steps": -1
+      }
+    },
+    "passed": true,
+    "notes": ""
+  },
+  {
+    "file_name": "dining tablle.3dm",
+    "state": "x+1,y+1,L+2",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": 1,
+        "dy_steps": 1,
+        "rotation_steps": -2
+      }
+    },
+    "passed": true,
+    "notes": ""
+  },
+  {
+    "file_name": "dining tablle.3dm",
+    "state": "x+1,y+2",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": 1,
+        "dy_steps": 2,
+        "rotation_steps": 0
+      }
+    },
+    "passed": true,
+    "notes": ""
+  },
+  {
+    "file_name": "dining tablle.3dm",
+    "state": "x+1,y+2,R+1",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": 1,
+        "dy_steps": 2,
+        "rotation_steps": 1
+      }
+    },
+    "passed": false,
+    "notes": "collision:brep:group_0"
+  },
+  {
+    "file_name": "dining tablle.3dm",
+    "state": "x+1,y+2,L+1",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": 1,
+        "dy_steps": 2,
+        "rotation_steps": -1
+      }
+    },
+    "passed": false,
+    "notes": "collision:brep:group_1"
+  },
+  {
+    "file_name": "dining tablle.3dm",
+    "state": "x+2,y-2",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": 2,
+        "dy_steps": -2,
+        "rotation_steps": 0
+      }
+    },
+    "passed": true,
+    "notes": ""
+  },
+  {
+    "file_name": "dining tablle.3dm",
+    "state": "x+2,y-1",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": 2,
+        "dy_steps": -1,
+        "rotation_steps": 0
+      }
+    },
+    "passed": true,
+    "notes": ""
+  },
+  {
+    "file_name": "dining tablle.3dm",
+    "state": "x+2,y-1,R+1",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": 2,
+        "dy_steps": -1,
+        "rotation_steps": 1
+      }
+    },
+    "passed": true,
+    "notes": ""
+  },
+  {
+    "file_name": "dining tablle.3dm",
+    "state": "x+2,y-1,L+1",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": 2,
+        "dy_steps": -1,
+        "rotation_steps": -1
+      }
+    },
+    "passed": true,
+    "notes": ""
+  },
+  {
+    "file_name": "dining tablle.3dm",
+    "state": "x+2",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": 2,
+        "dy_steps": 0,
+        "rotation_steps": 0
+      }
+    },
+    "passed": true,
+    "notes": ""
+  },
+  {
+    "file_name": "dining tablle.3dm",
+    "state": "x+2,R+1",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": 2,
+        "dy_steps": 0,
+        "rotation_steps": 1
+      }
+    },
+    "passed": true,
+    "notes": ""
+  },
+  {
+    "file_name": "dining tablle.3dm",
+    "state": "x+2,R+2",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": 2,
+        "dy_steps": 0,
+        "rotation_steps": 2
+      }
+    },
+    "passed": true,
+    "notes": ""
+  },
+  {
+    "file_name": "dining tablle.3dm",
+    "state": "x+2,L+1",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": 2,
+        "dy_steps": 0,
+        "rotation_steps": -1
+      }
+    },
+    "passed": true,
+    "notes": ""
+  },
+  {
+    "file_name": "dining tablle.3dm",
+    "state": "x+2,L+2",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": 2,
+        "dy_steps": 0,
+        "rotation_steps": -2
+      }
+    },
+    "passed": true,
+    "notes": ""
+  },
+  {
+    "file_name": "dining tablle.3dm",
+    "state": "x+2,y+1",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": 2,
+        "dy_steps": 1,
+        "rotation_steps": 0
+      }
+    },
+    "passed": true,
+    "notes": ""
+  },
+  {
+    "file_name": "dining tablle.3dm",
+    "state": "x+2,y+1,R+1",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": 2,
+        "dy_steps": 1,
+        "rotation_steps": 1
+      }
+    },
+    "passed": true,
+    "notes": ""
+  },
+  {
+    "file_name": "dining tablle.3dm",
+    "state": "x+2,y+1,L+1",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": 2,
+        "dy_steps": 1,
+        "rotation_steps": -1
+      }
+    },
+    "passed": true,
+    "notes": ""
+  },
+  {
+    "file_name": "dining tablle.3dm",
+    "state": "x+2,y+2",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": 2,
+        "dy_steps": 2,
+        "rotation_steps": 0
+      }
+    },
+    "passed": true,
+    "notes": ""
+  },
+  {
+    "file_name": "shortBookcase.3dm",
+    "state": "x-2,y-2",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": -2,
+        "dy_steps": -2,
+        "rotation_steps": 0
+      }
+    },
+    "passed": true,
+    "notes": ""
+  },
+  {
+    "file_name": "shortBookcase.3dm",
+    "state": "x-2,y-1",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": -2,
+        "dy_steps": -1,
+        "rotation_steps": 0
+      }
+    },
+    "passed": true,
+    "notes": ""
+  },
+  {
+    "file_name": "shortBookcase.3dm",
+    "state": "x-2,y-1,R+1",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": -2,
+        "dy_steps": -1,
+        "rotation_steps": 1
+      }
+    },
+    "passed": true,
+    "notes": ""
+  },
+  {
+    "file_name": "shortBookcase.3dm",
+    "state": "x-2,y-1,L+1",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": -2,
+        "dy_steps": -1,
+        "rotation_steps": -1
+      }
+    },
+    "passed": true,
+    "notes": ""
+  },
+  {
+    "file_name": "shortBookcase.3dm",
+    "state": "x-2",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": -2,
+        "dy_steps": 0,
+        "rotation_steps": 0
+      }
+    },
+    "passed": true,
+    "notes": ""
+  },
+  {
+    "file_name": "shortBookcase.3dm",
+    "state": "x-2,R+1",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": -2,
+        "dy_steps": 0,
+        "rotation_steps": 1
+      }
+    },
+    "passed": true,
+    "notes": ""
+  },
+  {
+    "file_name": "shortBookcase.3dm",
+    "state": "x-2,R+2",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": -2,
+        "dy_steps": 0,
+        "rotation_steps": 2
+      }
+    },
+    "passed": true,
+    "notes": ""
+  },
+  {
+    "file_name": "shortBookcase.3dm",
+    "state": "x-2,L+1",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": -2,
+        "dy_steps": 0,
+        "rotation_steps": -1
+      }
+    },
+    "passed": true,
+    "notes": ""
+  },
+  {
+    "file_name": "shortBookcase.3dm",
+    "state": "x-2,L+2",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": -2,
+        "dy_steps": 0,
+        "rotation_steps": -2
+      }
+    },
+    "passed": true,
+    "notes": ""
+  },
+  {
+    "file_name": "shortBookcase.3dm",
+    "state": "x-2,y+1",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": -2,
+        "dy_steps": 1,
+        "rotation_steps": 0
+      }
+    },
+    "passed": true,
+    "notes": ""
+  },
+  {
+    "file_name": "shortBookcase.3dm",
+    "state": "x-2,y+1,R+1",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": -2,
+        "dy_steps": 1,
+        "rotation_steps": 1
+      }
+    },
+    "passed": true,
+    "notes": ""
+  },
+  {
+    "file_name": "shortBookcase.3dm",
+    "state": "x-2,y+1,L+1",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": -2,
+        "dy_steps": 1,
+        "rotation_steps": -1
+      }
+    },
+    "passed": true,
+    "notes": ""
+  },
+  {
+    "file_name": "shortBookcase.3dm",
+    "state": "x-2,y+2",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": -2,
+        "dy_steps": 2,
+        "rotation_steps": 0
+      }
+    },
+    "passed": true,
+    "notes": ""
+  },
+  {
+    "file_name": "shortBookcase.3dm",
+    "state": "x-1,y-2",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": -1,
+        "dy_steps": -2,
+        "rotation_steps": 0
+      }
+    },
+    "passed": true,
+    "notes": ""
+  },
+  {
+    "file_name": "shortBookcase.3dm",
+    "state": "x-1,y-2,R+1",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": -1,
+        "dy_steps": -2,
+        "rotation_steps": 1
+      }
+    },
+    "passed": true,
+    "notes": ""
+  },
+  {
+    "file_name": "shortBookcase.3dm",
+    "state": "x-1,y-2,L+1",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": -1,
+        "dy_steps": -2,
+        "rotation_steps": -1
+      }
+    },
+    "passed": true,
+    "notes": ""
+  },
+  {
+    "file_name": "shortBookcase.3dm",
+    "state": "x-1,y-1",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": -1,
+        "dy_steps": -1,
+        "rotation_steps": 0
+      }
+    },
+    "passed": true,
+    "notes": ""
+  },
+  {
+    "file_name": "shortBookcase.3dm",
+    "state": "x-1,y-1,R+1",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": -1,
+        "dy_steps": -1,
+        "rotation_steps": 1
+      }
+    },
+    "passed": true,
+    "notes": ""
+  },
+  {
+    "file_name": "shortBookcase.3dm",
+    "state": "x-1,y-1,R+2",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": -1,
+        "dy_steps": -1,
+        "rotation_steps": 2
+      }
+    },
+    "passed": true,
+    "notes": ""
+  },
+  {
+    "file_name": "shortBookcase.3dm",
+    "state": "x-1,y-1,L+1",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": -1,
+        "dy_steps": -1,
+        "rotation_steps": -1
+      }
+    },
+    "passed": true,
+    "notes": ""
+  },
+  {
+    "file_name": "shortBookcase.3dm",
+    "state": "x-1,y-1,L+2",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": -1,
+        "dy_steps": -1,
+        "rotation_steps": -2
+      }
+    },
+    "passed": true,
+    "notes": ""
+  },
+  {
+    "file_name": "shortBookcase.3dm",
+    "state": "x-1",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": -1,
+        "dy_steps": 0,
+        "rotation_steps": 0
+      }
+    },
+    "passed": true,
+    "notes": ""
+  },
+  {
+    "file_name": "shortBookcase.3dm",
+    "state": "x-1,R+1",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": -1,
+        "dy_steps": 0,
+        "rotation_steps": 1
+      }
+    },
+    "passed": true,
+    "notes": ""
+  },
+  {
+    "file_name": "shortBookcase.3dm",
+    "state": "x-1,R+2",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": -1,
+        "dy_steps": 0,
+        "rotation_steps": 2
+      }
+    },
+    "passed": true,
+    "notes": ""
+  },
+  {
+    "file_name": "shortBookcase.3dm",
+    "state": "x-1,L+1",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": -1,
+        "dy_steps": 0,
+        "rotation_steps": -1
+      }
+    },
+    "passed": true,
+    "notes": ""
+  },
+  {
+    "file_name": "shortBookcase.3dm",
+    "state": "x-1,L+2",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": -1,
+        "dy_steps": 0,
+        "rotation_steps": -2
+      }
+    },
+    "passed": true,
+    "notes": ""
+  },
+  {
+    "file_name": "shortBookcase.3dm",
+    "state": "x-1,y+1",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": -1,
+        "dy_steps": 1,
+        "rotation_steps": 0
+      }
+    },
+    "passed": true,
+    "notes": ""
+  },
+  {
+    "file_name": "shortBookcase.3dm",
+    "state": "x-1,y+1,R+1",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": -1,
+        "dy_steps": 1,
+        "rotation_steps": 1
+      }
+    },
+    "passed": true,
+    "notes": ""
+  },
+  {
+    "file_name": "shortBookcase.3dm",
+    "state": "x-1,y+1,R+2",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": -1,
+        "dy_steps": 1,
+        "rotation_steps": 2
+      }
+    },
+    "passed": true,
+    "notes": ""
+  },
+  {
+    "file_name": "shortBookcase.3dm",
+    "state": "x-1,y+1,L+1",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": -1,
+        "dy_steps": 1,
+        "rotation_steps": -1
+      }
+    },
+    "passed": true,
+    "notes": ""
+  },
+  {
+    "file_name": "shortBookcase.3dm",
+    "state": "x-1,y+1,L+2",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": -1,
+        "dy_steps": 1,
+        "rotation_steps": -2
+      }
+    },
+    "passed": true,
+    "notes": ""
+  },
+  {
+    "file_name": "shortBookcase.3dm",
+    "state": "x-1,y+2",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": -1,
+        "dy_steps": 2,
+        "rotation_steps": 0
+      }
+    },
+    "passed": true,
+    "notes": ""
+  },
+  {
+    "file_name": "shortBookcase.3dm",
+    "state": "x-1,y+2,R+1",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": -1,
+        "dy_steps": 2,
+        "rotation_steps": 1
+      }
+    },
+    "passed": true,
+    "notes": ""
+  },
+  {
+    "file_name": "shortBookcase.3dm",
+    "state": "x-1,y+2,L+1",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": -1,
+        "dy_steps": 2,
+        "rotation_steps": -1
+      }
+    },
+    "passed": true,
+    "notes": ""
+  },
+  {
+    "file_name": "shortBookcase.3dm",
+    "state": "y-2",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": 0,
+        "dy_steps": -2,
+        "rotation_steps": 0
+      }
+    },
+    "passed": true,
+    "notes": ""
+  },
+  {
+    "file_name": "shortBookcase.3dm",
+    "state": "y-2,R+1",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": 0,
+        "dy_steps": -2,
+        "rotation_steps": 1
+      }
+    },
+    "passed": true,
+    "notes": ""
+  },
+  {
+    "file_name": "shortBookcase.3dm",
+    "state": "y-2,R+2",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": 0,
+        "dy_steps": -2,
+        "rotation_steps": 2
+      }
+    },
+    "passed": false,
+    "notes": "collision:brep:group_1"
+  },
+  {
+    "file_name": "shortBookcase.3dm",
+    "state": "y-2,L+1",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": 0,
+        "dy_steps": -2,
+        "rotation_steps": -1
+      }
+    },
+    "passed": true,
+    "notes": ""
+  },
+  {
+    "file_name": "shortBookcase.3dm",
+    "state": "y-2,L+2",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": 0,
+        "dy_steps": -2,
+        "rotation_steps": -2
+      }
+    },
+    "passed": false,
+    "notes": "collision:brep:group_1"
+  },
+  {
+    "file_name": "shortBookcase.3dm",
+    "state": "y-1",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": 0,
+        "dy_steps": -1,
+        "rotation_steps": 0
+      }
+    },
+    "passed": true,
+    "notes": ""
+  },
+  {
+    "file_name": "shortBookcase.3dm",
+    "state": "y-1,R+1",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": 0,
+        "dy_steps": -1,
+        "rotation_steps": 1
+      }
+    },
+    "passed": true,
+    "notes": ""
+  },
+  {
+    "file_name": "shortBookcase.3dm",
+    "state": "y-1,R+2",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": 0,
+        "dy_steps": -1,
+        "rotation_steps": 2
+      }
+    },
+    "passed": true,
+    "notes": ""
+  },
+  {
+    "file_name": "shortBookcase.3dm",
+    "state": "y-1,L+1",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": 0,
+        "dy_steps": -1,
+        "rotation_steps": -1
+      }
+    },
+    "passed": true,
+    "notes": ""
+  },
+  {
+    "file_name": "shortBookcase.3dm",
+    "state": "y-1,L+2",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": 0,
+        "dy_steps": -1,
+        "rotation_steps": -2
+      }
+    },
+    "passed": true,
+    "notes": ""
+  },
+  {
+    "file_name": "shortBookcase.3dm",
+    "state": "origin",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": 0,
+        "dy_steps": 0,
+        "rotation_steps": 0
+      }
+    },
+    "passed": true,
+    "notes": ""
+  },
+  {
+    "file_name": "shortBookcase.3dm",
+    "state": "R+1",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": 0,
+        "dy_steps": 0,
+        "rotation_steps": 1
+      }
+    },
+    "passed": true,
+    "notes": ""
+  },
+  {
+    "file_name": "shortBookcase.3dm",
+    "state": "R+2",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": 0,
+        "dy_steps": 0,
+        "rotation_steps": 2
+      }
+    },
+    "passed": true,
+    "notes": ""
+  },
+  {
+    "file_name": "shortBookcase.3dm",
+    "state": "L+1",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": 0,
+        "dy_steps": 0,
+        "rotation_steps": -1
+      }
+    },
+    "passed": true,
+    "notes": ""
+  },
+  {
+    "file_name": "shortBookcase.3dm",
+    "state": "L+2",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": 0,
+        "dy_steps": 0,
+        "rotation_steps": -2
+      }
+    },
+    "passed": true,
+    "notes": ""
+  },
+  {
+    "file_name": "shortBookcase.3dm",
+    "state": "y+1",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": 0,
+        "dy_steps": 1,
+        "rotation_steps": 0
+      }
+    },
+    "passed": true,
+    "notes": ""
+  },
+  {
+    "file_name": "shortBookcase.3dm",
+    "state": "y+1,R+1",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": 0,
+        "dy_steps": 1,
+        "rotation_steps": 1
+      }
+    },
+    "passed": true,
+    "notes": ""
+  },
+  {
+    "file_name": "shortBookcase.3dm",
+    "state": "y+1,R+2",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": 0,
+        "dy_steps": 1,
+        "rotation_steps": 2
+      }
+    },
+    "passed": true,
+    "notes": ""
+  },
+  {
+    "file_name": "shortBookcase.3dm",
+    "state": "y+1,L+1",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": 0,
+        "dy_steps": 1,
+        "rotation_steps": -1
+      }
+    },
+    "passed": true,
+    "notes": ""
+  },
+  {
+    "file_name": "shortBookcase.3dm",
+    "state": "y+1,L+2",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": 0,
+        "dy_steps": 1,
+        "rotation_steps": -2
+      }
+    },
+    "passed": true,
+    "notes": ""
+  },
+  {
+    "file_name": "shortBookcase.3dm",
+    "state": "y+2",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": 0,
+        "dy_steps": 2,
+        "rotation_steps": 0
+      }
+    },
+    "passed": true,
+    "notes": ""
+  },
+  {
+    "file_name": "shortBookcase.3dm",
+    "state": "y+2,R+1",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": 0,
+        "dy_steps": 2,
+        "rotation_steps": 1
+      }
+    },
+    "passed": true,
+    "notes": ""
+  },
+  {
+    "file_name": "shortBookcase.3dm",
+    "state": "y+2,R+2",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": 0,
+        "dy_steps": 2,
+        "rotation_steps": 2
+      }
+    },
+    "passed": false,
+    "notes": "collision:brep:group_0"
+  },
+  {
+    "file_name": "shortBookcase.3dm",
+    "state": "y+2,L+1",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": 0,
+        "dy_steps": 2,
+        "rotation_steps": -1
+      }
+    },
+    "passed": true,
+    "notes": ""
+  },
+  {
+    "file_name": "shortBookcase.3dm",
+    "state": "y+2,L+2",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": 0,
+        "dy_steps": 2,
+        "rotation_steps": -2
+      }
+    },
+    "passed": false,
+    "notes": "collision:brep:group_0"
+  },
+  {
+    "file_name": "shortBookcase.3dm",
+    "state": "x+1,y-2",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": 1,
+        "dy_steps": -2,
+        "rotation_steps": 0
+      }
+    },
+    "passed": true,
+    "notes": ""
+  },
+  {
+    "file_name": "shortBookcase.3dm",
+    "state": "x+1,y-2,R+1",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": 1,
+        "dy_steps": -2,
+        "rotation_steps": 1
+      }
+    },
+    "passed": true,
+    "notes": ""
+  },
+  {
+    "file_name": "shortBookcase.3dm",
+    "state": "x+1,y-2,L+1",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": 1,
+        "dy_steps": -2,
+        "rotation_steps": -1
+      }
+    },
+    "passed": true,
+    "notes": ""
+  },
+  {
+    "file_name": "shortBookcase.3dm",
+    "state": "x+1,y-1",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": 1,
+        "dy_steps": -1,
+        "rotation_steps": 0
+      }
+    },
+    "passed": true,
+    "notes": ""
+  },
+  {
+    "file_name": "shortBookcase.3dm",
+    "state": "x+1,y-1,R+1",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": 1,
+        "dy_steps": -1,
+        "rotation_steps": 1
+      }
+    },
+    "passed": true,
+    "notes": ""
+  },
+  {
+    "file_name": "shortBookcase.3dm",
+    "state": "x+1,y-1,R+2",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": 1,
+        "dy_steps": -1,
+        "rotation_steps": 2
+      }
+    },
+    "passed": true,
+    "notes": ""
+  },
+  {
+    "file_name": "shortBookcase.3dm",
+    "state": "x+1,y-1,L+1",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": 1,
+        "dy_steps": -1,
+        "rotation_steps": -1
+      }
+    },
+    "passed": true,
+    "notes": ""
+  },
+  {
+    "file_name": "shortBookcase.3dm",
+    "state": "x+1,y-1,L+2",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": 1,
+        "dy_steps": -1,
+        "rotation_steps": -2
+      }
+    },
+    "passed": true,
+    "notes": ""
+  },
+  {
+    "file_name": "shortBookcase.3dm",
+    "state": "x+1",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": 1,
+        "dy_steps": 0,
+        "rotation_steps": 0
+      }
+    },
+    "passed": true,
+    "notes": ""
+  },
+  {
+    "file_name": "shortBookcase.3dm",
+    "state": "x+1,R+1",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": 1,
+        "dy_steps": 0,
+        "rotation_steps": 1
+      }
+    },
+    "passed": true,
+    "notes": ""
+  },
+  {
+    "file_name": "shortBookcase.3dm",
+    "state": "x+1,R+2",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": 1,
+        "dy_steps": 0,
+        "rotation_steps": 2
+      }
+    },
+    "passed": true,
+    "notes": ""
+  },
+  {
+    "file_name": "shortBookcase.3dm",
+    "state": "x+1,L+1",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": 1,
+        "dy_steps": 0,
+        "rotation_steps": -1
+      }
+    },
+    "passed": true,
+    "notes": ""
+  },
+  {
+    "file_name": "shortBookcase.3dm",
+    "state": "x+1,L+2",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": 1,
+        "dy_steps": 0,
+        "rotation_steps": -2
+      }
+    },
+    "passed": true,
+    "notes": ""
+  },
+  {
+    "file_name": "shortBookcase.3dm",
+    "state": "x+1,y+1",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": 1,
+        "dy_steps": 1,
+        "rotation_steps": 0
+      }
+    },
+    "passed": true,
+    "notes": ""
+  },
+  {
+    "file_name": "shortBookcase.3dm",
+    "state": "x+1,y+1,R+1",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": 1,
+        "dy_steps": 1,
+        "rotation_steps": 1
+      }
+    },
+    "passed": true,
+    "notes": ""
+  },
+  {
+    "file_name": "shortBookcase.3dm",
+    "state": "x+1,y+1,R+2",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": 1,
+        "dy_steps": 1,
+        "rotation_steps": 2
+      }
+    },
+    "passed": true,
+    "notes": ""
+  },
+  {
+    "file_name": "shortBookcase.3dm",
+    "state": "x+1,y+1,L+1",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": 1,
+        "dy_steps": 1,
+        "rotation_steps": -1
+      }
+    },
+    "passed": true,
+    "notes": ""
+  },
+  {
+    "file_name": "shortBookcase.3dm",
+    "state": "x+1,y+1,L+2",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": 1,
+        "dy_steps": 1,
+        "rotation_steps": -2
+      }
+    },
+    "passed": true,
+    "notes": ""
+  },
+  {
+    "file_name": "shortBookcase.3dm",
+    "state": "x+1,y+2",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": 1,
+        "dy_steps": 2,
+        "rotation_steps": 0
+      }
+    },
+    "passed": true,
+    "notes": ""
+  },
+  {
+    "file_name": "shortBookcase.3dm",
+    "state": "x+1,y+2,R+1",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": 1,
+        "dy_steps": 2,
+        "rotation_steps": 1
+      }
+    },
+    "passed": true,
+    "notes": ""
+  },
+  {
+    "file_name": "shortBookcase.3dm",
+    "state": "x+1,y+2,L+1",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": 1,
+        "dy_steps": 2,
+        "rotation_steps": -1
+      }
+    },
+    "passed": true,
+    "notes": ""
+  },
+  {
+    "file_name": "shortBookcase.3dm",
+    "state": "x+2,y-2",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": 2,
+        "dy_steps": -2,
+        "rotation_steps": 0
+      }
+    },
+    "passed": true,
+    "notes": ""
+  },
+  {
+    "file_name": "shortBookcase.3dm",
+    "state": "x+2,y-1",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": 2,
+        "dy_steps": -1,
+        "rotation_steps": 0
+      }
+    },
+    "passed": true,
+    "notes": ""
+  },
+  {
+    "file_name": "shortBookcase.3dm",
+    "state": "x+2,y-1,R+1",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": 2,
+        "dy_steps": -1,
+        "rotation_steps": 1
+      }
+    },
+    "passed": true,
+    "notes": ""
+  },
+  {
+    "file_name": "shortBookcase.3dm",
+    "state": "x+2,y-1,L+1",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": 2,
+        "dy_steps": -1,
+        "rotation_steps": -1
+      }
+    },
+    "passed": true,
+    "notes": ""
+  },
+  {
+    "file_name": "shortBookcase.3dm",
+    "state": "x+2",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": 2,
+        "dy_steps": 0,
+        "rotation_steps": 0
+      }
+    },
+    "passed": true,
+    "notes": ""
+  },
+  {
+    "file_name": "shortBookcase.3dm",
+    "state": "x+2,R+1",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": 2,
+        "dy_steps": 0,
+        "rotation_steps": 1
+      }
+    },
+    "passed": true,
+    "notes": ""
+  },
+  {
+    "file_name": "shortBookcase.3dm",
+    "state": "x+2,R+2",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": 2,
+        "dy_steps": 0,
+        "rotation_steps": 2
+      }
+    },
+    "passed": true,
+    "notes": ""
+  },
+  {
+    "file_name": "shortBookcase.3dm",
+    "state": "x+2,L+1",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": 2,
+        "dy_steps": 0,
+        "rotation_steps": -1
+      }
+    },
+    "passed": true,
+    "notes": ""
+  },
+  {
+    "file_name": "shortBookcase.3dm",
+    "state": "x+2,L+2",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": 2,
+        "dy_steps": 0,
+        "rotation_steps": -2
+      }
+    },
+    "passed": true,
+    "notes": ""
+  },
+  {
+    "file_name": "shortBookcase.3dm",
+    "state": "x+2,y+1",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": 2,
+        "dy_steps": 1,
+        "rotation_steps": 0
+      }
+    },
+    "passed": true,
+    "notes": ""
+  },
+  {
+    "file_name": "shortBookcase.3dm",
+    "state": "x+2,y+1,R+1",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": 2,
+        "dy_steps": 1,
+        "rotation_steps": 1
+      }
+    },
+    "passed": true,
+    "notes": ""
+  },
+  {
+    "file_name": "shortBookcase.3dm",
+    "state": "x+2,y+1,L+1",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": 2,
+        "dy_steps": 1,
+        "rotation_steps": -1
+      }
+    },
+    "passed": true,
+    "notes": ""
+  },
+  {
+    "file_name": "shortBookcase.3dm",
+    "state": "x+2,y+2",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": 2,
+        "dy_steps": 2,
+        "rotation_steps": 0
+      }
+    },
+    "passed": true,
+    "notes": ""
+  },
+  {
+    "file_name": "sofaAndTeatable.3dm",
+    "state": "x-2,y-2",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": -2,
+        "dy_steps": -2,
+        "rotation_steps": 0
+      }
+    },
+    "passed": true,
+    "notes": ""
+  },
+  {
+    "file_name": "sofaAndTeatable.3dm",
+    "state": "x-2,y-1",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": -2,
+        "dy_steps": -1,
+        "rotation_steps": 0
+      }
+    },
+    "passed": true,
+    "notes": ""
+  },
+  {
+    "file_name": "sofaAndTeatable.3dm",
+    "state": "x-2,y-1,R+1",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": -2,
+        "dy_steps": -1,
+        "rotation_steps": 1
+      }
+    },
+    "passed": true,
+    "notes": ""
+  },
+  {
+    "file_name": "sofaAndTeatable.3dm",
+    "state": "x-2,y-1,L+1",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": -2,
+        "dy_steps": -1,
+        "rotation_steps": -1
+      }
+    },
+    "passed": true,
+    "notes": ""
+  },
+  {
+    "file_name": "sofaAndTeatable.3dm",
+    "state": "x-2",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": -2,
+        "dy_steps": 0,
+        "rotation_steps": 0
+      }
+    },
+    "passed": true,
+    "notes": ""
+  },
+  {
+    "file_name": "sofaAndTeatable.3dm",
+    "state": "x-2,R+1",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": -2,
+        "dy_steps": 0,
+        "rotation_steps": 1
+      }
+    },
+    "passed": true,
+    "notes": ""
+  },
+  {
+    "file_name": "sofaAndTeatable.3dm",
+    "state": "x-2,R+2",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": -2,
+        "dy_steps": 0,
+        "rotation_steps": 2
+      }
+    },
+    "passed": true,
+    "notes": ""
+  },
+  {
+    "file_name": "sofaAndTeatable.3dm",
+    "state": "x-2,L+1",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": -2,
+        "dy_steps": 0,
+        "rotation_steps": -1
+      }
+    },
+    "passed": true,
+    "notes": ""
+  },
+  {
+    "file_name": "sofaAndTeatable.3dm",
+    "state": "x-2,L+2",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": -2,
+        "dy_steps": 0,
+        "rotation_steps": -2
+      }
+    },
+    "passed": true,
+    "notes": ""
+  },
+  {
+    "file_name": "sofaAndTeatable.3dm",
+    "state": "x-2,y+1",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": -2,
+        "dy_steps": 1,
+        "rotation_steps": 0
+      }
+    },
+    "passed": true,
+    "notes": ""
+  },
+  {
+    "file_name": "sofaAndTeatable.3dm",
+    "state": "x-2,y+1,R+1",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": -2,
+        "dy_steps": 1,
+        "rotation_steps": 1
+      }
+    },
+    "passed": true,
+    "notes": ""
+  },
+  {
+    "file_name": "sofaAndTeatable.3dm",
+    "state": "x-2,y+1,L+1",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": -2,
+        "dy_steps": 1,
+        "rotation_steps": -1
+      }
+    },
+    "passed": true,
+    "notes": ""
+  },
+  {
+    "file_name": "sofaAndTeatable.3dm",
+    "state": "x-2,y+2",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": -2,
+        "dy_steps": 2,
+        "rotation_steps": 0
+      }
+    },
+    "passed": true,
+    "notes": ""
+  },
+  {
+    "file_name": "sofaAndTeatable.3dm",
+    "state": "x-1,y-2",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": -1,
+        "dy_steps": -2,
+        "rotation_steps": 0
+      }
+    },
+    "passed": true,
+    "notes": ""
+  },
+  {
+    "file_name": "sofaAndTeatable.3dm",
+    "state": "x-1,y-2,R+1",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": -1,
+        "dy_steps": -2,
+        "rotation_steps": 1
+      }
+    },
+    "passed": true,
+    "notes": ""
+  },
+  {
+    "file_name": "sofaAndTeatable.3dm",
+    "state": "x-1,y-2,L+1",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": -1,
+        "dy_steps": -2,
+        "rotation_steps": -1
+      }
+    },
+    "passed": true,
+    "notes": ""
+  },
+  {
+    "file_name": "sofaAndTeatable.3dm",
+    "state": "x-1,y-1",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": -1,
+        "dy_steps": -1,
+        "rotation_steps": 0
+      }
+    },
+    "passed": true,
+    "notes": ""
+  },
+  {
+    "file_name": "sofaAndTeatable.3dm",
+    "state": "x-1,y-1,R+1",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": -1,
+        "dy_steps": -1,
+        "rotation_steps": 1
+      }
+    },
+    "passed": true,
+    "notes": ""
+  },
+  {
+    "file_name": "sofaAndTeatable.3dm",
+    "state": "x-1,y-1,R+2",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": -1,
+        "dy_steps": -1,
+        "rotation_steps": 2
+      }
+    },
+    "passed": true,
+    "notes": ""
+  },
+  {
+    "file_name": "sofaAndTeatable.3dm",
+    "state": "x-1,y-1,L+1",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": -1,
+        "dy_steps": -1,
+        "rotation_steps": -1
+      }
+    },
+    "passed": true,
+    "notes": ""
+  },
+  {
+    "file_name": "sofaAndTeatable.3dm",
+    "state": "x-1,y-1,L+2",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": -1,
+        "dy_steps": -1,
+        "rotation_steps": -2
+      }
+    },
+    "passed": true,
+    "notes": ""
+  },
+  {
+    "file_name": "sofaAndTeatable.3dm",
+    "state": "x-1",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": -1,
+        "dy_steps": 0,
+        "rotation_steps": 0
+      }
+    },
+    "passed": true,
+    "notes": ""
+  },
+  {
+    "file_name": "sofaAndTeatable.3dm",
+    "state": "x-1,R+1",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": -1,
+        "dy_steps": 0,
+        "rotation_steps": 1
+      }
+    },
+    "passed": true,
+    "notes": ""
+  },
+  {
+    "file_name": "sofaAndTeatable.3dm",
+    "state": "x-1,R+2",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": -1,
+        "dy_steps": 0,
+        "rotation_steps": 2
+      }
+    },
+    "passed": true,
+    "notes": ""
+  },
+  {
+    "file_name": "sofaAndTeatable.3dm",
+    "state": "x-1,L+1",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": -1,
+        "dy_steps": 0,
+        "rotation_steps": -1
+      }
+    },
+    "passed": true,
+    "notes": ""
+  },
+  {
+    "file_name": "sofaAndTeatable.3dm",
+    "state": "x-1,L+2",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": -1,
+        "dy_steps": 0,
+        "rotation_steps": -2
+      }
+    },
+    "passed": true,
+    "notes": ""
+  },
+  {
+    "file_name": "sofaAndTeatable.3dm",
+    "state": "x-1,y+1",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": -1,
+        "dy_steps": 1,
+        "rotation_steps": 0
+      }
+    },
+    "passed": true,
+    "notes": ""
+  },
+  {
+    "file_name": "sofaAndTeatable.3dm",
+    "state": "x-1,y+1,R+1",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": -1,
+        "dy_steps": 1,
+        "rotation_steps": 1
+      }
+    },
+    "passed": true,
+    "notes": ""
+  },
+  {
+    "file_name": "sofaAndTeatable.3dm",
+    "state": "x-1,y+1,R+2",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": -1,
+        "dy_steps": 1,
+        "rotation_steps": 2
+      }
+    },
+    "passed": true,
+    "notes": ""
+  },
+  {
+    "file_name": "sofaAndTeatable.3dm",
+    "state": "x-1,y+1,L+1",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": -1,
+        "dy_steps": 1,
+        "rotation_steps": -1
+      }
+    },
+    "passed": true,
+    "notes": ""
+  },
+  {
+    "file_name": "sofaAndTeatable.3dm",
+    "state": "x-1,y+1,L+2",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": -1,
+        "dy_steps": 1,
+        "rotation_steps": -2
+      }
+    },
+    "passed": true,
+    "notes": ""
+  },
+  {
+    "file_name": "sofaAndTeatable.3dm",
+    "state": "x-1,y+2",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": -1,
+        "dy_steps": 2,
+        "rotation_steps": 0
+      }
+    },
+    "passed": true,
+    "notes": ""
+  },
+  {
+    "file_name": "sofaAndTeatable.3dm",
+    "state": "x-1,y+2,R+1",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": -1,
+        "dy_steps": 2,
+        "rotation_steps": 1
+      }
+    },
+    "passed": true,
+    "notes": ""
+  },
+  {
+    "file_name": "sofaAndTeatable.3dm",
+    "state": "x-1,y+2,L+1",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": -1,
+        "dy_steps": 2,
+        "rotation_steps": -1
+      }
+    },
+    "passed": true,
+    "notes": ""
+  },
+  {
+    "file_name": "sofaAndTeatable.3dm",
+    "state": "y-2",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": 0,
+        "dy_steps": -2,
+        "rotation_steps": 0
+      }
+    },
+    "passed": true,
+    "notes": ""
+  },
+  {
+    "file_name": "sofaAndTeatable.3dm",
+    "state": "y-2,R+1",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": 0,
+        "dy_steps": -2,
+        "rotation_steps": 1
+      }
+    },
+    "passed": true,
+    "notes": ""
+  },
+  {
+    "file_name": "sofaAndTeatable.3dm",
+    "state": "y-2,R+2",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": 0,
+        "dy_steps": -2,
+        "rotation_steps": 2
+      }
+    },
+    "passed": true,
+    "notes": ""
+  },
+  {
+    "file_name": "sofaAndTeatable.3dm",
+    "state": "y-2,L+1",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": 0,
+        "dy_steps": -2,
+        "rotation_steps": -1
+      }
+    },
+    "passed": true,
+    "notes": ""
+  },
+  {
+    "file_name": "sofaAndTeatable.3dm",
+    "state": "y-2,L+2",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": 0,
+        "dy_steps": -2,
+        "rotation_steps": -2
+      }
+    },
+    "passed": true,
+    "notes": ""
+  },
+  {
+    "file_name": "sofaAndTeatable.3dm",
+    "state": "y-1",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": 0,
+        "dy_steps": -1,
+        "rotation_steps": 0
+      }
+    },
+    "passed": true,
+    "notes": ""
+  },
+  {
+    "file_name": "sofaAndTeatable.3dm",
+    "state": "y-1,R+1",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": 0,
+        "dy_steps": -1,
+        "rotation_steps": 1
+      }
+    },
+    "passed": true,
+    "notes": ""
+  },
+  {
+    "file_name": "sofaAndTeatable.3dm",
+    "state": "y-1,R+2",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": 0,
+        "dy_steps": -1,
+        "rotation_steps": 2
+      }
+    },
+    "passed": true,
+    "notes": ""
+  },
+  {
+    "file_name": "sofaAndTeatable.3dm",
+    "state": "y-1,L+1",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": 0,
+        "dy_steps": -1,
+        "rotation_steps": -1
+      }
+    },
+    "passed": true,
+    "notes": ""
+  },
+  {
+    "file_name": "sofaAndTeatable.3dm",
+    "state": "y-1,L+2",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": 0,
+        "dy_steps": -1,
+        "rotation_steps": -2
+      }
+    },
+    "passed": true,
+    "notes": ""
+  },
+  {
+    "file_name": "sofaAndTeatable.3dm",
+    "state": "origin",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": 0,
+        "dy_steps": 0,
+        "rotation_steps": 0
+      }
+    },
+    "passed": true,
+    "notes": ""
+  },
+  {
+    "file_name": "sofaAndTeatable.3dm",
+    "state": "R+1",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": 0,
+        "dy_steps": 0,
+        "rotation_steps": 1
+      }
+    },
+    "passed": true,
+    "notes": ""
+  },
+  {
+    "file_name": "sofaAndTeatable.3dm",
+    "state": "R+2",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": 0,
+        "dy_steps": 0,
+        "rotation_steps": 2
+      }
+    },
+    "passed": true,
+    "notes": ""
+  },
+  {
+    "file_name": "sofaAndTeatable.3dm",
+    "state": "L+1",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": 0,
+        "dy_steps": 0,
+        "rotation_steps": -1
+      }
+    },
+    "passed": true,
+    "notes": ""
+  },
+  {
+    "file_name": "sofaAndTeatable.3dm",
+    "state": "L+2",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": 0,
+        "dy_steps": 0,
+        "rotation_steps": -2
+      }
+    },
+    "passed": true,
+    "notes": ""
+  },
+  {
+    "file_name": "sofaAndTeatable.3dm",
+    "state": "y+1",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": 0,
+        "dy_steps": 1,
+        "rotation_steps": 0
+      }
+    },
+    "passed": true,
+    "notes": ""
+  },
+  {
+    "file_name": "sofaAndTeatable.3dm",
+    "state": "y+1,R+1",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": 0,
+        "dy_steps": 1,
+        "rotation_steps": 1
+      }
+    },
+    "passed": true,
+    "notes": ""
+  },
+  {
+    "file_name": "sofaAndTeatable.3dm",
+    "state": "y+1,R+2",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": 0,
+        "dy_steps": 1,
+        "rotation_steps": 2
+      }
+    },
+    "passed": true,
+    "notes": ""
+  },
+  {
+    "file_name": "sofaAndTeatable.3dm",
+    "state": "y+1,L+1",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": 0,
+        "dy_steps": 1,
+        "rotation_steps": -1
+      }
+    },
+    "passed": true,
+    "notes": ""
+  },
+  {
+    "file_name": "sofaAndTeatable.3dm",
+    "state": "y+1,L+2",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": 0,
+        "dy_steps": 1,
+        "rotation_steps": -2
+      }
+    },
+    "passed": true,
+    "notes": ""
+  },
+  {
+    "file_name": "sofaAndTeatable.3dm",
+    "state": "y+2",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": 0,
+        "dy_steps": 2,
+        "rotation_steps": 0
+      }
+    },
+    "passed": true,
+    "notes": ""
+  },
+  {
+    "file_name": "sofaAndTeatable.3dm",
+    "state": "y+2,R+1",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": 0,
+        "dy_steps": 2,
+        "rotation_steps": 1
+      }
+    },
+    "passed": true,
+    "notes": ""
+  },
+  {
+    "file_name": "sofaAndTeatable.3dm",
+    "state": "y+2,R+2",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": 0,
+        "dy_steps": 2,
+        "rotation_steps": 2
+      }
+    },
+    "passed": true,
+    "notes": ""
+  },
+  {
+    "file_name": "sofaAndTeatable.3dm",
+    "state": "y+2,L+1",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": 0,
+        "dy_steps": 2,
+        "rotation_steps": -1
+      }
+    },
+    "passed": true,
+    "notes": ""
+  },
+  {
+    "file_name": "sofaAndTeatable.3dm",
+    "state": "y+2,L+2",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": 0,
+        "dy_steps": 2,
+        "rotation_steps": -2
+      }
+    },
+    "passed": true,
+    "notes": ""
+  },
+  {
+    "file_name": "sofaAndTeatable.3dm",
+    "state": "x+1,y-2",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": 1,
+        "dy_steps": -2,
+        "rotation_steps": 0
+      }
+    },
+    "passed": false,
+    "notes": "collision:brep:group_0"
+  },
+  {
+    "file_name": "sofaAndTeatable.3dm",
+    "state": "x+1,y-2,R+1",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": 1,
+        "dy_steps": -2,
+        "rotation_steps": 1
+      }
+    },
+    "passed": false,
+    "notes": "collision:brep:group_6"
+  },
+  {
+    "file_name": "sofaAndTeatable.3dm",
+    "state": "x+1,y-2,L+1",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": 1,
+        "dy_steps": -2,
+        "rotation_steps": -1
+      }
+    },
+    "passed": false,
+    "notes": "collision:brep:group_2"
+  },
+  {
+    "file_name": "sofaAndTeatable.3dm",
+    "state": "x+1,y-1",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": 1,
+        "dy_steps": -1,
+        "rotation_steps": 0
+      }
+    },
+    "passed": false,
+    "notes": "collision:brep:group_2"
+  },
+  {
+    "file_name": "sofaAndTeatable.3dm",
+    "state": "x+1,y-1,R+1",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": 1,
+        "dy_steps": -1,
+        "rotation_steps": 1
+      }
+    },
+    "passed": false,
+    "notes": "collision:brep:group_6"
+  },
+  {
+    "file_name": "sofaAndTeatable.3dm",
+    "state": "x+1,y-1,R+2",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": 1,
+        "dy_steps": -1,
+        "rotation_steps": 2
+      }
+    },
+    "passed": false,
+    "notes": "collision:brep:group_6"
+  },
+  {
+    "file_name": "sofaAndTeatable.3dm",
+    "state": "x+1,y-1,L+1",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": 1,
+        "dy_steps": -1,
+        "rotation_steps": -1
+      }
+    },
+    "passed": true,
+    "notes": ""
+  },
+  {
+    "file_name": "sofaAndTeatable.3dm",
+    "state": "x+1,y-1,L+2",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": 1,
+        "dy_steps": -1,
+        "rotation_steps": -2
+      }
+    },
+    "passed": false,
+    "notes": "collision:brep:group_6"
+  },
+  {
+    "file_name": "sofaAndTeatable.3dm",
+    "state": "x+1",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": 1,
+        "dy_steps": 0,
+        "rotation_steps": 0
+      }
+    },
+    "passed": true,
+    "notes": ""
+  },
+  {
+    "file_name": "sofaAndTeatable.3dm",
+    "state": "x+1,R+1",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": 1,
+        "dy_steps": 0,
+        "rotation_steps": 1
+      }
+    },
+    "passed": true,
+    "notes": ""
+  },
+  {
+    "file_name": "sofaAndTeatable.3dm",
+    "state": "x+1,R+2",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": 1,
+        "dy_steps": 0,
+        "rotation_steps": 2
+      }
+    },
+    "passed": true,
+    "notes": ""
+  },
+  {
+    "file_name": "sofaAndTeatable.3dm",
+    "state": "x+1,L+1",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": 1,
+        "dy_steps": 0,
+        "rotation_steps": -1
+      }
+    },
+    "passed": true,
+    "notes": ""
+  },
+  {
+    "file_name": "sofaAndTeatable.3dm",
+    "state": "x+1,L+2",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": 1,
+        "dy_steps": 0,
+        "rotation_steps": -2
+      }
+    },
+    "passed": true,
+    "notes": ""
+  },
+  {
+    "file_name": "sofaAndTeatable.3dm",
+    "state": "x+1,y+1",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": 1,
+        "dy_steps": 1,
+        "rotation_steps": 0
+      }
+    },
+    "passed": true,
+    "notes": ""
+  },
+  {
+    "file_name": "sofaAndTeatable.3dm",
+    "state": "x+1,y+1,R+1",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": 1,
+        "dy_steps": 1,
+        "rotation_steps": 1
+      }
+    },
+    "passed": true,
+    "notes": ""
+  },
+  {
+    "file_name": "sofaAndTeatable.3dm",
+    "state": "x+1,y+1,R+2",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": 1,
+        "dy_steps": 1,
+        "rotation_steps": 2
+      }
+    },
+    "passed": true,
+    "notes": ""
+  },
+  {
+    "file_name": "sofaAndTeatable.3dm",
+    "state": "x+1,y+1,L+1",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": 1,
+        "dy_steps": 1,
+        "rotation_steps": -1
+      }
+    },
+    "passed": true,
+    "notes": ""
+  },
+  {
+    "file_name": "sofaAndTeatable.3dm",
+    "state": "x+1,y+1,L+2",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": 1,
+        "dy_steps": 1,
+        "rotation_steps": -2
+      }
+    },
+    "passed": true,
+    "notes": ""
+  },
+  {
+    "file_name": "sofaAndTeatable.3dm",
+    "state": "x+1,y+2",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": 1,
+        "dy_steps": 2,
+        "rotation_steps": 0
+      }
+    },
+    "passed": true,
+    "notes": ""
+  },
+  {
+    "file_name": "sofaAndTeatable.3dm",
+    "state": "x+1,y+2,R+1",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": 1,
+        "dy_steps": 2,
+        "rotation_steps": 1
+      }
+    },
+    "passed": true,
+    "notes": ""
+  },
+  {
+    "file_name": "sofaAndTeatable.3dm",
+    "state": "x+1,y+2,L+1",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": 1,
+        "dy_steps": 2,
+        "rotation_steps": -1
+      }
+    },
+    "passed": true,
+    "notes": ""
+  },
+  {
+    "file_name": "sofaAndTeatable.3dm",
+    "state": "x+2,y-2",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": 2,
+        "dy_steps": -2,
+        "rotation_steps": 0
+      }
+    },
+    "passed": false,
+    "notes": "collision:brep:group_6"
+  },
+  {
+    "file_name": "sofaAndTeatable.3dm",
+    "state": "x+2,y-1",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": 2,
+        "dy_steps": -1,
+        "rotation_steps": 0
+      }
+    },
+    "passed": false,
+    "notes": "collision:brep:group_6"
+  },
+  {
+    "file_name": "sofaAndTeatable.3dm",
+    "state": "x+2,y-1,R+1",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": 2,
+        "dy_steps": -1,
+        "rotation_steps": 1
+      }
+    },
+    "passed": false,
+    "notes": "collision:brep:group_6"
+  },
+  {
+    "file_name": "sofaAndTeatable.3dm",
+    "state": "x+2,y-1,L+1",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": 2,
+        "dy_steps": -1,
+        "rotation_steps": -1
+      }
+    },
+    "passed": false,
+    "notes": "collision:brep:group_6"
+  },
+  {
+    "file_name": "sofaAndTeatable.3dm",
+    "state": "x+2",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": 2,
+        "dy_steps": 0,
+        "rotation_steps": 0
+      }
+    },
+    "passed": true,
+    "notes": ""
+  },
+  {
+    "file_name": "sofaAndTeatable.3dm",
+    "state": "x+2,R+1",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": 2,
+        "dy_steps": 0,
+        "rotation_steps": 1
+      }
+    },
+    "passed": true,
+    "notes": ""
+  },
+  {
+    "file_name": "sofaAndTeatable.3dm",
+    "state": "x+2,R+2",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": 2,
+        "dy_steps": 0,
+        "rotation_steps": 2
+      }
+    },
+    "passed": true,
+    "notes": ""
+  },
+  {
+    "file_name": "sofaAndTeatable.3dm",
+    "state": "x+2,L+1",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": 2,
+        "dy_steps": 0,
+        "rotation_steps": -1
+      }
+    },
+    "passed": true,
+    "notes": ""
+  },
+  {
+    "file_name": "sofaAndTeatable.3dm",
+    "state": "x+2,L+2",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": 2,
+        "dy_steps": 0,
+        "rotation_steps": -2
+      }
+    },
+    "passed": true,
+    "notes": ""
+  },
+  {
+    "file_name": "sofaAndTeatable.3dm",
+    "state": "x+2,y+1",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": 2,
+        "dy_steps": 1,
+        "rotation_steps": 0
+      }
+    },
+    "passed": true,
+    "notes": ""
+  },
+  {
+    "file_name": "sofaAndTeatable.3dm",
+    "state": "x+2,y+1,R+1",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": 2,
+        "dy_steps": 1,
+        "rotation_steps": 1
+      }
+    },
+    "passed": true,
+    "notes": ""
+  },
+  {
+    "file_name": "sofaAndTeatable.3dm",
+    "state": "x+2,y+1,L+1",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": 2,
+        "dy_steps": 1,
+        "rotation_steps": -1
+      }
+    },
+    "passed": true,
+    "notes": ""
+  },
+  {
+    "file_name": "sofaAndTeatable.3dm",
+    "state": "x+2,y+2",
+    "final_state_mode": "relative",
+    "final_state": {
+      "variable_group": {
+        "dx_steps": 2,
+        "dy_steps": 2,
+        "rotation_steps": 0
+      }
+    },
+    "passed": true,
+    "notes": ""
+  }
+]

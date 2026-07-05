@@ -6,13 +6,14 @@ import Rhino
 from Rhino import FileIO
 from Rhino.DocObjects import ObjectMaterialSource
 from Rhino.Geometry import Point3d
+from Rhino.Geometry import Transform
 
 
-MODEL_FOLDER = r"D:\PROJECTS\RhinoGH\ParameterModel5Regions\fufurniture_group"
+MODEL_FOLDER = r"D:\PROJECTS\RhinoGH\IsPictureEnough\stimuli\funitures\group_instance_replaced"
 STATE_CSV_PATH = r"D:\PROJECTS\RhinoGH\ParameterModel5Regions\fufurniture_group\variable_state_collision_layouttask_style.csv"
 GROUP_LAYER_NAME = "GROUP"
 VARIABLE_LAYER_NAME = "VARIABLE"
-BLOCK_PREFIX = "SceneSampler"
+BLOCK_PREFIX = "IPE"
 GROUP_SUFFIX = "::GROUP"
 VARIABLE_SUFFIX = "::VARIABLE"
 PREVIEW_LAYER_NAME = "__SCENE_SAMPLER_BLOCK_PREVIEW__"
@@ -31,6 +32,16 @@ def classify_block_layer(layer_name):
         return "group"
     if name == VARIABLE_LAYER_NAME.lower():
         return "variable"
+    return None
+
+
+def proxy_group_from_layer(layer_name):
+    # 预处理只给分析用 proxy 打标签；GEOMETRY 仍然作为普通可见模型保留。
+    normalized = (layer_name or "").strip().upper().replace("-", "_")
+    if normalized in ("BODY_PROXY", "PROXY"):
+        return "BODY_PROXY"
+    if normalized in ("BBOX", "CONVEX", "ASYMMETRY"):
+        return normalized
     return None
 
 
@@ -80,10 +91,9 @@ def build_model_specs():
 
 
 def block_base_name(spec):
-    return "{}::{}::{}".format(
+    return "{}::{}".format(
         BLOCK_PREFIX,
         spec["model_id"],
-        safe_name(os.path.splitext(spec["file_name"])[0]),
     )
 
 
@@ -144,6 +154,79 @@ def remap_material(attributes, material_map):
     if old_index >= 0 and old_index in material_map:
         attributes.MaterialIndex = material_map[old_index]
         attributes.MaterialSource = ObjectMaterialSource.MaterialFromObject
+
+
+def build_file_lookup(file3dm):
+    objects_by_id = {}
+    layer_names = {}
+    definitions_by_id = {}
+
+    for layer in file3dm.AllLayers:
+        layer_names[layer.Index] = layer.Name
+    for obj in file3dm.Objects:
+        if obj is not None and obj.Attributes is not None:
+            objects_by_id[str(obj.Attributes.ObjectId)] = obj
+    for idef in file3dm.AllInstanceDefinitions:
+        definitions_by_id[str(idef.Id)] = idef
+
+    return objects_by_id, layer_names, definitions_by_id
+
+
+def duplicate_source_object(obj, xform, material_map, layer_names, proxy_group):
+    geometry = obj.Geometry.Duplicate()
+    if geometry is None:
+        return None
+    geometry.Transform(xform)
+
+    attributes = obj.Attributes.Duplicate()
+    remap_material(attributes, material_map)
+    attributes.LayerIndex = -1
+
+    if proxy_group:
+        attributes.SetUserString("Role", "Proxy")
+        attributes.SetUserString("ProxyGroup", proxy_group)
+        # proxy 要参与分析，但不要污染 Rhino 视图里的家具外观。
+        if hasattr(attributes, "Visible"):
+            attributes.Visible = False
+    else:
+        source_layer = layer_names.get(obj.Attributes.LayerIndex, "")
+        attributes.SetUserString("SourceLayer", source_layer)
+
+    return geometry, attributes
+
+
+def expand_source_object(obj, xform, material_map, layer_names, definitions_by_id, objects_by_id, stack):
+    if obj is None or obj.Geometry is None or obj.Attributes is None:
+        return []
+
+    geometry = obj.Geometry
+    if isinstance(geometry, Rhino.Geometry.InstanceReferenceGeometry):
+        definition = definitions_by_id.get(str(geometry.ParentIdefId))
+        if definition is None or str(definition.Id) in stack:
+            return []
+
+        stack.add(str(definition.Id))
+        nested_xform = Transform.Multiply(xform, geometry.Xform)
+        expanded = []
+        for object_id in definition.GetObjectIds():
+            child = objects_by_id.get(str(object_id))
+            expanded.extend(
+                expand_source_object(
+                    child,
+                    nested_xform,
+                    material_map,
+                    layer_names,
+                    definitions_by_id,
+                    objects_by_id,
+                    stack,
+                )
+            )
+        stack.remove(str(definition.Id))
+        return expanded
+
+    proxy_group = proxy_group_from_layer(layer_names.get(obj.Attributes.LayerIndex, ""))
+    duplicated = duplicate_source_object(obj, xform, material_map, layer_names, proxy_group)
+    return [duplicated] if duplicated is not None else []
 
 
 def ensure_block_definition(doc, name, source_objects, logs):
@@ -228,6 +311,7 @@ def build_model_blocks(doc, spec, logs):
         raise RuntimeError("VARIABLE layer not found in {}".format(spec["file_name"]))
 
     material_map = import_materials(doc, file3dm)
+    objects_by_id, layer_names, definitions_by_id = build_file_lookup(file3dm)
     group_objects = []
     variable_objects = []
     skipped_objects = 0
@@ -244,16 +328,21 @@ def build_model_blocks(doc, spec, logs):
             skipped_objects += 1
             continue
 
-        geometry = obj.Geometry.Duplicate()
-        if geometry is None:
+        expanded_objects = expand_source_object(
+            obj,
+            Transform.Identity,
+            material_map,
+            layer_names,
+            definitions_by_id,
+            objects_by_id,
+            set(),
+        )
+        if not expanded_objects:
             continue
-        attributes = obj.Attributes.Duplicate()
-        remap_material(attributes, material_map)
-        attributes.LayerIndex = -1
         if layer_role == "group":
-            group_objects.append((geometry, attributes))
+            group_objects.extend(expanded_objects)
         elif layer_role == "variable":
-            variable_objects.append((geometry, attributes))
+            variable_objects.extend(expanded_objects)
 
     if not group_objects:
         raise RuntimeError("GROUP layer has no importable objects in {}".format(spec["file_name"]))
