@@ -1,4 +1,5 @@
 import json
+import math
 
 import Rhino
 from Grasshopper import DataTree
@@ -6,6 +7,7 @@ from Grasshopper.Kernel.Data import GH_Path
 
 
 doc = Rhino.RhinoDoc.ActiveDoc
+SLOT_FRAME_METADATA_KEY = "AFL_SLOT_LOCAL_TO_WORLD"
 
 # Tree contract:
 # group_proxy_tree / variable_proxy_tree use {point}, where point is 1..5.
@@ -32,14 +34,71 @@ def definition_group(name):
 def transform_from_values(values):
     xform = Rhino.Geometry.Transform.Identity
     if not values or len(values) != 16:
-        return xform
+        raise ValueError("final_transform must contain exactly 16 values.")
 
     values = [float(value) for value in values]
+    if not all(math.isfinite(value) for value in values):
+        raise ValueError("final_transform contains a non-finite value.")
     xform.M00, xform.M01, xform.M02, xform.M03 = values[0], values[1], values[2], values[3]
     xform.M10, xform.M11, xform.M12, xform.M13 = values[4], values[5], values[6], values[7]
     xform.M20, xform.M21, xform.M22, xform.M23 = values[8], values[9], values[10], values[11]
     xform.M30, xform.M31, xform.M32, xform.M33 = values[12], values[13], values[14], values[15]
+    if not xform.IsValid:
+        raise ValueError("final_transform is not a valid Rhino transform.")
+    if not xform.IsAffine:
+        raise ValueError("final_transform must be affine.")
+    invertible, inverse = xform.TryGetInverse()
+    if not invertible or not inverse.IsValid:
+        raise ValueError("final_transform must be invertible.")
     return xform
+
+
+def context_frame_key(context):
+    """Returns the stable point/model key shared by GROUP and VARIABLE proxies."""
+    point = int(context.get("point_index", 0))
+    model_id = str(context.get("model_id") or "").strip().upper()
+    if point < 1 or point > 5 or not model_id:
+        raise ValueError("Proxy context needs point_index 1..5 and a non-empty model_id.")
+    return (point, model_id)
+
+
+def shared_group_frames(contexts):
+    """Validates one GROUP local-to-world matrix for each occupied point/model pair."""
+    frames = {}
+    for context in contexts:
+        part = norm(context.get("part", ""))
+        if part != "GROUP":
+            continue
+
+        key = context_frame_key(context)
+        values = tuple(float(value) for value in context.get("final_transform") or [])
+        if len(values) != 16:
+            raise ValueError("GROUP frame for {} must contain exactly 16 values.".format(key))
+        if not all(math.isfinite(value) for value in values):
+            raise ValueError("GROUP frame for {} contains a non-finite value.".format(key))
+        if key in frames and frames[key] != values:
+            raise ValueError("Conflicting GROUP frames for {}.".format(key))
+        frames[key] = values
+
+    for context in contexts:
+        part = norm(context.get("part", ""))
+        if part not in ("GROUP", "VARIABLE"):
+            continue
+
+        key = context_frame_key(context)
+        if key not in frames:
+            raise ValueError("Missing GROUP frame for {} {} proxy.".format(key, part))
+        # Validate each part's own pose too; it places geometry in world coordinates.
+        transform_from_values(context.get("final_transform"))
+        # Validate the shared slot frame before any proxy tree branches are populated.
+        transform_from_values(frames[key])
+
+    return frames
+
+
+def format_frame_values(values):
+    """Serializes matrix values with enough precision for a binary64 round trip."""
+    return ",".join(format(value, ".17g") for value in values)
 
 
 def find_definition(name):
@@ -131,6 +190,13 @@ wanted_proxy = str(proxy_name or '').strip()
 
 try:
     contexts = json.loads(block_context_json or "[]")
+    if not isinstance(contexts, list):
+        raise ValueError("block_context_json must contain a list of contexts.")
+    if not all(isinstance(context, dict) for context in contexts):
+        raise ValueError("Each block context must be a JSON object.")
+
+    # Preflight all shared frames before creating output branches or geometry.
+    group_frames = shared_group_frames(contexts)
     by_point = {}
     for context in contexts:
         point = int(context.get("point_index", 0))
@@ -157,6 +223,9 @@ try:
                 continue
 
             rows = []
+            key = context_frame_key(context)
+            slot_frame_values = group_frames[key]
+            slot_frame_metadata = format_frame_values(slot_frame_values)
             collect(
                 idef,
                 transform_from_values(context.get("final_transform")),
@@ -168,6 +237,8 @@ try:
 
             branch_part = part_index(part)
             for row in rows:
+                # Geometry remains world-space; this metadata lets Region Batch recover the shared slot-local frame.
+                row["geometry"].UserDictionary.Set(SLOT_FRAME_METADATA_KEY, slot_frame_metadata)
                 if part == "GROUP":
                     group_proxy_tree.Add(row["geometry"], GH_Path(point))
                 elif part == "VARIABLE":
@@ -183,6 +254,7 @@ try:
                     "proxy_name": row["proxy_name"],
                     "nested_block_path": row["nested_block_path"],
                     "world_bbox": row["world_bbox"],
+                    "slot_local_to_world": slot_frame_metadata,
                 })
 
             log.append("{} {} {} -> {}".format(
