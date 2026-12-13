@@ -1,0 +1,8 @@
+<Project Sdk="Microsoft.NET.Sdk">
+ <PropertyGroup><AssemblyName>Run41FrameReplayV420261213</AssemblyName><TargetFramework>net8.0-windows</TargetFramework><UseWindowsForms>true</UseWindowsForms><EnableDynamicLoading>true</EnableDynamicLoading><NoWarn>NU1701</NoWarn></PropertyGroup>
+ <ItemGroup>
+  <Reference Include="StimuliGenerator"><HintPath>C:/Users/tianf/AppData/Roaming/Grasshopper/Libraries/StimuliGenerator/StimuliGenerator.gha</HintPath><Private>false</Private></Reference>
+  <Reference Include="StimuliGenerator.Core"><HintPath>C:/Users/tianf/AppData/Roaming/Grasshopper/Libraries/StimuliGenerator/StimuliGenerator.Core.dll</HintPath><Private>false</Private></Reference>
+  <PackageReference Include="Grasshopper" Version="8.0.23304.9001" ExcludeAssets="runtime" />
+ </ItemGroup>
+</Project>
